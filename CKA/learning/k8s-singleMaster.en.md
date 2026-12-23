@@ -1,37 +1,37 @@
-# 🚀 Learn K8S
+# 🚀 Learning Kubernetes
 
-- [1) Vms Requirements](#1-vms-requirements)
-- [2) Vms Startup](#2-vms-startup)
-- [3) Deploy Kubernetes Single Master](#3-deploy-kubernetes-single-master)
+- [1) VM Requirements](#1-vm-requirements)
+- [2) Starting the VMs](#2-starting-the-vms)
+- [3) Deploying Kubernetes with a Single Control Plane Node](#3-deploying-kubernetes-with-a-single-control-plane-node)
 - [4) Cluster Information](#4-cluster-information)
 
 
-## 1) Vms Requirements
+## 1) VM Requirements
 
-To run this lab it is necessary to have **KVM**installed on the host, as it will emulate all the necessary vms.
+To run this lab, you need **KVM** installed on the host, since it will emulate all the required VMs.
 
 #### Cloud Images
 
-It is necessary to download the image in **qcow2**format, which is already adapted to run with cloud-init. [Official Download](https://cloud-images.ubuntu.com/).
+You need to download the image in **qcow2** format, which is already prepared to run with cloud-init. [Official Download](https://cloud-images.ubuntu.com/).
 
 #### Image Directory
 
-This script assumes that the images must be located in **/var/lib/libvirt/images/**.
+The script expects the images to be located in **/var/lib/libvirt/images/**.
 
-#### SSH key
+#### SSH Key
 
-It is necessary to have a modern and secure SSH key pair of type **id_ed25519**(private and public), based on the Ed25519 algorithm for passwordless authentication on servers.
+You need a modern, secure SSH key pair of type **id_ed25519** (private and public), based on the Ed25519 algorithm, for passwordless authentication on the servers.
 
 ```bash
-ssh-keygen -t ed25519 -C "seu_email@exemplo.com"
+ssh-keygen -t ed25519 -C "your_email@example.com"
 ```
 
-#### Add Entries to your /etc/hosts
+#### Add Entries to Your /etc/hosts
 
-This will help a lot with SSH connection
+This makes SSH connections much easier.
 
 ```bash
-# Estudos Cka
+# CKA Studies
 #==============================
 10.100.100.10       vip
 10.100.100.11       master01
@@ -40,13 +40,13 @@ This will help a lot with SSH connection
 10.100.100.20       worker01
 ```
 
-#### Password Default
+#### Default Password
 
-All VMs have a default password already defined in cloud-init **123456**.
+All VMs have a default password, already set in cloud-init: **123456**.
 
-## 2) Vms Startup
+## 2) Starting the VMs
 
-[Clone the Repository](https://github.com/Paulo-Rogerio/kubernetes-certifications.git), and navigate to the **01-kvm**directory. In this directory, you will find a **hosts.txt**file, which will define the number of hosts your laboratory will have.
+[Clone the repository](https://github.com/Paulo-Rogerio/kubernetes-certifications.git) and go to the **01-kvm** directory. In this directory, you will find a **hosts.txt** file, which defines how many hosts your lab will have.
 
 ```bash
 #===========================================================================
@@ -64,11 +64,11 @@ worker01      2048    3       10.100.100.20    jammy-server-cloudimg-amd64.img
 # master03   2048     3      10.100.100.13    jammy-server-cloudimg-amd64.img
 ```
 
-The installer already guarantees that this network will be created, so **DO NOT**change the range **10.100.100.**. This network is created in **NAT**mode, to avoid any type of conflict.
+The installer creates this network for you, so **DO NOT** change the **10.100.100.** range. The network is created in **NAT** mode to avoid any conflicts.
 
-#### Starting Vms
+#### Starting the VMs
 
-This utility already creates all the necessary requirements.
+This script creates everything that is needed.
 
 ```bash
 sh deploy.sh
@@ -80,21 +80,21 @@ Connect to the newly created VM.
 ssh root@master01
 ```
 
-#### Removing Vms
+#### Removing the VMs
 
-Remove the Vms after the lab is finished.
+Remove the VMs when you finish the lab.
 
 ```bash
 sh remove.sh
 ```
 
-## 3) Deploy Kubernetes Single Master
+## 3) Deploying Kubernetes with a Single Control Plane Node
 
-After deploying the Vms, connect to (**master01 and worker01**).
+After deploying the VMs, connect to **master01** and **worker01**.
 
-This implementation will deploy the internal **etcd**, maintained and managed by **kubelet**.
+This setup deploys an internal **etcd**, maintained and managed by the **kubelet**.
 
-It will be asking how **etcd**will run, at the time I am running with etcd **internal**. There is material talking only about **ETCD**, see [Menu](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/README.md).
+The script will ask how **etcd** should run. In this lab, I chose **internal** etcd. For material focused only on **etcd**, see the [Menu](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/README.md).
 
 ```bash
 ssh root@master01
@@ -110,7 +110,7 @@ NAME       STATUS   ROLES           AGE     VERSION
 master01   Ready    control-plane   5m37s   v1.34.4
 ```
 
-After deploying **master01**, connect to **worker01**and perform a similar procedure.
+After deploying **master01**, connect to **worker01** and follow the same steps.
 
 ```bash
 ssh root@worker01
@@ -125,18 +125,19 @@ worker01   Ready    <none>          6m41s   v1.34.4
 
 ## 4) Cluster Information
 
-### Version of installed Kubernetes Client
+### Installed kubeadm Version
 
 ```bash
 kubeadm version -o short
 ```
 
-### Default YAML manifest used by Kubeadm init
+### Default Configuration Used by kubeadm init
 
 ```bash
 kubeadm config print init-defaults
 ```
-### Generate Token
+
+### Generating a Join Token
 
 ```bash
 echo "$(kubeadm token create --print-join-command)" > join.sh

@@ -18,8 +18,8 @@
 
 ## 🇺🇸 Deploying Kubernetes (EN)
 
-- [Single Control Plane Node](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/k8s-singleMaster.md)
-- [Multiple Control Plane Nodes (HA)](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/k8s-multiMaster.md)
+- [Single Control Plane Node](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/k8s-singleMaster.en.md)
+- [Multiple Control Plane Nodes (HA)](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/k8s-multiMaster.en.md)
 
 
 ## 🇧🇷 Implantação do Kubernetes (pt-BR)
