@@ -4,12 +4,12 @@
 ![Passing Score](https://img.shields.io/badge/Passing%20Score-66%25-blue)
 ![Duration](https://img.shields.io/badge/Duration-2%20Hours-orange)
 
-## 🇺🇸 Deploy ETCD
+## 🇺🇸 Deploy ETCD ( En )
 
 - 🇺🇸 [Deploy systemD](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-systemD.md)
 - 🇺🇸 [Deploy staticPod](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-staticPod.md)
 
-## 🇧🇷 Deploy ETCD
+## 🇧🇷 Deploy ETCD ( pt-BR )
 
 - 🇧🇷 [Deploy systemD](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-systemD.md)
 - 🇧🇷 [Deploy staticPod](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-staticPod.md)
