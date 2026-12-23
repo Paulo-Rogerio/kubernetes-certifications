@@ -1,4 +1,4 @@
-```bash
+```text
 1) You need to give a developer read-only access to Pods in the dev namespace only. Which two RBAC resources would you create?
 R: Role e RoleBinding
 
@@ -86,3 +86,4 @@ R: Support for Aggregated APIs
 
 25) What is the primary purpose of Kubernetes networking?
 R: To connect microservices securely across different nodes
+```

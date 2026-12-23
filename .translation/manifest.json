@@ -1,0 +1,67 @@
+{
+ "CKA/cheatsheet/exam-guide.md": {
+  "config": "48064c5c03c969b2e65187aa30c6b803fe8c270014b92c76dce240b048ca68a0",
+  "output": "CKA/cheatsheet/exam-guide.pt-BR.md",
+  "source": "6c90ea27c5927e3d25eeaa4478a8513366fefa2a960d2506d754009781dd7587"
+ },
+ "CKA/learning/etcd-backup.en.md": {
+  "config": "48064c5c03c969b2e65187aa30c6b803fe8c270014b92c76dce240b048ca68a0",
+  "output": "CKA/learning/etcd-backup.pt-BR.md",
+  "source": "94e07f7b9e012e56356ae1e5aa038fcd1f8af337728ca30b22cbd169366cda8e"
+ },
+ "CKA/learning/etcd-data.en.md": {
+  "config": "48064c5c03c969b2e65187aa30c6b803fe8c270014b92c76dce240b048ca68a0",
+  "output": "CKA/learning/etcd-data.pt-BR.md",
+  "source": "601970f29983ac8be62c33f541dc5dca87d6e08859a8dc9c7a561ad076301f72"
+ },
+ "CKA/learning/etcd-delete-member.en.md": {
+  "config": "48064c5c03c969b2e65187aa30c6b803fe8c270014b92c76dce240b048ca68a0",
+  "output": "CKA/learning/etcd-delete-member.pt-BR.md",
+  "source": "2030615a5c980e956f8ce12329fdcff84cabd9439247eef73335f2d28fa3d0ff"
+ },
+ "CKA/learning/etcd-deploy-staticPod.en.md": {
+  "config": "48064c5c03c969b2e65187aa30c6b803fe8c270014b92c76dce240b048ca68a0",
+  "output": "CKA/learning/etcd-deploy-staticPod.pt-BR.md",
+  "source": "4e5aed6115877f2de44617224aacb853e2878ef689ce3c154635f3af272f3032"
+ },
+ "CKA/learning/etcd-deploy-systemD.en.md": {
+  "config": "48064c5c03c969b2e65187aa30c6b803fe8c270014b92c76dce240b048ca68a0",
+  "output": "CKA/learning/etcd-deploy-systemD.pt-BR.md",
+  "source": "15eb83717c1febd150ecdc0871de79ce8aa679e6df4af0ac0b5e09c374174b97"
+ },
+ "CKA/learning/etcd-new-members.en.md": {
+  "config": "48064c5c03c969b2e65187aa30c6b803fe8c270014b92c76dce240b048ca68a0",
+  "output": "CKA/learning/etcd-new-members.pt-BR.md",
+  "source": "d9d97efdf298484cc47aa6785e45db30762af86831e2f67add43f7ca2bdd7e93"
+ },
+ "CKA/learning/etcd-restore-cluster.en.md": {
+  "config": "48064c5c03c969b2e65187aa30c6b803fe8c270014b92c76dce240b048ca68a0",
+  "output": "CKA/learning/etcd-restore-cluster.pt-BR.md",
+  "source": "b935e9a319ad8992ed5b47f349c864f9e8f2ff31b8dac2e519762c341e85f5de"
+ },
+ "CKA/learning/k8s-multiMaster.en.md": {
+  "config": "48064c5c03c969b2e65187aa30c6b803fe8c270014b92c76dce240b048ca68a0",
+  "output": "CKA/learning/k8s-multiMaster.pt-BR.md",
+  "source": "f8f892d2db176bea5bf026d3ddc1861ced975fd93d657569d49fe5e96772d098"
+ },
+ "CKA/learning/k8s-singleMaster.en.md": {
+  "config": "48064c5c03c969b2e65187aa30c6b803fe8c270014b92c76dce240b048ca68a0",
+  "output": "CKA/learning/k8s-singleMaster.pt-BR.md",
+  "source": "e832f121ade8183405499d12f4e0636988d532978e418eaabc5d06447611d0ef"
+ },
+ "CKA/learning/k8s.md": {
+  "config": "48064c5c03c969b2e65187aa30c6b803fe8c270014b92c76dce240b048ca68a0",
+  "output": "CKA/learning/k8s.pt-BR.md",
+  "source": "216115941be06b5f3a43982e9ef72d81ca131bc8cdd0f1065155fb845808a86c"
+ },
+ "CKA/learning/questions-cka-reforce-content.md": {
+  "config": "48064c5c03c969b2e65187aa30c6b803fe8c270014b92c76dce240b048ca68a0",
+  "output": "CKA/learning/questions-cka-reforce-content.pt-BR.md",
+  "source": "54f153fa149fa5f6a6535546b1be2321bb5765baf9306fc41dae8db3132a7e54"
+ },
+ "CKA/simulated/simulated-01.md": {
+  "config": "48064c5c03c969b2e65187aa30c6b803fe8c270014b92c76dce240b048ca68a0",
+  "output": "CKA/simulated/simulated-01.pt-BR.md",
+  "source": "a939a1b67545891cb9e93f1134d00044e8003eac6e3a17728b1c9cdb2fd07001"
+ }
+}

@@ -173,7 +173,7 @@ Exemples:
 | **Describe** | `:s/# //` |
 
 
-> 📖 [Learn Kubernetes](../learning/kubernetes.md)
+> 📖 [Learn Kubernetes](../learning/k8s.md)
 
 ## 🚀 3) Manager Context
 
@@ -183,7 +183,7 @@ k config get-contexts
 k config use-context <cluster-name>
 ```
 
-> 📖 [Learn Kubernetes](../learning/kubernetes.md)
+> 📖 [Learn Kubernetes](../learning/k8s.md)
 
 ## ⚙️ Imperative Commands Quick Reference
 
@@ -269,7 +269,7 @@ k run nginx --image=nginx $do > pod.yaml
 k create deploy app --image=nginx $do > deploy.yaml
 ```
 
-> 📖 [Learn Kubernetes](../learning/kubernetes.md)
+> 📖 [Learn Kubernetes](../learning/k8s.md)
 
 ## 🔑 Essential kubectl One-Liners for Speed
 

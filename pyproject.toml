@@ -1,0 +1,12 @@
+[project]
+name = "kubernetes-certifications"
+version = "0.1.0"
+description = "Tradução automática dos Markdown de inglês para pt-BR"
+requires-python = ">=3.12"
+dependencies = [
+    "deepl>=2.2.0",
+]
+
+[tool.uv]
+# Apenas scripts: não há pacote para construir ou instalar.
+package = false

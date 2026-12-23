@@ -1,0 +1,71 @@
+name: Traduzir Markdown
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.md"
+      - "!**/*.pt-BR.md"
+      - "scripts/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/translate.yml"
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Traduzir somente este arquivo (ex.: CKA/learning/k8s.md)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+# Uma execução por vez, sem cancelar a que está em andamento.
+concurrency:
+  group: translate
+  cancel-in-progress: false
+
+env:
+  # Único lugar onde as pastas são definidas.
+  FOLDERS_TRANSLATE: '["CKA/cheatsheet", "CKA/learning", "CKA/simulated"]'
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # Ponta da branch, e não o commit do evento: a execução pode ter
+          # esperado na fila.
+          ref: main
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Testes
+        run: uv run --locked python -m unittest discover -s tests
+
+      - name: Traduzir e validar
+        id: translate
+        env:
+          DEEPL_AUTH_KEY: ${{ secrets.DEEPL_AUTH_KEY }}
+          FILE: ${{ inputs.file }}
+        run: |
+          code=0
+          uv run --locked scripts/translate_markdown.py ${FILE:+--file "$FILE"} || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 3 = cota esgotada ou DeepL indisponível: segue para salvar o cache e falha no final.
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
+
+      - name: Commit e push
+        env:
+          CODE: ${{ steps.translate.outputs.code }}
+        run: scripts/publish_translations.sh "$CODE"
+
+      - name: Informar tradução incompleta
+        if: steps.translate.outputs.code == '3'
+        run: |
+          echo "::error::Tradução incompleta (cota esgotada ou DeepL indisponível). Veja o motivo na etapa de tradução e execute novamente; o progresso foi salvo."
+          exit 1

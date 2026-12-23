@@ -1,0 +1,40 @@
+# Termos mantidos em inglês na tradução, um por linha.
+# Maiúsculas importam: "Service" protege o recurso, mas não a palavra "service".
+# O plural com "s" é incluído automaticamente.
+Pod
+Node
+Service
+Deployment
+Ingress
+Secret
+Job
+Namespace
+Role
+Volume
+Persistent Volume
+Persistent Volume Claim
+Gateway
+Chart
+Static Pod
+Control Plane
+control plane
+taint
+toleration
+rollout
+rollback
+kubelet
+scheduler
+namespace
+cluster
+sidecar
+init container
+chart
+worker
+Toleration
+Taint
+tainted
+Liveness
+Readiness
+Pending
+Completed
+Retain
