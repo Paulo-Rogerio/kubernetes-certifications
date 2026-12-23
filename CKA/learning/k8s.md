@@ -5,7 +5,7 @@
 - [Kubernetes Architecture - Setup](#-kubernetes-architecture---setup)
 - [Command Line - Contexts](#-command-line---contexts)
 - [Command Line - Nodes](#-command-line---nodes)
-- [Command Line - Explorer API](#-command-line---explorer-api)
+- [Command Line - Exploring the API](#-command-line---exploring-the-api)
 - [Command Line - Labels vs Annotations](#-command-line---labels-vs-annotations)
 - [Command Line - Helm Charts](#-command-line---helm-charts)
 - [Command Line - Kustomize](#-command-line---kustomize)
@@ -13,21 +13,21 @@
 - [Create Object - Pod / Init Containers](#-create-object---pod--init-containers)
 - [Create Object - Pod / Priority & Preemption](#-create-object---pod--priority--preemption)
 - [Create Object - Pod / Replace Entrypoint](#-create-object---pod--replace-entrypoint)
-- [Create Object - Pod / Multi Containers](#-create-object---pod--multi-containers)
-- [Create Object - Pod / Accessing Pod Without Kubectl Via Nsenter](#-create-object---pod--accessing-pod-without-kubectl-via-nsenter)
+- [Create Object - Pod / Multi-Container Pods](#-create-object---pod--multi-container-pods)
+- [Create Object - Pod / Accessing a Pod Without kubectl via nsenter](#-create-object---pod--accessing-a-pod-without-kubectl-via-nsenter)
 - [Create Object - Pod / Lifecycle](#-create-object---pod--lifecycle)
-- [Create Object - Pod / Ephemeral containers Debug](#-create-object---pod--ephemeral-containers-debug)
+- [Create Object - Pod / Debugging with Ephemeral Containers](#-create-object---pod--debugging-with-ephemeral-containers)
 - [Create Object - Namespace](#-create-object---namespace)
 - [Create Object - Deployment](#-create-object---deployment)
 - [Create Object - Scale Deployment](#-create-object---scale-deployment)
-- [Create Object - Request Limits](#-create-object---request-limits)
-- [Create Object - Resources Limits](#-create-object---resources-limits)
+- [Create Object - Resource Requests](#-create-object---resource-requests)
+- [Create Object - Resource Limits](#-create-object---resource-limits)
 - [Create Object - ReplicaSet](#-create-object---replicaset)
 - [Create Object - ReplicaSet Rollout](#-create-object---replicaset-rollout)
 - [Create Object - Rollout maxSurge / maxUnavailable](#-create-object---rollout-maxsurge--maxunavailable)
-- [Create Object - Liveness / Readness Probes](#-create-object---liveness--readness-probes)
-- [Create Object - Daemonset](#-create-object---daemonset)
-- [Create Object - Statefullset](#-create-object---statefullset)
+- [Create Object - Liveness / Readiness Probes](#-create-object---liveness--readiness-probes)
+- [Create Object - DaemonSet](#-create-object---daemonset)
+- [Create Object - StatefulSet](#-create-object---statefulset)
 - [Create Object - PDB / PodDisruptionBudget](#-create-object---pdb--poddisruptionbudget)
 - [Create Object - Jobs](#-create-object---jobs)
 - [Create Object - CronJobs](#-create-object---cronjobs)
@@ -36,19 +36,19 @@
 - [Create Object - Services LoadBalancer](#-create-object---services-loadbalancer)
 - [Create Object - Services ExternalName](#-create-object---services-externalname)
 - [Create Object - Services Headless Service](#-create-object---services-headless-service)
-- [Create Object - Kube-Proxy](#-create-object---kube-proxy)
+- [Create Object - kubectl proxy](#-create-object---kubectl-proxy)
 - [Create Object - Ingress Controller](#-create-object---ingress-controller)
-- [Create Object - Ingress Múltiplos Paths](#-create-object---ingress-múltiplos-paths)
+- [Create Object - Ingress Multiple Paths](#-create-object---ingress-multiple-paths)
 - [Create Object - Ingress Error 503](#-create-object---ingress-error-503)
 - [Create Object - Ingress TLS](#-create-object---ingress-tls)
 - [Create Object - Gateway API](#-create-object---gateway-api)
 - [Create Object - Service Mesh](#-create-object---service-mesh)
-- [Create Object - Ipvs Vs Iptables](#-create-object---ipvs-vs-iptables)
-- [Create Object - Trafic Policy](#-create-object---trafic-policy)
-- [Create Object - Estratégias Deploy](#-create-object---estratégias-deploy)
+- [Create Object - IPVS vs iptables](#-create-object---ipvs-vs-iptables)
+- [Create Object - Traffic Policy](#-create-object---traffic-policy)
+- [Create Object - Deployment Strategies](#-create-object---deployment-strategies)
 - [Create Object - Deploy Canary](#-create-object---deploy-canary)
 - [Create Object - Deploy Blue Green](#-create-object---deploy-blue-green)
-- [Create Object - ConfigMap Vs Secrets](#-create-object---configmap-vs-secrets)
+- [Create Object - ConfigMap vs Secrets](#-create-object---configmap-vs-secrets)
 - [Create Object - ConfigMap](#-create-object---configmap)
 - [Create Object - ConfigMap Vhost Ingress](#-create-object---configmap-vhost-ingress)
 - [Create Object - Secrets](#-create-object---secrets)
@@ -57,21 +57,21 @@
 - [Create Object - Storage PVC](#-create-object---storage-pvc)
 - [Create Object - Storage PVC ResourceQuota](#-create-object---storage-pvc-resourcequota)
 - [Create Object - Storage StorageClass](#-create-object---storage-storageclass)
-- [Create Object - Storage AccessMode](#-create-object---storage-accessmode)
-- [Create Object - Storage CSDriver](#-create-object---storage-csdriver)
+- [Create Object - Storage Access Modes](#-create-object---storage-access-modes)
+- [Create Object - Storage CSIDriver](#-create-object---storage-csidriver)
 - [Create Object - Storage / Policy Delete Vs Policy Retain](#-create-object---storage--policy-delete-vs-policy-retain)
 - [Create Object - Storage / Policy Retain using PV and PVC Manually](#-create-object---storage--policy-retain-using-pv-and-pvc-manually)
 - [Create Object - Storage / Policy Retain using StorageClass](#-create-object---storage--policy-retain-using-storageclass)
-- [Create Object - Storage / Recover PVC / Attach PVC into PV Existent](#-create-object---storage--recover-pvc--attach-pvc-into-pv-existent)
-- [Create Object - Storage / Re-Create PV and Attach PVC into Block Existent](#-create-object---storage--re-create-pv-and-attach-pvc-into-block-existent)
+- [Create Object - Storage / Recover PVC / Attach PVC to an Existing PV](#-create-object---storage--recover-pvc--attach-pvc-to-an-existing-pv)
+- [Create Object - Storage / Re-Create PV and Attach PVC to Existing Data](#-create-object---storage--re-create-pv-and-attach-pvc-to-existing-data)
 - [Create Object - HPA / VPA](#-create-object---hpa--vpa)
 - [Create Object - CNI](#-create-object---cni)
 - [Create Object - DNS](#-create-object---dns)
 - [Create Object - RBAC / CRB / RB](#-create-object---rbac--crb--rb)
 - [Create Object - RBAC / Create User](#-create-object---rbac--create-user)
 - [Create Object - RBAC / Create Context](#-create-object---rbac--create-context)
-- [Create Object - RBAC / Configurando Autorização](#-create-object---rbac--configurando-autorização)
-- [Create Object - RBAC / Role ServiceAccount + RolingBindgings](#-create-object---rbac--role-serviceaccount--rolingbindgings)
+- [Create Object - RBAC / Configuring Authorization](#-create-object---rbac--configuring-authorization)
+- [Create Object - RBAC / Role ServiceAccount + RoleBindings](#-create-object---rbac--role-serviceaccount--rolebindings)
 - [Create Object - Affinity / Node-Selector Labels](#-create-object---affinity--node-selector-labels)
 - [Create Object - Affinity / Node-Affinity](#-create-object---affinity--node-affinity)
 - [Create Object - Affinity / Pod-Affinity](#-create-object---affinity--pod-affinity)
@@ -81,21 +81,21 @@
 - [Create Object - CRD](#-create-object---crd)
 - [Create Object - Aggregated API](#-create-object---aggregated-api)
 - [Create Object - Operator](#-create-object---operator)
-- [Kubernetes Secure - Autentication Methods](#-kubernetes-secure---autentication-methods)
+- [Kubernetes Secure - Authentication Methods](#-kubernetes-secure---authentication-methods)
 - [Kubernetes Secure - Authorization](#-kubernetes-secure---authorization)
 - [Kubernetes Secure - RBAC](#-kubernetes-secure---rbac)
 - [Kubernetes Secure - Admission Controllers](#-kubernetes-secure---admission-controllers)
 - [Kubernetes Secure - Security Contexts](#-kubernetes-secure---security-contexts)
 - [Kubernetes Secure - Network Policies](#-kubernetes-secure---network-policies)
 - [Kubernetes Secure - High Availability](#-kubernetes-secure---high-availability)
-- [Cluster Upgrade - Ferramentas e Boas Práticas](#-cluster-upgrade---ferramentas-e-boas-práticas)
+- [Cluster Upgrade - Tools and Best Practices](#-cluster-upgrade---tools-and-best-practices)
 - [Cluster Upgrade - Control Plane / Masters](#-cluster-upgrade---control-plane--masters)
-- [Cluster Upgrade - Control Data / Workers](#-cluster-upgrade---control-data--workers)
+- [Cluster Upgrade - Data Plane / Workers](#-cluster-upgrade---data-plane--workers)
 - [Cluster Upgrade - Maintenance on Cluster Members](#-cluster-upgrade---maintenance-on-cluster-members)
-- [Dicas - CrashLoopBackOff](#-dicas---crashloopbackoff)
-- [Dicas - ImagePullBackOff](#-dicas---imagepullbackoff)
-- [Dicas - Node NotReady](#-dicas---node-notready)
-- [Explorando Documentação - Kubectl](#-explorando-documentação---kubectl)
+- [Tips - CrashLoopBackOff](#-tips---crashloopbackoff)
+- [Tips - ImagePullBackOff](#-tips---imagepullbackoff)
+- [Tips - Node NotReady](#-tips---node-notready)
+- [Exploring the Documentation - Kubectl](#-exploring-the-documentation---kubectl)
 - [Plugins](#-plugins)
 
 # 🚀 Kubernetes Architecture - Components
@@ -113,12 +113,12 @@
 # and a storage system responsible for maintaining the persistent state of the cluster, container configurations, and networking settings.
 
 👉 Node
-# Every Kubernetes node, whether part of the control plane node or a worker node, runs three core components:
-# - The kubelet
-# - the kube-proxy
-# - and a container runtime such as containerd or CRI-O.
+# Every Kubernetes node, whether it is a control plane node or a worker node, runs three core components:
+# - the kubelet
+# - kube-proxy
+# - a container runtime, such as containerd or CRI-O.
 #
-# Obs.:
+# Note:
 # The Konnectivity service, introduced as a beta feature in Kubernetes v1.18,
 # enhances network efficiency by separating user-initiated traffic from server-initiated traffic.
 #
@@ -126,29 +126,28 @@
 
 • Processes PodSpecs: Accepts and interprets PodSpecs from the kube-apiserver.
 
-• Monitor Resource Availability. Ensure that storage, Secrets, and ConfigMaps are correctly provisioned before deployment.
+• Monitors Resource Availability: Ensures that storage, Secrets, and ConfigMaps are correctly provisioned before deployment.
 
 • Mounts Volumes: Ensures persistent or ephemeral storage volumes are mounted to the Pod as specified.
 
 • Handles Secrets and ConfigMaps: Retrieves and injects configuration data and secrets securely into the Pod environment.
 
 • Communicates with the Container Runtime: Passes the necessary instructions to the container runtime engine
-
-# (e.g., containerd or CRI-O) to start and manage containers.
+  (e.g., containerd or CRI-O) to start and manage containers.
 
 👉 Pod
-# A pod consists of one or more containers that share an IP address, storage access, and a namespace
-# Pod can contain multiple containers that are tightly coupled and need to share storage volumes, networking, or runtime context.
+# A pod consists of one or more containers that share an IP address, storage access, and a namespace.
+# A Pod can contain multiple containers that are tightly coupled and need to share storage volumes, networking, or runtime context.
 # All containers in a Pod start in parallel, which means their startup order is not guaranteed.
 # Networking within a Pod is also shared. Each Pod is assigned a single IP address, which is used by all containers inside it.
 #
 # How does IP reservation happen?
 # As with all Pods, there is also a hidden pause container, which is responsible for reserving the Pod’s IP address
-# and setting up its network namespace before the application and sidecar containers start
+# and setting up its network namespace before the application and sidecar containers start.
 
 👉 API Server
 # The API server is the primary interface for interacting with Kubernetes.
-# Users can communicate with it using kubectl, a local client, they can develop custom clients or execute curl commands.
+# Users can communicate with it using kubectl (a local client), by developing custom clients, or by running curl commands.
 # The kube-apiserver on the control plane acts as the cluster’s front end and sole gateway to etcd, ensuring all changes flow through it for consistency.
 # On worker nodes, the kubelet applies configurations, manages pods, and reports status back to the control plane.
 # It processes all API requests, validates them, and configures data for API objects such as Pods, Services, and Deployments.
@@ -159,7 +158,7 @@
 
 👉 Kube-Scheduler
 # When a request to run a container is received, the kube-scheduler processes the pod specification (podSpec)
-# and assigns the workload to a suitable worker node. In summary: He chooses where the pod will be executed (node).
+# and assigns the workload to a suitable worker node. In short: it chooses which node the Pod will run on.
 # The kube-scheduler determines the optimal placement of Pods across worker nodes.
 # It evaluates factors such as resource availability (e.g., CPU, memory, or storage volumes), node labels,
 # taints and tolerations, and quota restrictions to assign Pods to nodes.
@@ -222,7 +221,7 @@ Bind
 
 • filter – Eliminates nodes that cannot run a Pod.
 
-e.g
+Example (Filter stage):
 
 Pod
  │
@@ -230,15 +229,15 @@ Pod
  │       CPU/memory available?
  │
  ├── NodeAffinity
- │       node meets affinity?
+ │       does the node match the affinity rules?
  │
  ├── TaintToleration
- │       Pod tolerates the taints?
+ │       does the Pod tolerate the taints?
  │
  └── ...
        │
        ▼
-   Node eligible
+   Eligible node
 
 • postFilter – Handles cases where no nodes pass the Filter stage, potentially enabling preemption.
 
@@ -301,13 +300,13 @@ spec:
 
 Pod A ── schedulerName: default-scheduler ──> profile default
                                                 │
-                                                └─ plugins normais
+                                                └─ default plugins
 
 Pod B ── schedulerName: custom-scheduler ──> profile custom
                                                │
-                                               └─ plugins alterados
+                                               └─ modified plugins
 
-plugins Kubernetes Defaut
+Default Kubernetes plugins
        ↓
      OFF
 
@@ -315,8 +314,8 @@ MyCustomFilter
        ↓
       ON
 
-# The profiles share the same process and infrastructure as the scheduler.
-# It is the Pod that indicates which scheduler should process it.
+# All profiles run in the same scheduler process and share its infrastructure.
+# Each Pod indicates which scheduler profile should process it.
 
 👉 Kube-controller-manager
 # The kube-controller-manager is a core control loop daemon that continuously monitors the cluster’s state via the kube-apiserver.
@@ -329,19 +328,19 @@ MyCustomFilter
 
 👉 Kube-proxy
 
-# Works in conjunction with the network plugin to establish and manage networking rules,
+# It works together with the network plugin to establish and manage networking rules,
 # enabling communication between containers within the cluster and facilitating external access when required.
 
 👉 Operators
 
 # Operators increase the cluster’s ability to handle complex workloads efficiently.
-# They enable you to manage applications or resources with the same declarative model that Kubernetes applies to native objects
-# Extends the cluster API.
+# They enable you to manage applications or resources with the same declarative model that Kubernetes applies to native objects.
+# They extend the cluster API.
 # An Operator is a custom controller that watches custom resources (CRDs) and automatically performs actions to maintain an application in the desired state.
-# Ex:
+# Example:
 # You’ve deployed a new application in Kubernetes, but your Pods don’t match the desired replicas defined in your Deployment.
 # Which Kubernetes component is responsible for fixing this automatically?
-# R: Deployment Operator ( The Deployment operator manages ReplicaSets, which in turn manage the creation and scaling of Pods based on a shared PodSpec.)
+# A: The Deployment controller. It manages ReplicaSets, which in turn manage the creation and scaling of Pods based on a shared PodSpec.
 
 👉 Init Containers
 # Init Containers are specialized containers that run to completion before the main application containers start.
@@ -349,13 +348,13 @@ MyCustomFilter
 
 👉 Services
 # They provide a stable way to expose applications running within the cluster, either to other applications inside the cluster or to external users.
-# The Service operator assigns a persistent, virtual IP address that routes traffic to the appropriate Pods behind the scenes.
+# Each Service gets a persistent virtual IP address that routes traffic to the appropriate Pods behind the scenes.
 # This abstraction ensures that clients do not need to track the ever-changing IPs of individual Pods.
 
-👉 Namaspace and Quotas
+👉 Namespaces and Quotas
 # Namespaces in Kubernetes serve to isolate objects for resource control and multi-tenancy.
 # Some objects exist at the cluster level, while others are confined to a single namespace.
-# Because namespaces segment resources, pods must utilize services to communicate across namespaces.
+# Because namespaces segment resources, Pods must use Services to communicate across namespaces.
 #
 # Namespaces provide a way to organize resources within a Kubernetes cluster, enabling you to partition a single cluster into virtual clusters.
 # This is particularly useful for multi-tenant environments or separating development, testing, and production workloads.
@@ -363,16 +362,16 @@ MyCustomFilter
 # Resource quotas, applied within namespaces, allow you to limit the amount of CPU, memory, or other resources that can be consumed,
 # ensuring fair resource allocation and preventing any single workload from overwhelming the cluster.
 #
-# A ResourceQuota can be applied at the namespace level to define hard or soft limits on various resource types,
+# A ResourceQuota can be applied at the namespace level to define hard limits on various resource types,
 # including CPU, memory, storage, and object counts (e.g., the number of Pods, Services, or PersistentVolumeClaims).
 # This is very useful for multi-tenant environments where resource fairness and isolation are required.
 
-👉 Network and policy
+👉 Networking and Policies
 # Kubernetes defines the following key networking requirements for pod-to-pod communication:
 
-• All pods must communicate with each other across nodes without restrictions.
+• All Pods must be able to communicate with each other across nodes without restrictions.
 
-• All nodes must communicate with all pods in the cluster.
+• All nodes must be able to communicate with all Pods in the cluster.
 
 • No Network Address Translation (NAT) should be used.
 
@@ -380,20 +379,20 @@ MyCustomFilter
 # Network policies further enhance security and control by defining rules for how Pods communicate with each other,
 # allowing you to restrict traffic based on labels, namespaces, or other criteria.
 
-• Cilium(opens in a new tab) is an eBPF-based networking and security platform that provides advanced networking, security, and observability features.
+• Cilium is an eBPF-based networking and security platform that provides advanced networking, security, and observability features.
 
-• Flannel(opens in a new tab) offers a simple overlay network for basic pod-to-pod connectivity.
+• Flannel offers a simple overlay network for basic pod-to-pod connectivity.
 
-• Calico(opens in a new tab) supports robust network policies and hybrid cloud deployments.
+• Calico supports robust network policies and hybrid cloud deployments.
 
-• Multus(opens in a new tab) enables multiple network interfaces per pod for complex use cases.
+• Multus enables multiple network interfaces per pod for complex use cases.
 
-| CNI         | Connectivity between Pods | NetworkPolicy    | Obs                                                                                         |
-| ----------- | ------------------------  | ---------------- | ------------------------------------------------------------------------------------------- |
-| **Cilium**  |  ✅                       | ✅               | Implementation based on eBPF, with advanced security and observability features.            |
-| **Calico**  |  ✅                       | ✅               | One of the most traditional implementations of NetworkPolicy; you can use iptables or eBPF. |
-| **Flannel** |  ✅                       | ❌ (natively)    | Focused on providing a simple overlay network.                                              |
-| **Multus**  | Not a CNI major           | No               | Only allows you to attach multiple network interfaces to a Pod.                             |
+| CNI         | Pod-to-Pod Connectivity | NetworkPolicy    | Notes                                                                                |
+| ----------- | ----------------------- | ---------------- | ------------------------------------------------------------------------------------ |
+| **Cilium**  |  ✅                     | ✅               | eBPF-based implementation with advanced security and observability features.         |
+| **Calico**  |  ✅                     | ✅               | One of the most established NetworkPolicy implementations; can use iptables or eBPF. |
+| **Flannel** |  ✅                     | ❌ (not native)  | Focused on providing a simple overlay network.                                       |
+| **Multus**  | Not a primary CNI       | No               | Meta-plugin: only lets you attach multiple network interfaces to a Pod.              |
 
 👉 StorageClass
 # Kubernetes provides flexible storage options to support stateful applications.
@@ -401,10 +400,10 @@ MyCustomFilter
 # which allow Pods to access storage resources dynamically.
 
 👉 Cloud-controller-manager
-# cloud-controller-manager was introduced to handle cloud-specific tasks, previously managed kube-controller-manager.
-# Enabling faster integration with external cloud providers without modifying the core Kubernetes logic.
-# Obs.:
-# To enable cloud-controller-manager, each kubelet must use the --cloud-provider=external flag.
+# The cloud-controller-manager was introduced to handle cloud-specific tasks previously managed by the kube-controller-manager,
+# enabling faster integration with external cloud providers without modifying the core Kubernetes logic.
+# Note:
+# To enable the cloud-controller-manager, each kubelet must use the --cloud-provider=external flag.
 # The kube-controller-manager includes several built-in controllers,
 # and additional functionality can be introduced via Custom Resource Definitions (CRDs).
 
@@ -412,7 +411,7 @@ MyCustomFilter
 👉 ReplicaSet
 # The default and most feature-rich operator for managing containers is a Deployment,
 # which does not directly control pods but instead manages ReplicaSets.
-# A ReplicaSet ensures that the required number of pods is maintained by creating or terminating them based on the podSpec
+# A ReplicaSet ensures that the required number of pods is maintained by creating or terminating them based on the PodSpec.
 
 ```
 
@@ -420,11 +419,11 @@ MyCustomFilter
 
 # 🚀 Kubernetes Architecture - Setup
 
-- [Single Master](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/k8s-singleMaster.md)
-- [Multi Master](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/k8s-multiMaster.md)
+- [Single Control Plane Node](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/k8s-singleMaster.en.md)
+- [Multiple Control Plane Nodes (HA)](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/k8s-multiMaster.en.md)
 
 ```bash
-# Setup Manual ( learning )
+# Manual Setup (for learning)
 
 apt install -y apt-transport-https tree software-properties-common ca-certificates socat
 
@@ -481,7 +480,7 @@ EOF
 cat > kubeadm-config.yaml <<EOF
 apiVersion: kubeadm.k8s.io/v1beta4
 kind: ClusterConfiguration
-3kubernetesVersion: 1.34.24
+kubernetesVersion: 1.34.4
 controlPlaneEndpoint: "master01:6443"
 networking:
   podSubnet: 10.244.0.0/16
@@ -491,15 +490,15 @@ EOF
 kubeadm init \
 --config=kubeadm-config.yaml \
 --upload-certs \
---node-name=worker01 \
+--node-name=master01 \
 | tee kubeadm-init.out
 
-mkdir -p root/.kube
+mkdir -p /root/.kube
 cp -i /etc/kubernetes/admin.conf /root/.kube/config
 chown $(id -u):$(id -g) /root/.kube/config
 less /root/.kube/config
 
-#*************** Save Info to Add Worker ****************
+#*************** Save This Info to Join Nodes ****************
 You can now join any number of control-plane nodes running the following command on each as root:
 
   kubeadm join master01:6443 --token xqduas.meddzymtzxt5463p \
@@ -547,7 +546,7 @@ k config use-context estagiario
 # Applies to the current context
 k config set-context --current --namespace=default
 
-# Which user is logged in (authenticated)
+# Show which user is authenticated
 k auth whoami
 
 
@@ -557,7 +556,7 @@ k auth can-i get pods
 
 # LocalSubjectAccessReview
 # This API evaluates permissions for a specific user or group within a single namespace, ideal for namespace-specific checks.
-# Logged in user ( r ) can see pods
+# Check whether user r can see pods
 k auth can-i get pods --as=r
 k auth can-i list pods --as=r
 
@@ -568,14 +567,14 @@ kubectl auth can-i create deployments --as bob --namespace developer
 
 # SelfSubjectRulesReview
 # This API lists all allowed actions for a user within a specified namespace, providing a comprehensive view of their permissions.
-# List permission
+# List permissions
 kubectl auth can-i --list --namespace dev
 
 
 # View kubeconfig
 kubectl config view
 
-# Merge 2 kubeconfig
+# Merge 2 kubeconfig files
 KUBECONFIG=~/.kube/config:~/.kube/kube_outro_cluster_config kubectl config view --flatten > ~/.kube/kube-merge
 
 # AWS ( EKS )
@@ -611,13 +610,13 @@ Defines user credentials. These may include a client certificate and key, a toke
 ```bash
 k get nodes
 
-# Ip Node
+# Node IPs
 k get nodes -o wide
 
-# Manifests Node
+# Node manifests (YAML)
 k get nodes -o yaml
 
-# Needed in Metric Server.
+# Requires Metrics Server.
 # Having MetalLB deployed allows you to use ExternalIP
 k top nodes
 
@@ -630,23 +629,23 @@ helm upgrade \
   --set-string args[0]=--kubelet-insecure-tls \
   --set-string args[1]="--kubelet-preferred-address-types=InternalIP\,Hostname\,ExternalIP"
 
-# Define Label
+# Set a label
 nodes=$(k get nodes --no-headers | awk '$3 == "<none>" {print $1}')
 for i in ${nodes[@]}
 do
   k label node ${i} node-role.kubernetes.io/worker=""
 done
 
-# Do not schedule any pods on the worker
+# Stop scheduling new Pods on the worker (cordon), then allow it again (uncordon)
 k cordon worker01
 k uncordon worker01
 ```
 [Menu](#-menu)
 
-# 🚀 Command Line - Explorer API
+# 🚀 Command Line - Exploring the API
 
 ```bash
-# Verbosity level + high
+# Highest verbosity level
 k get pods -A -v9
 
 # Viewing the Certificates
@@ -666,7 +665,7 @@ port=$(docker inspect prgs-control-plane \
 
 curl --cacert ca.crt --cert prgs.crt --key prgs.key  "https://127.0.0.1:${port}/api/v1/pods?limit=500"
 
-# Consulting API
+# Querying the API
 k config view --raw -o jsonpath='{.users[0].user.client-certificate-data}' | base64 -d > /tmp/cert.crt
 k config view --raw -o jsonpath='{.users[0].user.client-key-data}' | base64 -d > /tmp/cert.key
 curl \
@@ -678,7 +677,7 @@ curl \
 
 openssl x509 -in /tmp/cert.crt -text
 
-# Create Pod via Curl
+# Create a Pod via curl
 
 cat > curlpos.json <<EOF
 {
@@ -730,13 +729,13 @@ date: Tue, 07 Jul 2026 10:52:15 GMT
 ...
 ...
 
-# Consultando Usando Rotas anonymous
+# Querying anonymous routes
 curl -k https://127.0.0.1:6443/version
 curl -k https://127.0.0.1:6443/healthz
 curl -k https://127.0.0.1:6443/livez
 curl -k https://127.0.0.1:6443/readyz
 
-# Check if Cluster accepts anonymous routes
+# Check whether the cluster accepts anonymous requests
 cat /etc/kubernetes/manifests/kube-apiserver.yaml | grep anonymous
 
 # List Pods
@@ -755,7 +754,7 @@ k get pod -n kube-system etcd-master01
 k get pod -A -l <label>=<value>
 k get pod -A -l component=etcd
 
-# Ip Pods.
+# Pod IPs
 k get pod -A -o wide
 
 # "Watch" changes in real time.
@@ -769,11 +768,11 @@ k delete pod -n kube-system etcd-master01
 k logs -n <namespace> <pod>
 k logs -n kube-system etcd-master01
 
-# It enables verbose output, showing the underlying API calls
+# Enable verbose output, showing the underlying API calls
 kubectl -v
 kubectl --v=10 get pods firstpod
 
-# Connect container
+# Open a shell in a container
 k exec -it -n <namespace> <pod> -- bash
 k exec -it -n kube-flannel kube-flannel-ds-77m55 -- bash
 k exec -it -n kube-flannel kube-flannel-ds-77m55 -- bash -c "pwd; ls"
@@ -783,18 +782,18 @@ sudo apt install -y strace
 kubectl get endpoints
 strace -e openat kubectl get endpoints
 
-# Result save ( /home/paulo/.kube/cache/discovery/<cluster-name> )
+# The results are cached in /home/paulo/.kube/cache/discovery/<cluster-name>
 cd /home/paulo/.kube/cache/discovery/master01
 ls
 find .
 
-# Exploring API structure
+# Exploring the API structure
 cat v1/serverresources.json | jq
 cat v1/serverresources.json | jq | grep kind
 
-# Structure and Type API Routes
+# API versioning levels
 # Alpha:
-👉 features are considered experimental, disabled by default, and may contain significant bugs.
+👉 Features are considered experimental, disabled by default, and may contain significant bugs.
 👉 They are not guaranteed to be backward compatible, and functionality may change or disappear entirely between releases.
 
 # Beta:
@@ -805,15 +804,15 @@ cat v1/serverresources.json | jq | grep kind
 
 kubectl get --raw /apis
 
-# It just says:
-# API groups;
-# available versions;
-# preferred version of each group.
+# It only lists:
+# - API groups
+# - available versions
+# - the preferred version of each group
 
 # Then, to discover the resources of a specific group, you query another endpoint:
 kubectl get --raw /apis/apps/v1
 
-# Generating JSON Web Token (JWT) issued by the API Server for the default ServiceAccount of the current namespace.
+# Generate a JSON Web Token (JWT), issued by the API server, for the default ServiceAccount of the current namespace.
 export token=$(kubectl create token default)
 
 curl https://localhost:6443/apis --header "Authorization: Bearer $token" -k
@@ -825,7 +824,7 @@ curl https://k8scp:6443/apis --header "Authorization: Bearer $token" -k
 curl https://k8scp:6443/api/v1 --header "Authorization: Bearer $token" -k
 curl https://k8scp:6443/api/v1/namespaces --header "Authorization: Bearer $token" -k
 
-# Using Kube-Proxy
+# Using kubectl proxy
 kubectl proxy -h
 kubectl proxy --api-prefix=/ &
 curl http://127.0.0.1:8001/api/
@@ -838,32 +837,32 @@ curl http://127.0.0.1:8001/api/
 
 ```bash
 # Annotations in Kubernetes are metadata in the form of key-value pairs used to store additional
-# information which are not used to filter or select objects.
+# information that is not used to filter or select objects.
 #
 # Main features:
-- Flexible content: Allows long, structured and human-readable texts.
+- Flexible content: allows long, structured, human-readable text.
 
-# Dados comuns:
+# Common data:
 - Records versions, history, timestamps and contacts (such as the creator's email).
 
 # Integration:
--Store links and references to systems external to Kubernetes.
+- Stores links and references to systems outside Kubernetes.
 
-# Difference in Labels:
--Labels: Short identifiers used to search, filter and organize resources.
--Annotations: Detailed information used by tools, automations and teams, with no effect on search.
+# Difference from Labels:
+- Labels: short identifiers used to search, filter and organize resources.
+- Annotations: detailed information used by tools, automation and teams, with no effect on selection.
 
-# Notes.: Using annotations effectively helps improve observability, makes automation more powerful,
+# Note: Using annotations effectively helps improve observability, makes automation more powerful,
 and supports smoother integration with external tools.
 
-Annotations are not used for queries by the end user, but Prometheus uses them internally for automation and target discovery (Service Discovery).
+End users do not query by annotations, but Prometheus uses them internally for automation and target discovery (Service Discovery).
 
-Ex: Automatic Target Discovery (Scraping)
-prometheus.io/scrape: "true" Tells Prometheus: "Can scrape metrics from this Pod"
-prometheus.io/port: "8080" Reports the specific port where the data is exposed.
-prometheus.io/path: "/metrics" Reports the exact HTTP path of the metrics.
+Example: Automatic Target Discovery (Scraping)
+prometheus.io/scrape: "true" Tells Prometheus: "Metrics can be scraped from this Pod"
+prometheus.io/port: "8080" Specifies the port where the metrics are exposed.
+prometheus.io/path: "/metrics" Specifies the HTTP path of the metrics endpoint.
 
-Ex:
+Example:
 kubectl annotate pods --all description='Production Pods' -n prod
 
 # To update an existing annotation, include the --overwrite flag to avoid errors.
@@ -883,21 +882,21 @@ kubectl annotate deployment/ghost kubernetes.io/change-cause="kubectl create dep
 ```bash
 #
 # A Chart is a collection of files to deploy an application.
-# A collection of Kubernetes manifests bundled with metadata and templates
-# There is a good starting repo available here, provides by vendors. (https://artifacthub.io/packages/search), or you can make your own.
+# It is a collection of Kubernetes manifests bundled with metadata and templates.
+# A good place to start is Artifact Hub (https://artifacthub.io/packages/search), with charts provided by vendors, or you can write your own.
 # Search the current Charts in the Artifact Hub for available stable echo servers.
 # Repos change often, so the following output may be different from what you see.
 #
 
-# In which scenarios is Helm Chart not recommended?
+# In which scenarios is a Helm Chart not recommended?
 #
-# Automatic creation of cluster-wide PersistentVolumes
+# Example: automatically creating cluster-wide PersistentVolumes
 
 # A PersistentVolume represents a physical or logical resource of the cluster (NFS, iSCSI, Fiber Channel, local disk, Ceph, etc.)
 # The application should only request storage via a PersistentVolumeClaim (PVC).
-# PV is a shared resource
+# A PV is a shared cluster resource.
 #
-# Um PV pode ser consumido por diferentes workloads (dependendo do modo de acesso).
+# A PV can be consumed by different workloads (depending on the access mode).
 #
 # Imagine a Chart that creates:
 
@@ -907,7 +906,7 @@ metadata:
 
 Error: persistentvolumes "nfs-pv" already exists
 
-# Dynamic provisioning exists precisely to avoid this
+# Dynamic provisioning exists precisely to avoid this.
 
 StorageClass
         │
@@ -917,7 +916,7 @@ PVC --------> CSI Driver
                   ▼
              PersistentVolume
 
-# The application only creates
+# The application should only create:
 kind: PersistentVolumeClaim
 
 backend/
@@ -953,15 +952,15 @@ kind: Secret
 metadata:
     name: {{ include "fullname" . }}-{{ .Values.environment }}
 
-# NOTES.:
+# NOTES:
 
 # What is the difference between template and include?
 
 {{ template "fullname" . }} => Template executes a named template and writes the result directly to the output.
 
-{{ include "fullname" . }} => Include does exactly the same rendering, but returns a string. This means you can pass this string to other functions.
+{{ include "fullname" . }} => Include does exactly the same rendering, but returns a string. This means you can pipe this string to other functions.
 
-# Ex:
+# Example:
 {{ include "fullname" . | upper }}
 {{ include "fullname" . | lower }}
 {{ include "fullname" . | replace "-" "_" }}
@@ -971,7 +970,7 @@ metadata:
 # Build
 .Release.Name       = api
 <CHART_PATH>        = backend
-.Chart.Name         = backend (vem do Chart.yaml, não do nome da pasta)
+.Chart.Name         = backend (comes from Chart.yaml, not from the folder name)
 .Values.environment = production
 
 # Usage
@@ -979,33 +978,33 @@ helm install <RELEASE_NAME> <CHART_PATH>
 helm install api backend --set environment=production
 
 #--------------------------
-Then... Result build....
+Rendered result:
 
 metadata:
   name: api-backend-production
 
 #********************************************
-# List all available products
+# Search charts in the added repositories
 helm search repo gitlab
 
-# List all redis products available on (Artifact Hub)
+# Search Redis charts on Artifact Hub
 helm search hub redis
 
-# Add repositorios
-helm repo add bitnami ht‌tps://charts.bitnami.com/bitnami
+# Add repositories
+helm repo add bitnami https://charts.bitnami.com/bitnami
 helm repo add gitlab https://charts.gitlab.io
 helm repo add ealenn https://ealenn.github.io/charts
 
-# After add repository, run update.
+# After adding a repository, run update.
 helm repo update
 
-# List repositorios existents
+# List existing repositories
 helm repo list
 
-# Listing by a specific product
+# Search for a specific chart
 helm search repo gitlab/gitlab-runner
 
-# Display yaml render
+# Render the YAML locally
 helm template frontend -n production .
 
 # Download
@@ -1023,15 +1022,15 @@ helm uninstall tester
 find $HOME -name *echo*
 ~/.cache/helm/repository/echo-server-0.5.0.tgz
 
-# Add Metric Server
+# Add the Metrics Server repository
 helm repo add metrics-server https://kubernetes-sigs.github.io/metrics-server/
 
-# Dowload
+# Download
 helm pull metrics-server/metrics-server --untar
 
-# Form 1
+# Option 1
 #
-# Edit Values
+# Edit values.yaml
 # Default values for metrics-server.
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
@@ -1045,8 +1044,9 @@ defaultArgs:
   - --metric-resolution=15s
   - --kubelet-insecure-tls    # <---- add this line
 
-# Form 2
+# Option 2
 #
+# Pass the values on the command line
 helm install \
   --namespace kube-system \
   --create-namespace metrics-server metrics-server/metrics-server \
@@ -1069,7 +1069,7 @@ kubectl kustomize ./dir
 # To apply the customized resources directly to your cluster, you can do:
 kubectl apply -k ./dir
 
-# This file defines the resources (Kubernetes manifests such as deployment.yaml or service.yaml) you want to manage and the modifications
+# The kustomization.yaml file defines the resources (Kubernetes manifests such as deployment.yaml or service.yaml) you want to manage and the modifications
 # (instructions for customizing these resources) you want to apply to them.
 
 # Kustomize promotes modularity by organizing configurations into bases and overlays.
@@ -1105,15 +1105,15 @@ kubectl apply -k ./dir
      service.yaml
           │
           ▼
-   Overlay escolhido
+   Selected overlay
           │
-    altera namespace
-    altera imagem
-    altera replicas
-     gera ConfigMap
+   changes namespace
+    changes image
+   changes replicas
+  generates ConfigMap
           │
           ▼
-     Manifest final
+    Final manifest
 
 
 mkdir -p k8s/base k8s/overlays/{production,sandbox}
@@ -1133,17 +1133,17 @@ myapp
         ├── kustomization.yaml
         └── service-patch.yaml
 
-# base     -> provides a shared structure, which any environment will need to have,
-# what is common in all deployments.
+# base     -> provides the shared structure that every environment needs,
+#             i.e. what is common to all deployments.
 
-# overlays -> provides the granularity of changes at the environment level.
+# overlays -> provides environment-specific changes.
 #
-# This ( name: goapp ) in base/kustomization is an attribute that was nicknamed goapp that will be
-# referenced by the environments kustomization.
+# The ( name: goapp ) entry in base/kustomization.yaml is an alias (goapp) that is
+# referenced by each environment's kustomization.
 
-# Overlays define what will be replaced at compile time.
-# In the example the patch references a complete block as namespace,
-# or just part of it as a deployment.
+# Overlays define what will be replaced at build time.
+# In this example, a complete resource is added (the namespace),
+# while only part of another resource is patched (the deployment).
 
 
 #-----------------------------------
@@ -1339,7 +1339,7 @@ spec:
 
 
 #+++++++++++++++++++++++++++++++++++
-# Build Apply
+# Build and Apply
 #+++++++++++++++++++++++++++++++++++
 k apply -k k8s/overlays/sandbox
 namespace/sandbox created
@@ -1359,14 +1359,14 @@ goapp-7558f999d9-l697l   1/1     Running   0          46s
 goapp-7558f999d9-pq9jd   1/1     Running   0          46s
 goapp-7558f999d9-r7bz9   1/1     Running   0          46s
 
-# Se eu tiver em uma pipeline CI/CD , como posso fazer replace?
-# Modificando diretamente o kustomization.yaml do overlay
+# In a CI/CD pipeline, how can I replace the image?
+# By editing the overlay's kustomization.yaml directly
 #
 cd overlays/sandbox
 export tag=1.34
 kustomize edit set image goapp=nginx:${tag}
 
-# Delete implementation
+# Delete the deployed resources
 k delete -k myapp/overlays/dev/
 ```
 
@@ -1378,36 +1378,36 @@ k delete -k myapp/overlays/dev/
 # Create Resources
 k apply -f <file-name.yml>
 
-# Apply all manifests the diretory current.
+# Apply all manifests in the current directory.
 k apply -f .
 k apply -f ./<dir>
 
-# Apply all manifeste by URL
+# Apply a manifest from a URL
 k apply -f https://<url>
 
-# Returns a list of objects and whether they are Global or linked to a namespace
+# List resource types and whether they are cluster-scoped or namespaced
 kubectl api-resources
 
-# Creates the Pod, and when closed, deletes it
+# Create the Pod and delete it when the session ends
 k run <pod-name> --image=<image-name> --rm
-# Ex:
+# Example:
 k run demo --image alpine --rm -it -- sh
 
-# Create a YAML of a Pod deployment with a service of type ClusterIP
-# By default, when specifying --expose, only IP Clusters are created
+# Generate the YAML for a Pod plus a Service of type ClusterIP
+# By default, --expose only creates ClusterIP Services
 k run demo --image nginx --port=80 --expose --dry-run=client -o yaml
 
-# If I want to create service to type NodePort?
-# After created, apply patch to determine a high port.
-# Default:30000-32767
+# What if I want a Service of type NodePort?
+# After creating it, apply a patch to set a specific high port.
+# Default range: 30000-32767
 #
 k run demo --image nginx --port=80
 k expose pod demo --port=80 --target-port=80 --type=NodePort
 k patch svc demo -p '{"spec":{"ports":[{"port":80,"targetPort":80,"nodePort":30007}]}}'
 
-# If I need to change the range?
+# What if I need to change the range?
 # kubectl get pods -n kube-system kube-apiserver-master01 -o yaml
-# Add entry
+# Add this entry:
 - --service-node-port-range=20000-40000
 
 # Add a label to a pod
@@ -1416,7 +1416,7 @@ k label pod <pod-name> <label-key>=<label-value>
 # List pods with their labels
 k get po --show-labels
 
-# List pods with specific label
+# List pods with a specific label
 k get po --selector <label-key>=<label-value>
 
 # Remove a label from a pod
@@ -1429,22 +1429,22 @@ k label po <pod-name> <label-key>-
 
 ```bash
 
-# Every pod that contains a yaml manifest in this path is a staticPod
+# Every Pod whose YAML manifest is in this path is a static Pod
 ls /etc/kubernetes/manifests/
 
-# Static Pods, not managed by the scheduler (api server), as this is an exclusive kubelet process
-# The kubelete (component that rotates on the node) is the pilot that controls the Nodes.
+# Static Pods are not managed by the scheduler (API server); they are handled exclusively by the kubelet.
+# The kubelet (the component that runs on each node) is the agent that controls the node.
 
 systemctl list-units --type=service --state=active
 systemctl status kubelet
 
-# Kubelete is programmed to read any existing manifest in /etc/kubernetes/manifests
-# Observe that in workers (workers), this directory is empty.
+# The kubelet is configured to read any manifest in /etc/kubernetes/manifests
+# Note that on worker nodes this directory is empty.
 
-# If we place any manifest inside this worker directory, it will start immediately
-# If you try to kill him he is recreated
+# If we place a manifest in this directory on a worker, the Pod starts immediately.
+# If you try to delete it, it is recreated.
 
-# Using specifically by the controlplane. Because it is static within the worker , IT IS NOT SCALABLE.
+# Used mainly by the control plane. Because it is tied to a single node, IT IS NOT SCALABLE.
 
 # At startup, the kubelet reads YAML files in the staticPodPath directory and creates Pods defined
 # in them without involving the scheduler. These are called static Pods and are used to bootstrap the control plane.
@@ -1469,15 +1469,15 @@ systemctl status kubelet
 
 ```bash
 
-# What are init Containers?
-# Container init, they are not part of the main pod process, they are generally actions that perform certain pre-requisite tasks (ex: cloning a repo).
+# What are init containers?
+# Init containers are not part of the Pod's main process; they usually perform prerequisite tasks (e.g., cloning a repo).
 
-# How to simulate?
-# This busybox image is an image that contains the essential Linux binaries, but it is not a distro where you can run apt/yum/apk commands
+# How can we simulate this?
+# The busybox image contains the essential Linux binaries, but it is not a distro where you can run apt/yum/apk.
 
 k run --image busybox --rm -it demo sh
 
-# Run while false
+# Keep looping until the name resolves
 until ping -c 1 mymysql; do echo "Trying to resolve..."; echo; sleep 1; done
 
 ping: bad address 'mymysql'
@@ -1497,14 +1497,14 @@ Trying to resolve...
 
 PING mymysql (10.97.106.196): 56 data bytes
 
-# Create the service in another TTY
-# After this action the script above starts responding.
+# Create the Service in another terminal.
+# After that, the loop above gets a response.
 
 k create service clusterip mymysql --tcp=80:80
 k delete svc mymysql
 
 
-# Applying the above scenario...
+# Applying the scenario above:
 
 cat <<EOF | k apply -f -
 apiVersion: v1
@@ -1524,7 +1524,7 @@ spec:
     args: [ "echo 'Clone repo....'; sleep 40;" ]
 EOF
 
-# I can have several init containers, and only when it finishes (passes), will the application's real container be executed.
+# A Pod can have several init containers; the application container only starts after all of them complete successfully.
 
 k get pods
 nginx   0/1     Init:0/1   0          25s
@@ -1533,8 +1533,8 @@ k logs nginx
 Defaulted container "nginx" out of: nginx, waitfordns (init)
 Error from server (BadRequest): container "nginx" in pod "nginx" is waiting to start: PodInitializing
 
-# In this context, 2 containers are created in the same pod (nginx => application and waitfordns which is my pre-deploy)
-# For me to read the logs of this "pre-deploy" called waitfordns
+# Here, 2 containers are created in the same Pod (nginx => the application, and waitfordns => my pre-deploy step).
+# To read the logs of the "pre-deploy" container called waitfordns:
 
 k logs nginx -c waitfordns -f
 Clone repo....
@@ -1546,7 +1546,7 @@ Clone repo....
 
 ```bash
 #
-# Check Pod with priorityClassName
+# Check each Pod's priorityClassName
 
 kubectl get pods -A -o custom-columns=\
 NAMESPACE:.metadata.namespace,\
@@ -1579,28 +1579,28 @@ metallb-system       metallb-speaker-9rcz4                                      
 nginx-gateway        ngf-nginx-gateway-fabric-6695c7bb9-rb2xv                    <none>
 
 k get deployments.apps -n kube-system metrics-server -o jsonpath='{.spec.priority}'
-# Didn't you bring anything?
-# Because the priority field does not exist in the Deployment object. In Kubernetes, priority is a property of the Pod, not the Deployment.
-# Deployment only contains a Pod Template (.spec.template.spec) that will be used to create the Pods.
+# Did it return nothing?
+# That's because the priority field does not exist in the Deployment object. In Kubernetes, priority is a property of the Pod, not the Deployment.
+# A Deployment only contains a Pod Template (.spec.template.spec) that will be used to create the Pods.
 #
 # The flow is:
 #
-# Deployment has priorityClassName inside .spec.template.spec.
-# The ReplicaSet creates the Pods.
-# Upon Pod creation, the Admission Controller resolves the PriorityClass.
-# Pod receives a numeric value in .spec.priority.
+# 1. The Deployment has priorityClassName inside .spec.template.spec.
+# 2. The ReplicaSet creates the Pods.
+# 3. When a Pod is created, the Priority admission controller resolves the PriorityClass.
+# 4. The Pod receives a numeric value in .spec.priority.
 
 k get pod -n kube-system metrics-server-76f9c96799-flfwk -o jsonpath='{.spec.priority}'
 2000000000
 
 
-# How do I check existing priorityclasses?
+# How do I check the existing PriorityClasses?
 k get priorityclass
 NAME                      VALUE        GLOBAL-DEFAULT   AGE   PREEMPTIONPOLICY
 system-cluster-critical   2000000000   false            41m   PreemptLowerPriority
 system-node-critical      2000001000   false            41m   PreemptLowerPriority
 
-# How to create, if you don't define a PREEMPTIONPOLICY the default is PreemptLowerPriority
+# Creating one: if you don't set a preemptionPolicy, the default is PreemptLowerPriority
 cat <<EOF | k apply -f -
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
@@ -1608,10 +1608,10 @@ metadata:
   name: critical-app-prgs
 value: 100000
 globalDefault: false
-description: "Apps Critical PRGS"
+description: "Critical apps PRGS"
 EOF
 
-# How to create, already defining a PREEMPTIONPOLICY
+# Creating one with an explicit preemptionPolicy
 cat <<EOF | k apply -f -
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
@@ -1620,7 +1620,7 @@ metadata:
 value: 100000
 preemptionPolicy: Never
 globalDefault: false
-description: "High priority whitout preempt PRGS"
+description: "High priority without preemption PRGS"
 EOF
 
 k get priorityclass
@@ -1641,32 +1641,32 @@ k get priorityclass high-priority-no-preempt-prgs -o yaml
 k get priorityclass system-cluster-critical -o jsonpath='{.preemptionPolicy}'
 
 
-# Resume
-| Objeto        | Campo                                      |
-| ------------- | ------------------------------------------ |
-| Deployment    | .spec.template.spec.priorityClassName      |
-| Pod           | .spec.priorityClassName                    |
-| Pod           | .spec.priority  (valor numérico resolvido) |
-| PriorityClass | .value                                     |
+# Summary
+| Object        | Field                                    |
+| ------------- | ---------------------------------------- |
+| Deployment    | .spec.template.spec.priorityClassName    |
+| Pod           | .spec.priorityClassName                  |
+| Pod           | .spec.priority  (resolved numeric value) |
+| PriorityClass | .value                                   |
 
 
 # PriorityClass
 #
-# PriorityClass allow you to define which pods are most important when the cluster runs out of resources.
+# A PriorityClass allows you to define which Pods are most important when the cluster runs out of resources.
 #
 # PriorityClass decides who is more important.
 #
-# PriorityClass Does not mean that the Pod cannot be removed.
+# A PriorityClass does not mean that the Pod cannot be removed.
 #
-# PriorityClass just assigns a numeric priority value to pods.
+# A PriorityClass only assigns a numeric priority value to Pods.
 #
-# It just means:
+# With preemptionPolicy: Never, it only means:
 #
-# The Pod has high priority for ordering in the scheduler.
+# The Pod is placed ahead in the scheduler queue,
 #
-# But it will not preempt lower priority Pods to get resources.
+# but it will not preempt lower-priority Pods to get resources.
 
-| Pod         | PriorityClass | Valor  |
+| Pod         | PriorityClass | Value  |
 | ----------- | ------------- | ------ |
 | coredns     | critical      | 100000 |
 | prometheus  | high          | 50000  |
@@ -1682,16 +1682,16 @@ k get priorityclass system-cluster-critical -o jsonpath='{.preemptionPolicy}'
 | high                    | 10000      |
 | system-cluster-critical | 2000000000 |
 
-# If there is a dispute over resources:urces:
+# If Pods compete for resources:
 
-# system-cluster-critical ganha.
-# high                    ganha de medium.
-# medium                  ganha de default.
-# default                 ganha de low.
+# system-cluster-critical wins.
+# high                    beats medium.
+# medium                  beats default.
+# default                 beats low.
 
 # When the cluster is unable to schedule new pods, Kubernetes can remove less important pods to make space for more important ones.
 
-What scheduler does?
+What does the scheduler do?
 
 👉 Is there a node with free resources?
     ↓
@@ -1701,18 +1701,18 @@ No
     ↓
 Yes
     ↓
-👉 If I remove some of them can I accommodate the pod?
+👉 If I remove some of them, will the Pod fit?
     ↓
 Yes
     ↓
-👉 Preempts lower priority pods
+👉 Preempt lower-priority Pods
 
 #************************************************************************
-# If I don't define PriorityClass in all pods, what happens?
+# If I don't set a PriorityClass on every Pod, what happens?
 #************************************************************************
 
-# When creating a deployment without specifying a priorityClassName, this does not mean that the Pod is not born with a pre-defined priority
-# Pod receives priority: 0
+# Creating a Deployment without a priorityClassName does not mean the Pod has no priority:
+# the Pod gets priority: 0 (unless a PriorityClass has globalDefault: true).
 k create deployment --image=nginx nginx-paulo
 
 k get pod nginx-paulo-78455bbb4-9pmsn -o jsonpath='{.spec.priority}'
@@ -1738,17 +1738,17 @@ spec:
         image: prom/prometheus
 
 
-# What is the flow for removing Pods like?
+# What does the Pod removal flow look like?
 #
-# If the deployment controls the replicaset to know how many replicas are desired,
-# and if any deployment is very critical with priorityclass Ex: ( 200000199999 ),
-# then it detects pods that have priority = 0,
-# Knowing that this is the way it works, that is, closing this Pod with low priority, to free up computational resources
-# enough for the Pod with high priorityclass to be running.
+# The Deployment controls the ReplicaSet, which knows how many replicas are desired.
+# If a very critical Deployment uses a PriorityClass, e.g. ( 100000 ),
+# the scheduler finds Pods with priority = 0
+# and terminates those low-priority Pods to free up enough compute resources
+# for the high-priority Pod to run.
 #
-# The doubt is:
-# If the pod (nginx-paulo) is controlled by a deployment, when shutting down, the scheduler will try to put it up again,
-# since the desired state fell to 0. How does it deal with this situation?
+# The question is:
+# If the Pod (nginx-paulo) is controlled by a Deployment, once it is terminated the Deployment will try to bring it back,
+# since the current replica count dropped to 0. How is this handled?
 #
 
 # Scenario:
@@ -1758,47 +1758,47 @@ Pod A (nginx-paulo)
 priority = 0
 
 Pod B (app-critica)
-priority = 200000199999
+priority = 100000
 
-# The cluster is out of sufficient resources to schedule Pod B.
+# The cluster does not have enough resources to schedule Pod B.
 
-👉 Passo 1 - Scheduler detecta falta de recursos
+👉 Step 1 - The scheduler detects a lack of resources
 
 # The Scheduler tries to place Pod B on some node:
 # 0/3 nodes available:
 # Insufficient cpu
 # Insufficient memory
 
-👉 Passo 2 - Scheduler procura vítimas
+👉 Step 2 - The scheduler looks for victims
 
-# As Pod B has much higher priority:
+# Since Pod B has a much higher priority:
 
-200000199999 > 0
+100000 > 0
 
-# the Scheduler looks for lower priority Pods that can be removed.
-# Find:
+# the scheduler looks for lower-priority Pods that can be removed.
+# It finds:
 
 nginx-paulo
 priority = 0
 
-👉 Passo 3 - Preemption
+👉 Step 3 - Preemption
 
 # The Scheduler marks Pod nginx-paulo for removal.
 # You will see events similar to:
 
 Preempting pod nginx-paulo
 
-ou
+or
 
 Preempted by higher priority pod
 
-👉 Passo 4 - Deployment percebe a perda
+👉 Step 4 - The Deployment notices the loss
 
 # Suppose the Deployment is:
 
 replicas: 1
 
-Antes:
+Before:
 
 Desired: 1
 Current: 1
@@ -1808,34 +1808,34 @@ Current: 1
 Desired: 1
 Current: 0
 
-# Deployment immediately creates a new Pod.
+# The Deployment (through its ReplicaSet) immediately creates a new Pod.
 
-👉 Passo 5 - Novo Pod fica Pending
+👉 Step 5 - The new Pod stays Pending
 
-O novo Pod herda:
+The new Pod inherits:
 
 priority = 0
 
-e tenta ser agendado.
+and tries to get scheduled.
 
 # But now the critical Pod has already occupied the freed resources.
 
-Resultado:
+Result:
 
 nginx-paulo-new    Pending
-Estado final
+Final state
 app-critica        Running
-priority=200000199999
+priority=100000
 
 nginx-paulo-new    Pending
 priority=0
 
-# Deployment keeps wanting:
+# The Deployment still wants:
 
 replicas: 1
 
 # but cannot reach this state because there are no resources available.
-# How this appears in practice
+# How this looks in practice:
 
 Deployment:
 
@@ -1850,7 +1850,7 @@ ReplicaSet:
 
 k get rs
 
-Mostrará:
+It will show:
 
 DESIRED   CURRENT   READY
 1         1         0
@@ -1861,9 +1861,9 @@ k get pods
 nginx-paulo-xxxxx   Pending
 
 # When will the Pod start running again?
-# When any of these situations occur:
+# When any of the following happens:
 
-# Critical Pod is removed.
+# The critical Pod is removed.
 # A new node joins the cluster.
 # Resources are released.
 # The cluster scales out.
@@ -1874,47 +1874,47 @@ Pending -> Running
 
 
 #***********************************************************************
-# How the scheduler chooses Pods that were preempted
+# How the scheduler chooses which Pods to preempt
 #***********************************************************************
 
-# The mechanism that determines whether to "kill" the pods is Preemption,
-# executed by the scheduler, when a high priority pod cannot be scheduled due to lack of resources.
+# The mechanism that decides whether to "kill" Pods is preemption,
+# performed by the scheduler when a high-priority Pod cannot be scheduled due to lack of resources.
 #
-# Preemption and which removes less important pods.
+# Preemption is what removes less important Pods.
 #
-# And does the scheduler remove any lower priority pods?
+# Does the scheduler remove just any lower-priority Pods?
 # No.
 # It tries to find the smallest possible set of pods to free up resources.
 
 # Notes:
 
 # Node:
-👉 CPU livre = 500m
+👉 Free CPU = 500m
 
-# Novo pod:
+# New Pod:
 👉 CPU = 2 cores
 👉 Priority = 100000
 
-# Exist:
+# Existing Pods:
 Pod1 Priority=0 CPU=500m
 Pod2 Priority=0 CPU=500m
 Pod3 Priority=0 CPU=1000m
 
 # The scheduler realizes:
-👉 Pod3 sozinho libera 1 CPU
-Não basta.
+👉 Pod3 alone frees 1 CPU
+Not enough.
 
 👉 Pod1 + Pod2 + Pod3
-Libera 2 CPUs
-Basta.
+Frees 2 CPUs
+Enough.
 
 # Scheduler → PriorityClass/Preemption (who enters the node).
-# Kubelet → QoS/Eviction (who leaves the node when there is a lack of memory).
+# Kubelet → QoS/Eviction (who leaves the node when it runs low on memory).
 
 #************************************************************************
 # How to implement
 #************************************************************************
-Ex:
+Example:
 
 cat <<EOF | k apply -f -
 apiVersion: scheduling.k8s.io/v1
@@ -1923,8 +1923,8 @@ metadata:
   name: critical-app
 value: 100000
 globalDefault: false
-description: "Aplicações críticas"
-
+description: "Critical applications"
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -1946,10 +1946,10 @@ spec:
 EOF
 
 #***********************************************************************
-👉 Are there pods that cannot be preempted?
+👉 Are there Pods that cannot be preempted?
 #***********************************************************************
 
-Sim.
+Yes.
 
 👉 If I set...
 
@@ -1980,10 +1980,10 @@ spec:
 # and controls whether that pod can preempt other pods during scheduling.
 #
 
-| Valor                  | Significado                                          |
-| ---------------------- | ---------------------------------------------------- |
-| PreemptLowerPriority   | Standard. Can remove lower priority pods.            |
-| Never                  | Never remove other pods to get scheduling.           |
+| Value                | Meaning                                     |
+| -------------------- | ------------------------------------------- |
+| PreemptLowerPriority | Default. Can preempt lower-priority Pods.   |
+| Never                | Never preempts other Pods to get scheduled. |
 
 
 k describe priorityclass critical-app
@@ -2001,7 +2001,7 @@ k get events -A | grep -i preempt
 # View scheduler events
 k get events -A --field-selector reason=FailedScheduling
 
-# View Policy
+# View the preemption policy
 k get pod <pod> -o jsonpath='{.spec.preemptionPolicy}'
 
 system-cluster-critical → PreemptLowerPriority
@@ -2018,12 +2018,12 @@ dev/test                → Never
 # 🚀 Create Object - Pod / Replace Entrypoint
 
 ```bash
-# Pod will rise and then die, as entrypoint waits for a command
-# Ex: terraform plan , terraform apply
+# The Pod starts and then exits, because the image's entrypoint expects a command
+# e.g. terraform plan, terraform apply
 #
 k neat <<< $(k run --image hashicorp/terraform terraform --dry-run=client -o yaml) | k apply -f -
 
-# Set sleep big
+# Option 1: override the command with a long sleep
 cat <<EOF | k apply -f -
 apiVersion: v1
 kind: Pod
@@ -2040,7 +2040,7 @@ spec:
       - "9999999"
 EOF
 
-# Set While true infinite
+# Option 2: override the command with an infinite while loop
 cat <<EOF | k apply -f -
 apiVersion: v1
 kind: Pod
@@ -2058,7 +2058,7 @@ EOF
 ```
 [Menu](#-menu)
 
-# 🚀 Create Object - Pod / Multi Containers
+# 🚀 Create Object - Pod / Multi-Container Pods
 
 ```bash
 
@@ -2088,46 +2088,46 @@ k logs multicontainers
 k logs multicontainers -c nginx
 k logs multicontainers -c debug
 
-# Accessing debug container
+# Access the debug container
 k exec -it multicontainers -c debug -- sh
 ps fax
 ```
 [Menu](#-menu)
 
-# 🚀 Create Object - Pod / Accessing Pod Without Kubectl Via Nsenter
+# 🚀 Create Object - Pod / Accessing a Pod Without kubectl via nsenter
 
 ```bash
-# Where is the deployment running?
+# Which node is the Pod running on?
 k get pods -o wide
 
 
-# Install package jq
+# Install the jq package
 apt update && apt install jq
 crictl ps | grep multicontainers
 
-# Accessing a Pod without kubectl, to do this connect via ssh to the worker where the Pod is running
-# Use crictl to access this Container directly from the Worker.
+# To access a Pod without kubectl, connect via SSH to the worker where the Pod is running
+# and use crictl to access the container directly from the worker.
 crictl ps | grep multicontainers
 
 dfa92a11e4461       a40c03cbb81c5       22 hours ago        Running             debug               0                   73cd0774bbfec       multicontainers         default
 84cdb66aba237       5cdef4ac3335f       22 hours ago        Running             nginx               0                   73cd0774bbfec       multicontainers         default
 
-# Directly accessing the container
+# Access the container directly
 crictl exec -it dfa92a11e4461 sh
 
-# Another way to access this pod is using ( nsenter )
-# nsenter (Namespace Enter => If typed alone enter the prompt for the first container in the list)
-# Network namespace => Run the command within the network namespace of this process
+# Another way to access this Pod is with nsenter
+# nsenter (namespace enter) => runs a program inside the namespaces of another process
+# -n (network namespace) => runs the command inside the network namespace of that process
 nsenter --help
 
-# Accessing the Pod that runs the sleep process within the Pod's perspective, in the same network namespace.
+# Access the container running the sleep process from the Pod's perspective (same network namespace).
 #
-# Query the container manifests and retrieve the PID
+# Inspect the container and get its PID
 crictl inspect dfa92a11e4461 | jq -r '.info.pid'
 148192
 
-# ****NOTE: ****If you DO NOT PASS THE "-n" (container perspective, using the network namespace), the command will use
-# the host's perspective (host network) and you will not be able to reach the service
+# ****NOTE:**** If you DO NOT PASS "-n" (container perspective, using its network namespace), the command runs
+# from the host's perspective (host network) and you will not be able to reach the service.
 nsenter -t 148192 -n ls /
 nsenter -t 148192 -n curl localhost
 ```
@@ -2140,19 +2140,19 @@ nsenter -t 148192 -n curl localhost
 
 # https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
 
-# A Pod is given a deadline to finish gracefully, which is 30 seconds by default. In other words, the application must go up in this time interval and exit with status code 0.
+# A Pod is given a deadline to shut down gracefully, which is 30 seconds by default. In other words, the application must finish within this interval and exit with status code 0.
 
-# After 30 seconds, the kubelet sends a sigkill signal to the application, and kills the process immediately.
+# After 30 seconds, the kubelet sends a SIGKILL to the application, killing the process immediately.
 
-# We can manipulate this life cycle, configure a yaml so that whenever a sigterm is received, an action is performed with a little more than the standard 30 seconds.
+# We can hook into this lifecycle: configure the YAML so that an action runs before the container is stopped, and allow a bit more than the default 30 seconds.
 
-# Ex:
+# Example:
 k get pods nginx -o wide
 nginx   1/1     Running   0          42h   10.244.1.12   worker01   <none>           <none>
 
-# Upload another deploy with lifecycle
-# When closed, before closing this pod it will send a curl to Nginx
-# It could be a notification on slack informing that Pod was recycled.
+# Deploy another Pod with a lifecycle hook
+# When this Pod is terminated, it first sends a curl request to Nginx.
+# In practice, it could be a Slack notification saying the Pod was recycled.
 
 cat <<EOF | k apply -f -
 apiVersion: v1
@@ -2178,24 +2178,24 @@ spec:
               - curl 10.244.1.12
 EOF
 
-# Monitoring Logs
+# Watch the logs
 k logs nginx -f
 
-# When killing the Pod ( pod-lifecycle ) I should receive a curl in the logs above.
+# When you delete the Pod ( pod-lifecycle ), a curl request should show up in the logs above.
 k delete pod pod-lifecycle -n default
 
-# You should receive a notification in the Nginx pod logs
+# You should see the request in the Nginx Pod logs
 10.244.1.16 - - [23/Feb/2026:14:27:47 +0000] "GET / HTTP/1.1" 200 615 "-" "curl/8.14.1" "-"
 
-# If the command (curl/script) takes more than 30 seconds to execute, I can adjust this by setting
-# a value that satisfies my need.
+# If the command (curl/script) takes more than 30 seconds to run, you can adjust this by setting
+# a value that fits your needs.
 - terminationGracePeriodSeconds: 60
 
 ```
 
 [Menu](#-menu)
 
-# 🚀 Create Object - Pod / Ephemeral containers Debug
+# 🚀 Create Object - Pod / Debugging with Ephemeral Containers
 
 ```bash
 # Ephemeral containers
@@ -2208,9 +2208,9 @@ k delete pod pod-lifecycle -n default
 # such as inspecting the Pod’s environment or running debugging tools.
 #
 # Unlike regular containers defined in the Pod’s specification (podSpec),
-# ephemeral containers are added dynamically via the ephemeralcontainers sub-resource of the Kubernetes API
+# ephemeral containers are added dynamically via the ephemeralcontainers sub-resource of the Kubernetes API.
 #
-# Below are some important key characteristics of ephemeral containers:
+# Below are some key characteristics of ephemeral containers:
 
 • Ephemeral containers are not restarted automatically if they exit.
 
@@ -2224,8 +2224,8 @@ not defined in the PodSpec. As a result, you cannot create them using kubectl ed
 allowing you to inspect running processes and connectivity issues directly.
 
 #
-# Ex:
-# Generate model
+# Example:
+# Generate a template
 #
 k neat <<< $(k create ns production --dry-run=client -o yaml)
 
@@ -2311,7 +2311,7 @@ NAME                     READY   STATUS    RESTARTS   AGE
 nginx-847974dbd8-jk9cs   1/1     Running   0          27s
 
 
-# Now go running Pod Debug
+# Now run a debug container in the Pod
 kubectl debug -it nginx-847974dbd8-jk9cs \
   -n production \
   --image=ubuntu:24.04 \
@@ -2319,10 +2319,10 @@ kubectl debug -it nginx-847974dbd8-jk9cs \
   --profile=general
 
 • nginx-847974dbd8-jk9cs:
-# Pod name target.
+# Target Pod name.
 
 • -n production:
-# The command needs running in same namespace that Pod target.
+# The command must run in the same namespace as the target Pod.
 
 • --target=nginx:
 # The --target parameter expects the name of the container that is running inside the pod.
@@ -2340,12 +2340,11 @@ root@nginx-847974dbd8-jk9cs:/# curl nginx
   </h1>
 </html>
 
-# In another TTY check Ephemeral containers
+# In another terminal, check the ephemeral containers
 k describe pod nginx-847974dbd8-jk9cs -n production
 k get pod nginx-847974dbd8-jk9cs -n production -o json | jq '.spec.ephemeralContainers'
 
-# NOTES.
-# :.
+# NOTES:
 # Each execution of `kubectl debug` with `--target=nginx` adds a new ephemeral container. It does not reuse the previous one.
 k get pod nginx-847974dbd8-jk9cs -n production \
   -o jsonpath='{.spec.ephemeralContainers[*].name}{"\n"}'
@@ -2375,8 +2374,7 @@ k get pod nginx-847974dbd8-jk9cs -n production \
 debugger-tsgkj -> {"running":{"startedAt":"2026-09-18T08:25:06Z"}}
 debugger-x4gv7 -> {"terminated":{"containerID":"containerd://b8eafb452cf30aaf1403eeb3af3e6b2423abdfb23152ce74eda7f8414210ccd0","exitCode":0,"finishedAt":"2026-09-18T08:24:33Z","reason":"Completed","startedAt":"2026-09-18T08:22:23Z"}}
 
-# NOTES
-# .:
+# NOTES:
 
 # There is no `kubectl delete ephemeral-container` command to simply remove one of them.
 # By design, they are temporary—intended for debugging—but the API does not allow them to be removed individually from the Pod;
@@ -2396,10 +2394,10 @@ metadata:
   name: prgs
 EOF
 
-# It is a Global object
+# It is a cluster-scoped object
 k api-resources | grep namespace
 
-# Creating by command line
+# Creating it from the command line
 k create ns familia
 
 $ kubectl get ns linuxcon -o yaml
@@ -2410,12 +2408,12 @@ $ kubectl get ns/linuxcon -o yaml
 k neat <<< $(k create ns familia --dry-run=client -o yaml)
 k neat <<< $(k create ns familia --dry-run=client -o yaml)
 
-# We will talk later about Resource Limits, but since we are on the namespace topic,
-# and this feature applies to the namespace we will address this issue here.
+# We will cover Resource Limits later, but since we are on the namespace topic
+# and this feature applies to namespaces, we will address it here.
 #
 # LimitRange works as a "customs policy" for the Namespace.
 # Instead of having to manually write the limits and requests blocks in each Deployment file,
-# LimitRange does this automatically for any Pod that spawns there.
+# LimitRange does this automatically for any Pod created there.
 
 cat <<EOF | k apply -f -
 apiVersion: v1
@@ -2433,7 +2431,7 @@ spec:
     type: Container
 EOF
 
-# Create a deployment and link it to the namespace
+# Create the LimitRange in the namespace
 kubectl create -f low-resource-range.yaml -n low-usage-limit
 
 # Check
@@ -2449,11 +2447,11 @@ kubectl -n low-usage-limit get pod limited-hog-2556092078-wnpnv -o yaml
 # 🚀 Create Object - Deployment
 
 ```bash
-# Deployment => Stateless application (Scalable applications)
-# Stateless, does not depend on a state.
-# Statless is the ability of the application to be scalable.
+# Deployment => stateless applications (scalable applications)
+# Stateless: does not depend on stored state.
+# Being stateless is what allows the application to scale.
 #
-# A Deployment is a controller that manages ReplicaSets and their associated Pod,
+# A Deployment is a controller that manages ReplicaSets and their associated Pods,
 # ensuring the desired state (e.g., number of replicas, pod configuration) is maintained.
 # At the top is a Deployment, which manages a ReplicaSet, and in turn, the ReplicaSet ensures the correct number of Pods are running.
 
@@ -2462,12 +2460,12 @@ k create deployment --image=nginx nginx-paulo
 
 k neat <<< $(k get deployment nginx-paulo -o yaml)
 
-# Deployment ensures that the pod is recreated, even if the Pod is deleted.
+# The Deployment ensures the Pod is recreated, even if it is deleted.
 k delete pod nginx-paulo-5b98995fcc-25zj6
 
 k delete deployment nginx-paulo
 
-# This is cleaner
+# This output is cleaner
 k neat <<< $(k create deployment --image=nginx nginx-paulo --replicas=2 --dry-run=client -o yaml)
 
 apiVersion: apps/v1
@@ -2498,9 +2496,9 @@ k scale deploy <deployment-name> --replicas=2
 # Update container image in a deployment
 k set image deploy <deployment-name> nginx=<image-name>
 
-# This creates a deployment....
+# All of these create a Deployment...
 #
-# ***** If the commands below create Deployments , what is the difference between them? **********
+# ***** If the commands below all create Deployments, what is the difference between them? **********
 #
 k create deployment nginx --image=nginx
 k create -f first.yaml
@@ -2509,19 +2507,19 @@ k replace -f first.yaml --force
 #
 # ************************************************************************************************
 
-# First let's create a deployment
+# First, let's create a Deployment
 
 k create deployment nginx --image=nginx
 k get deployments.apps nginx -o yaml  > first.yaml
 
-# Clean the fields ( creationTimestamp: ,resourceVersion: , uuid: and after status: )
+# Remove these fields ( creationTimestamp:, resourceVersion:, uid: and everything from status: onward )
 vi first.yaml
 
 k delete deployments.apps nginx
 k create -f first.yaml
 
-# When using ( k create ), a new one is created. If the deployment already exists, the command is refused.
-# The command below should return empty, becasuse as it is a new object, a new deployment.
+# ( k create ) always creates a new object. If the Deployment already exists, the command fails.
+# The command below should not show a last-applied-configuration annotation, because this is a brand-new object.
 k get deploy nginx -o jsonpath='{.metadata.annotations}'
 k get deploy nginx -o yaml > second.yaml
 
@@ -2553,16 +2551,16 @@ diff first.yaml second.yaml
 >   updatedReplicas: 1
 
 
-# Apply performs an intelligent update (patch).
-# This annotation is only created with apply and not with create.
+# apply performs a smart update (patch).
+# The last-applied-configuration annotation is only created by apply, not by create.
 # It stores a complete copy of the manifest that was applied.
 #
 # It compares:
 #
-- The new manifesto
-- The current state of the object
-- The last applied configuration (annotation)
-- And only change what is necessary.
+- the new manifest
+- the current state of the object
+- the last applied configuration (annotation)
+- and then changes only what is necessary.
 
 k apply -f first.yaml
 
@@ -2570,60 +2568,60 @@ k get deploy nginx -o jsonpath='{.metadata.annotations}'
 {"deployment.kubernetes.io/revision":"1","kubectl.kubernetes.io/last-applied-configuration":"{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{\"deployment.kubernetes.io/revision\":\"1\"},\"generation\":1,\"labels\":{\"app\":\"nginx\"},\"name\":\"nginx\",\"namespace\":\"default\"},\"spec\":{\"progressDeadlineSeconds\":600,\"replicas\":1,\"revisionHistoryLimit\":10,\"selector\":{\"matchLabels\":{\"app\":\"nginx\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":\"25%\",\"maxUnavailable\":\"25%\"},\"type\":\"RollingUpdate\"},\"template\":{\"metadata\":{\"labels\":{\"app\":\"nginx\"}},\"spec\":{\"containers\":[{\"image\":\"nginx\",\"imagePullPolicy\":\"Always\",\"name\":\"nginx\",\"resources\":{},\"terminationMessagePath\":\"/dev/termination-log\",\"terminationMessagePolicy\":\"File\"}],\"dnsPolicy\":\"ClusterFirst\",\"restartPolicy\":\"Always\",\"schedulerName\":\"default-scheduler\",\"securityContext\":{},\"terminationGracePeriodSeconds\":30}}}}\n"}
 
 
-| Comand                            | Salve last-applied-configuration?   |
-| --------------------------------- | ----------------------------------- |
-| kubectl create -f                 | ❌ No                               |
-| kubectl create --save-config -f   | ✅ yes                              |
-| kubectl apply -f                  | ✅ yes                              |
-| kubectl replace -f                | ❌ No                               |
-| kubectl edit                      | ❌ No                               |
+| Command                         | Saves last-applied-configuration? |
+| ------------------------------- | --------------------------------- |
+| kubectl create -f               | ❌ No                             |
+| kubectl create --save-config -f | ✅ Yes                            |
+| kubectl apply -f                | ✅ Yes                            |
+| kubectl replace -f              | ❌ No                             |
+| kubectl edit                    | ❌ No                             |
 
 
 k replace -f first.yaml --force
 
 # replace sends the entire object, i.e.:
-# "Forget the current object and replace with this one."
+# "Forget the current object and replace it with this one."
 #
 # What about --force?
-# Here it changes completely.
-# He literally does...
+# That changes things completely.
+# It literally does:
 #
 # kubectl delete deployment nginx
 # kubectl create -f first.yaml
 
-| Comand              | Create object | Update object exist     | Salve last-applied-configuration |
-| ------------------- | ------------- | ----------------------- | -------------------------------- |
-| kubectl create -f   | ✅            | ❌ (fails if exists)    | ❌                               |
-| kubectl apply -f    | ✅            | ✅                      | ✅                               |
+| Command           | Creates object | Updates existing object | Saves last-applied-configuration |
+| ----------------- | -------------- | ----------------------- | -------------------------------- |
+| kubectl create -f | ✅             | ❌ (fails if it exists) | ❌                               |
+| kubectl apply -f  | ✅             | ✅                      | ✅                               |
 
 k replace -f first.yaml --force
 deployment.apps "nginx" deleted from default namespace
 deployment.apps/nginx replaced
 
-# Observ the output:
+# Note the output:
 deployment deleted
 deployment replaced
 
-| Comamnd              | Update           | Recreate object | Keeps UID  | Rolling Update         |
-| -------------------- | ---------------- | --------------- | ---------- | ---------------------- |
-| apply -f             | ✅               | ❌              | ✅          | ✅                    |
-| replace -f           | ✅ (PUT Full)    | ❌              | ✅          | Depends on the change |
-| replace --force -f   | ❌                | ✅             | ❌          | ❌                    |
-| delete` + `create    | ❌                | ✅             | ❌          | ❌                    |
+| Command            | Update        | Recreates object | Keeps UID | Rolling update        |
+| ------------------ | ------------- | ---------------- | --------- | --------------------- |
+| apply -f           | ✅            | ❌               | ✅        | ✅                    |
+| replace -f         | ✅ (full PUT) | ❌               | ✅        | Depends on the change |
+| replace --force -f | ❌            | ✅               | ❌        | ❌                    |
+| delete + create    | ❌            | ✅               | ❌        | ❌                    |
 
-# We will still talk about Service, but out of curiosity....
-# If you want to export this deployment, would we be able to do it?
+# We will cover Services later, but out of curiosity...
+# If we want to expose this Deployment, can we do it?
 #
 k expose deployment/nginx
 error: couldn't find port via --port flag or introspection
 
-# Why can't we do it???
-# Deployment needs to define the port that the container listens to.
+# Why not?
+# The Deployment must define the port the container listens on.
         ports:
         - containerPort: 80
           protocol: TCP
 
-# After changing and inserting the port...
+# After adding the port:
 k expose deployment/nginx
 service/nginx exposed
 
@@ -2641,12 +2639,12 @@ nginx   ClusterIP   10.96.240.171   <none>        80/TCP    35s
 #
 # It is the ability of Kubernetes to automatically fix problems.
 
-| Concept         | What does it do                          |
-| --------------- | -----------------------------------      |
-| Self-healing    | Maintains desired state (recreates Pods) |
-| Resource limits | Sets maximum consumption                 |
-| Eviction        | Remove Pods due to resource pressure     |
-| Preemption      | Remove Pods by priority                  |
+| Concept         | What it does                                 |
+| --------------- | -------------------------------------------- |
+| Self-healing    | Maintains the desired state (recreates Pods) |
+| Resource limits | Sets maximum consumption                     |
+| Eviction        | Removes Pods due to resource pressure        |
+| Preemption      | Removes Pods based on priority               |
 ```
 
 [Menu](#-menu)
@@ -2660,47 +2658,47 @@ k scale deploy/dev-web --replicas=4
 ```
 [Menu](#-menu)
 
-# 🚀 Create Object - Request Limits
+# 🚀 Create Object - Resource Requests
 
 ```bash
-# Memoria => Limits   ( Hard ) => 1G
+# Memory  => Limits   ( Hard ) => 1G
 #         => Requests ( Soft ) => 200M
 
 # CPU     => Limits   ( Hard )
 #         => Requests ( Soft )
 
-# Soft limit => It is the limit that the system actually applies at the moment.
-# A process can open 1024 descriptors
+# Soft limit => the limit the system actually enforces right now.
+# A process can open 1024 file descriptors
 ulimit -n
 1024
 
 ulimit -n 4096
 4096
 
-# Hard Limit => It is the maximum ceiling that Soft can reach.
+# Hard limit => the maximum value the soft limit can be raised to.
 
 # A process can have 1,048,576 simultaneous files/sockets
-# This is the maximum ceiling that Soft can reach
+# This is the maximum the soft limit can reach
 ulimit -Hn
 1048576
 
 # ==========================================================================
-# It is the resource available on the Worker (Where it will receive the workload)
+# Requests are about the resources available on the worker (where the workload will run)
 # Note:
-# Request is always used when a pod is placed inside a node.
-# It is taken into account when choosing the node where the pod will be placed.
-# Kube-schedules decides which worker my pod will run on, it evaluates the resources.
+# Requests are always used when a Pod is placed on a node.
+# They are taken into account when choosing the node for the Pod.
+# The kube-scheduler decides which worker the Pod will run on by evaluating these resources.
 # ==========================================================================
 #
-# When I define the number of Requests, it is this number that the scheduler would take
-# into account to determine which worker the pod
-# go to work. Set to 200M for example, if the worker has 500MB free it would put ,
-# because it is within the value that woker can support.
+# The requests value is what the scheduler takes into account
+# to decide which worker the Pod
+# will run on. If it is set to 200M, for example, and the worker has 500MB free, the Pod can go there,
+# because it is within what the worker can support.
 
-# Manifest Request: 1 cpu / 4 GB Ram
+# Manifest requests: 1 CPU / 4 GB RAM
 k apply -f manifesto.yaml
 
-# The scheduler will only schedule this Pod on a node that has at least 1 CPU and 4 GB of Ram available
+# The scheduler will only schedule this Pod on a node that has at least 1 CPU and 4 GB of RAM available
 
 apiVersion: apps/v1
 kind: Deployment
@@ -2726,25 +2724,25 @@ spec:
             cpu: 1
             memory: 4G
 
-# How to read Node capacity?
+# How do I check node capacity?
 k get nodes
 k describe node <node-name>
 k top nodes
 
 # CPU:
-# It is reported in number, vcpu quantity or percentage
-# 100m (10% of cpu) milicpu or millicore
-# 0.1 (10% of cpu)
+# Expressed as a number of vCPUs or in millicores
+# 100m (10% of a CPU) = millicpu or millicore
+# 0.1 (10% of a CPU)
 # Memory:
-# It is reported in M/G ex: 500M
+# Expressed in M/G, e.g. 500M
 ```
 [Menu](#-menu)
 
-# 🚀 Create Object - Resources Limits
+# 🚀 Create Object - Resource Limits
 
 ```bash
 
-# This configuration ensures that the container has guaranteed access to a minimum amount of resources while preventing it from consuming more than the specified limits, protecting other workloads on the node. In addition to setting resource parameters at the Pod leve.
+# This configuration ensures that the container has guaranteed access to a minimum amount of resources while preventing it from consuming more than the specified limits, protecting other workloads on the node. Resource parameters can also be set at the Pod level.
 
 k explain
 k explain deployment.spec
@@ -2756,27 +2754,28 @@ k explain deployment.spec.template.spec.containers.resources.requests
 
 # Cgroup => Container resource limits
 #
-# Cgroups (Control Groups) are a feature of the Linux kernel that allow:
+# Cgroups (Control Groups) are a feature of the Linux kernel that allow you to:
 # - Limit CPU
-# - Limit memória
+# - Limit memory
 # - Limit I/O
 # - Control number of processes
 # - Measure consumption
-# - Containers (Docker, containerd, CRI-O) use cgroups to enforce these limits.
+#
+# Container runtimes (Docker, containerd, CRI-O) use cgroups to enforce these limits.
 
-# Nomenclature manifestos Yaml
-# 100m ( 10 % da cpu ) mili-cpu / mili-core
-# 0.1  ( 10% da cpu )
-# Memory is Informed in M/G ex: 500M
+# Units in YAML manifests
+# 100m ( 10% of a CPU ) millicpu / millicore
+# 0.1  ( 10% of a CPU )
+# Memory is expressed in M/G, e.g. 500M
 
-# If the container exceeds the defined 64MB
+# If the container exceeds its memory limit (512M in the example below)
 # 👉 Kernel runs OOM Killer
 # 👉 The container dies
 
-# But what if you don't define limit?
+# But what if you don't define a limit?
 # 👉 The container can consume all of the node’s memory
-# 👉 May cause global OOM
-# 👉 Can kill other pods
+# 👉 It may cause a node-wide OOM
+# 👉 It can get other Pods killed
 
 apiVersion: apps/v1
 kind: Deployment
@@ -2811,9 +2810,9 @@ spec:
 # 🚀 Create Object - ReplicaSet
 
 ```bash
-# It is an object in the Cluster, responsible for ensuring a specific number of Pods are always running.
+# It is a cluster object responsible for ensuring that a specific number of Pods is always running.
 
-# A ReplicaSet manages the lifecycle of Pods, ensuring the specified number of replicas are running and handling updates or failures
+# A ReplicaSet manages the lifecycle of Pods, ensuring the specified number of replicas are running and handling failures:
 # if a Pod fails or is deleted, the ReplicaSet automatically creates a replacement.
 
 # Retrieve the manifest
@@ -2823,7 +2822,7 @@ k get rs
 NAME                    DESIRED   CURRENT   READY   AGE
 nginx-paulo-78455bbb4   1         1         1       12m
 
-# Replace Image, forces the replicaset to be changed.
+# Changing the image forces a new ReplicaSet to be created.
 k neat <<< $(k get deployment nginx-paulo -o yaml) | sed 's/image: nginx/image: httpd/' | k apply -f -
 
 k get rs
@@ -2831,15 +2830,15 @@ NAME                     DESIRED   CURRENT   READY   AGE
 nginx-paulo-78455bbb4    0         0         0       14m
 nginx-paulo-7bd98bdb44   1         1         1       26s
 
-# The zeroed replicaset is kept for restore purposes.
-# Deployments are the ones who create the replicasets
+# The ReplicaSet scaled to zero is kept for rollback purposes.
+# Deployments are what create ReplicaSets.
 #
-# How does ReplicaSet know where to deploy?
-# A: The labels are intended to guide the replicaset so that it identifies which Pod it will manage.
-# It is also used to direct that a pod can deploy to a given worker.
-# The deployment manages the Pods linked to a certain label, this is due to matchLabels.
+# How does a ReplicaSet know which Pods to manage?
+# A: Labels guide the ReplicaSet so it can identify the Pods it manages.
+# Labels are also used to direct a Pod to a given worker.
+# The Deployment manages the Pods that carry a certain label, through matchLabels.
 #
-# Label scope deployment
+# Label scope in a Deployment
 
 apiVersion: apps/v1
 kind: Deployment
@@ -2862,7 +2861,7 @@ spec:
       - image: httpd
         name: nginx
 
-# Show labels only for deployment scope
+# Show labels at the Deployment level only
 k get deployment --show-labels
 NAME          READY   UP-TO-DATE   AVAILABLE   AGE   LABELS
 nginx-paulo   1/1     1            1           27m   app=nginx-paulo,environment=development
@@ -2871,9 +2870,9 @@ k get pods --show-labels
 NAME                           READY   STATUS    RESTARTS   AGE   LABELS
 nginx-paulo-7bd98bdb44-p9qk8   1/1     Running   0          15m   app=nginx-paulo,pod-template-hash=7bd98bdb44
 
-Se eu quiser add label para pod tenho que fazer isso abaixo do objeto spec
+# To add a label to the Pod, set it under spec.template.metadata.labels
 
-# Set Labels at Pod Scope
+# Set labels at the Pod level
 
 apiVersion: apps/v1
 kind: Deployment
@@ -2938,7 +2937,7 @@ Selector:     system=ReplicaOne
 kubectl delete rs rs-one --cascade=orphan
 replicaset.apps "rs-one" deleted
 
-# Check Pod running
+# Check that the Pods are still running
 kubectl get po
 NAME           READY   STATUS    RESTARTS   AGE
 rs-one-2p9x4   1/1     Running   0          7m
@@ -2949,7 +2948,7 @@ NAME           READY   STATUS    RESTARTS   AGE   SYSTEM
 rs-one-2p9x4   1/1     Running   0          7m    ReplicaOne
 rs-one-3c6pb   1/1     Running   0          7m    ReplicaOne
 
-# Delete Replicaset
+# The ReplicaSet is gone
 kubectl describe rs rs-one
 Error from server (NotFound): replicasets.apps "rs-one" not found
 
@@ -2976,8 +2975,7 @@ spec:
         - containerPort: 80
 EOF
 
-# We will now isolate a Pod from its ReplicaSet. Begin by editing the label of a Pod. We will change the system: parameter to be IsolatedPod.
-# ReplicaOne
+# We will now isolate a Pod from its ReplicaSet. Begin by editing the label of a Pod: change the system: label from ReplicaOne to IsolatedPod.
 
 kubectl edit pod rs-one-c2qs9
 # or
@@ -3005,30 +3003,30 @@ rs-one-2p9x4   1/1     Running   0          7m
 kubectl delete pod -l system=IsolatedPod
 
 # Questions
-# 1) Why do pods survive after replicaset has been shut down?
+# 1) Why do the Pods survive after the ReplicaSet is deleted?
 --cascade=orphan
 
-Delete the replicaset , but do not delete the children.
+It deletes the ReplicaSet, but not its children (the Pods).
 
 The ReplicaSet has an ownerReference on the Pods:
 ownerReferences:
 - kind: ReplicaSet
   name: rs-one
 
-Without the "orphan" parameter the pods would have been killed.
+Without "orphan", the Pods would have been deleted too.
 
-# 2) When recreating the replicaset, shouldn't I recreate the Pods?
+# 2) When the ReplicaSet is recreated, shouldn't it create new Pods?
 Desired: 2 Pods
 Existing: 2 Pods
-I already have 2 compatible Pods. I don\'t need to create anything
+There are already 2 matching Pods, so nothing needs to be created.
 
-# 3) Does this new replicaset manage the old pods, pods created by the first replicaset?
-The orphaned Pods continued with the label, this allows it to find the Pod.
+# 3) Does the new ReplicaSet manage the old Pods created by the first ReplicaSet?
+Yes. The orphaned Pods kept the label, which lets the new ReplicaSet find them.
 selector:
   matchLabels:
     system: ReplicaOne
 
-# 4) When isolating a Pod, it creates a third, why? Is it related to the number of replicas?
+# 4) When a Pod is isolated, a third one is created. Why? Is it related to the number of replicas?
 Pod A -> system=ReplicaOne
 Pod B -> system=ReplicaOne
 
@@ -3039,19 +3037,19 @@ Pod B -> system=IsolatedPod
 
 Controlled total = 1
 
-then:
+so a new Pod is created:
 Pod A -> ReplicaOne
 Pod B -> IsolatedPod
 Pod C -> ReplicaOne
 
-# 5) Why did the label change make Kubernetes understand that this pod was no longer part of the replicaset?
-Why ReplicaSet controls Pods by matchLabels
+# 5) Why did the label change make Kubernetes treat this Pod as no longer part of the ReplicaSet?
+Because the ReplicaSet controls Pods through matchLabels:
 selector:
   matchLabels:
     system: ReplicaOne
 
-# 6) Can I say that the pod that was manipulated by label was unlinked from the replicaset?
-Yes. The Pod no longer corresponds to the selector after the change.
+# 6) Can I say that the relabeled Pod was unlinked from the ReplicaSet?
+Yes. After the change, the Pod no longer matches the selector.
 
 ```
 [Menu](#-menu)
@@ -3060,13 +3058,13 @@ Yes. The Pod no longer corresponds to the selector after the change.
 
 ```bash
 
-# What are my replicasets?
+# What are my ReplicaSets?
 k get rs
 NAME                     DESIRED   CURRENT   READY   AGE
 nginx-paulo-78455bbb4    0         0         0       38m
 nginx-paulo-7bd98bdb44   1         1         1       24m
 
-# History Rollout
+# Rollout history
 k rollout history deployment/nginx-paulo
 deployment.apps/nginx-paulo
 REVISION  CHANGE-CAUSE
@@ -3076,7 +3074,7 @@ REVISION  CHANGE-CAUSE
 # If you want to follow a rollout in real time
 watch k rollout status deployment/nginx-paulo
 
-# Making background to go back to the previous version
+# Roll back to the previous version
 k rollout undo deployment/nginx-paulo --to-revision=1
 deployment.apps/nginx-paulo rolled back
 
@@ -3087,16 +3085,16 @@ REVISION  CHANGE-CAUSE
 2         <none>
 3         <none>
 
-# What are my replicasets?
+# What are my ReplicaSets?
 k get rs
 NAME                     DESIRED   CURRENT   READY   AGE
 nginx-paulo-78455bbb4    1         1         1       42m
 nginx-paulo-7bd98bdb44   0         0         0       28m
 
-# Checking that it returned to the httpd image.
+# Check that it went back to the nginx image.
 k get pods nginx-paulo-78455bbb4-pssgv -o yaml | grep image:
 
-# How to see the content of a revision?
+# How do I see the contents of a revision?
 k rollout history deployment/nginx-paulo --revision=2
 
 deployment.apps/nginx-paulo with revision #2
@@ -3114,7 +3112,7 @@ Pod Template:
   Node-Selectors:	<none>
   Tolerations:	<none>
 
-# How to know which revision is running
+# How do I know which revision is running?
 
 k get rs
 NAME                     DESIRED   CURRENT   READY   AGE
@@ -3135,7 +3133,7 @@ kubectl rollout pause deployment/ghost
 # Make changes (e.g., edit the image or resources), then resume the rollout
 kubectl rollout resume deployment/ghost
 
-# Label in Worker
+# Add a label to a worker node
 kubectl label node <node-name> disktype=ssd
 
 ....
@@ -3160,35 +3158,35 @@ kubectl set image ds/ds-two nginx=nginx:1.26-alpine
 # 🚀 Create Object - Rollout maxSurge / maxUnavailable
 
 ```bash
-# By default, the rollout increases 25% of the pods (new release) and as these pods become healthy,
-# it kills proportionally the same amount (25%) of the old replicaset.
+# By default, a rollout adds 25% more Pods (new release) and, as these Pods become healthy,
+# it terminates the same proportion (25%) of the old ReplicaSet's Pods.
 
 # Summary:
-# Starts 25% of new pods
-# Finish 25% of old pods
+# Start 25% new Pods
+# Terminate 25% of the old Pods
 
-# Imagine that we have 100 Pod running, in this scenario it would go up 25% more, that is, I would have 125 Pod running.
-# And when these new pods reach health, then yes, it would kill the 25 old Pods.
-# Suppose you want to customize this rollout when a new release goes live, and have the following characteristic:
+# Imagine we have 100 Pods running. In this scenario, 25% more would be started, so we would have 125 Pods running.
+# Only when these new Pods become healthy are 25 old Pods terminated.
+# Suppose you want to customize how the rollout behaves when a new release goes live:
 
-# What I need to keep in mind is:
+# What you need to keep in mind:
 
-# maxSurge => Maximum number of pods that can be scheduled for rollout above the desired level, that is, if desired, it is 100
-# this option would upload 100 new pods.
-# Being:
+# maxSurge => maximum number of Pods that can be created above the desired count during a rollout. For example, if the desired count is 100
+# and maxSurge is 100%, this option would bring up 100 new Pods.
+# Resulting in:
 # 100 Pods ( old replicaset ) + 100 Pods ( new replicaset ) = 200 Pods
 
-# maxUnavailable => Number of pods that can be unavailable during a rollout.
-# If set to 0 , it does not drop any pods until the new ones become heath.
+# maxUnavailable => number of Pods that can be unavailable during a rollout.
+# If set to 0, no Pod is taken down until the new ones are healthy.
 
-# Object that handles the deployment strategy (Documentation)
+# Field that defines the deployment strategy (documentation)
 k explain deployment.spec.strategy
 k explain deployment.spec.strategy.rollingUpdate
 
 
-# Good strategy
-# Do not drop any pod while any of the new replicaset remains heath
-# Make it 1 to 1 (replace)
+# A good strategy
+# Don't take any Pod down until the new ReplicaSet's Pods are healthy
+# Replace them gradually
 
 apiVersion: apps/v1
 kind: Deployment
@@ -3216,7 +3214,7 @@ spec:
       - image: nginx
         name: nginx
 
-# Change Role
+# Change the strategy
 kubectl edit deploy webserver
 
 ...
@@ -3243,7 +3241,7 @@ kubectl patch deploy webserver --type merge -p '{"spec":{"strategy":{"type":"Rec
 # 1. StatefulSets (spec.updateStrategy.type)
 👉 RollingUpdate (Default):
 Updates Pods one by one, in reverse order (from highest index to lowest).
-It is the behavior that you already have configured.
+This is the default behavior.
 
 👉 OnDelete:
 The controller does not update Pods automatically. When you change the manifest, nothing happens until you manually delete a Pod.
@@ -3253,16 +3251,16 @@ When the old Pod is deleted, Kubernetes creates the new one with the updated ver
 👉 RollingUpdate (Default):
 Updates the Pods on the cluster nodes gradually, respecting the maxSurge and maxUnavailable limits.
 
-👉OnDelete:
-As with StatefulSet, the new template is only applied to a node when the old Pod of that specific node is manually deleted.
+👉 OnDelete:
+As with StatefulSets, the new template is only applied to a node when the old Pod of that specific node is manually deleted.
 
-Ex:
+Example:
 k get ds ds-one -o yaml | grep -A 4 updateStrategy:
 k patch ds ds-one --type merge -p '{"spec":{"updateStrategy":{"type":"OnDelete"}}}'
 
 # 3. Deployments (spec.strategy.type)
 👉 RollingUpdate:
-Atualização gradual (padrão).
+Gradual update (default).
 
 👉 Recreate:
 Kills all old Pods at once before creating new ones (there is no OnDelete for Deployments).
@@ -3270,22 +3268,22 @@ Kills all old Pods at once before creating new ones (there is no OnDelete for De
 ```
 [Menu](#-menu)
 
-# 🚀 Create Object - Liveness / Readness Probes
+# 🚀 Create Object - Liveness / Readiness Probes
 
 ```bash
 #==================================================
 # ReadinessProbe => Ready to receive traffic.
 #==================================================
 #
-# Ready guarantees that a get query on some "/health" route responds with status code 200 to start receiving traffic, so the Pod is transacted to 1/1. This happens at pod startup.
+# The readiness probe checks that a GET request to a route such as "/health" succeeds (e.g. status code 200) before the Pod starts receiving traffic; only then does the Pod switch to 1/1. It is checked from Pod startup onward.
 
 #==================================================
 # LivenessProbe => Ensures that the application is still alive.
 #==================================================
 #
-# Live, to ensure that the application remains live, monitors this "/health" route for the lifetime of the pod.
-# If the app crashes for some reason and this guy who transacts the pod to 0/1.
-# At this point the pod is restarted to return to 1/1
+# The liveness probe monitors this "/health" route for the lifetime of the Pod to make sure the application is still alive.
+# If the app crashes for some reason, the probe fails
+# and the container is restarted so it can return to 1/1.
 
 
 k explain deployment.spec.template.spec.containers
@@ -3296,7 +3294,7 @@ k explain deployment.spec.template.spec.containers.readinessProbe.httpGet
 
 k explain deployment.spec.template.spec.containers.livenessProbe
 
-# Simulating Scenario - Readness
+# Simulating the scenario - Readiness
 
 cat <<EOF | k apply -f -
 apiVersion: apps/v1
@@ -3330,9 +3328,9 @@ spec:
             port: 80
 EOF
 
-# Despite being Running, the pod will not be available until it is 1/1
-# Why will it be like 0/1?
-# This /health route is not a valid route, so this pod will never be 1/1
+# Even though it is Running, the Pod will not be available until it is 1/1
+# Why does it stay at 0/1?
+# The /health route does not exist in nginx, so this Pod will never be 1/1
 #
 k get pods
 NAME                           READY   STATUS    RESTARTS   AGE
@@ -3350,7 +3348,7 @@ Events:
   Warning  Unhealthy  74s (x25 over 4m47s)  kubelet            Readiness probe failed: HTTP probe failed with statuscode: 404
 
 
-# The fix is ​​to adjust the path to "/"
+# The fix is to change the path to "/"
 
 cat <<EOF | k apply -f -
 apiVersion: apps/v1
@@ -3392,10 +3390,10 @@ k get pods
 NAME                           READY   STATUS    RESTARTS   AGE
 nginx-paulo-699b6ff548-sprc2   1/1     Running   0          59s
 
-# TO simulate the livesproble we will remove the html file from nginx to generate an error.
+# To simulate a liveness probe failure, we will remove nginx's index.html to generate an error.
 k exec -it nginx-paulo-699b6ff548-sprc2 -- bash -c "rm -f /usr/share/nginx/html/index.html"
 
-# The pod will receive an error in the log, and liveness will try 3x and after that it will restart the Pod.
+# Errors will show up in the logs; the liveness probe tries 3 times and then restarts the container.
 k get pods -w
 nginx-paulo-699b6ff548-sprc2   0/1     Running   1 (2s ago)   2m3s
 
@@ -3407,11 +3405,11 @@ k explain deployment.spec.template.spec.containers.env
 https://12factor.net/
 
 
-# Another Example
+# Another example
 spec:
   containers:
-  - name: meu-container-php
-    image: sua-imagem:tag
+  - name: my-php-container
+    image: your-image:tag
     ports:
     - containerPort: 8080
 
@@ -3419,8 +3417,8 @@ spec:
       httpGet:
         path: /
         port: 8080
-      initialDelaySeconds: 5  # Wait 5 seconds before the first test.
-      periodSeconds: 5        # Tests every 5 seconds
+      initialDelaySeconds: 5  # Wait 5 seconds before the first check.
+      periodSeconds: 5        # Check every 5 seconds
       failureThreshold: 6     # Try 6 times (30 seconds in total) before giving up.
 
     # Liveness Probe: Only starts running AFTER the Startup Probe succeeds.
@@ -3434,23 +3432,24 @@ spec:
 ```
 [Menu](#-menu)
 
-# 🚀 Create Object - Daemonset
+# 🚀 Create Object - DaemonSet
 
 ```bash
 #=====================================================================
 # Features:
-# Daemonset => 1 Pod on each Node (Usually log collectors)
-# Daemonset does not define the number of replicas in the manifests.
-# Daemonset will be equal to the number of nodes in a cluster.
-# Daemonset does not pass through kube-scheduler
+# DaemonSet => 1 Pod on each node (usually log collectors)
+# A DaemonSet does not define a number of replicas in its manifest.
+# The number of Pods equals the number of (eligible) nodes in the cluster.
+# Since Kubernetes 1.12, DaemonSet Pods are placed by the default kube-scheduler
+# (the DaemonSet controller adds a node affinity for each target node).
 #
-# Use case:
-# Log Collector => needs to run at host level.
-# CNI => Runs at host level
-# Patch => Apply a particular patch
+# Use cases:
+# Log collector => needs to run at host level.
+# CNI => runs at host level.
+# Patching => apply a specific patch to every node.
 #=====================================================================
 
-# For logs, the host's /var/log folder is usually mounted within the DaemonSet ( pod )
+# For logs, the host's /var/log folder is usually mounted into the DaemonSet Pod
 
 # A DaemonSet is a Kubernetes controller designed to ensure that a specific Pod runs on every eligible node in a cluster.
 # DaemonSets are ideal for system-level tasks, such as running logging agents (e.g., Fluentd), metrics collectors (e.g., Prometheus Node Exporter), or security tools.
@@ -3473,8 +3472,8 @@ kubernetes.io/hostname=worker01
 kubernetes.io/os=linux
 node-role.kubernetes.io/worker=
 
-# The label shows it like this ( kubernetes.io/hostname=worker01 ),
-# but in the yaml declaration we define it like this ( kubernetes.io/hostname: "worker01" )
+# The label is shown like this ( kubernetes.io/hostname=worker01 ),
+# but in the YAML declaration we write it like this ( kubernetes.io/hostname: "worker01" )
 
 cat <<EOF | k apply -f -
 apiVersion: apps/v1
@@ -3510,7 +3509,7 @@ NAME          DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR
 nginx-paulo   1         1         1       1            1           kubernetes.io/hostname=worker01   57s
 
 
-# Running specific node.
+# Run on a specific node.
 k patch daemonset nginx-paulo -p '
 spec:
   template:
@@ -3521,27 +3520,27 @@ spec:
 daemonset.apps/nginx-paulo patched
 
 
-# Even applying the patch, k8s kept the 2 roles declared "Node Selector",
-# this happens because K8s doesn't replace, it merges (append). NodeSelector is an AND and not an OR.
+# Even after the patch, Kubernetes kept both entries in "Node Selector".
+# This happens because the patch does not replace the map, it merges it. nodeSelector entries are combined with AND, not OR.
 #
 k get daemonset
 NAME          DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR                                                     AGE
 nginx-paulo   1         1         1       1            1           kubernetes.io/hostname=worker01,node-role.kubernetes.io/worker=   2m22s
 
 
-# Leave only 1 Node Selector
+# Keep only 1 nodeSelector entry
 k edit daemonsets nginx-paulo
 
 # NOTE:
-# Daemonset troubleshooting is the same as a Pod.
-# Daemonset does not have Create subcommands.
-# Daemonset does not have a Direct manager.
-# You can create it as a deployment, but you must remove replicas and change the Kind to DaemonSet
+# DaemonSet troubleshooting is the same as for a Pod.
+# There is no ( kubectl create daemonset ) subcommand.
+# A DaemonSet has no higher-level controller managing it (the way a Deployment manages ReplicaSets).
+# You can generate it from a Deployment, but you must remove replicas and change the kind to DaemonSet.
 #
-# This will deploy to all Nodes
+# This will deploy to all nodes
 k neat <<< $(k create deployment --image=nginx nginx-paulo --dry-run=client -o yaml) | sed 's/Deployment/DaemonSet/;/replicas:/d' | k apply -f -
 
-# As it was not made clear which node to run on, the pod was excheduled on both nodes.
+# Since no node was specified, the Pod was scheduled on both nodes.
 k get ds
 NAME          DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
 nginx-paulo   2         2         2       2            2           <none>          3s
@@ -3557,7 +3556,7 @@ spec:
 '
 daemonset.apps/nginx-paulo patched
 
-# After apply patch
+# After applying the patch
 k get ds
 NAME          DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR                     AGE
 nginx-paulo   1         1         1       1            1           node-role.kubernetes.io/worker=   88s
@@ -3567,44 +3566,44 @@ k explain daemonset.spec
 ```
 [Menu](#-menu)
 
-# 🚀 Create Object - Statefullset
+# 🚀 Create Object - StatefulSet
 
 ```bash
-# StateFull => Totally depends on the state
-# Ex: An application that authenticates users, and a certain logged in user has a section connected to a pod,
-# when redirected to another pod, this authenticated session may not work.
+# Stateful => depends entirely on state
+# Example: an application authenticates users, and a logged-in user has a session tied to one Pod;
+# when redirected to another Pod, that authenticated session may not work.
 #
-# Redis to store user session would solve this problem.
+# Storing user sessions in Redis would solve this problem.
 #
 # The application is completely state dependent.
 # The more the app uses/depends on the file system, the more stateful it is.
 #
-# The tendency is to adapt the application so that it does not depend on these states and can be malleable.
+# The tendency is to adapt the application so that it does not depend on this state and can scale freely.
 #
 # NOTE:
-# Statefullset => Escalation has to be more careful, each pod has its volume, scales in the right order Ex: Database
-# Statefullset => It is managed by kube-scheduler
-# Statefullset => It is a controlled deployment. He always follows the order to climb one and kill one. Always one by one.
-# Ex: Jenkins, safe
+# StatefulSet => scaling must be more careful: each Pod has its own volume and scales in order. E.g.: databases
+# StatefulSet => its Pods are scheduled by the kube-scheduler
+# StatefulSet => a controlled rollout: Pods are always brought up and taken down in order, one at a time.
+# E.g.: Jenkins, Vault
 #
-# How to identify a statefullset by doing a ( k get pods )?
-# Usually the pod name has a prefix e.g. jenkins-0
-# The names are always predictable, if my deployment calls nginx, the Pods will have names: (nginx-0, nginx-1)
-# Statefullset => Each Pod with its respective PVC
+# How can you spot a StatefulSet with ( k get pods )?
+# The Pod name usually ends with an ordinal suffix, e.g. jenkins-0
+# The names are always predictable: if my StatefulSet is called nginx, the Pods will be named (nginx-0, nginx-1)
+# StatefulSet => each Pod has its own PVC
 #
-# Even if the Pod (nginx-2) dies, when it comes up again, only it will access this data.
+# Even if the Pod (nginx-2) dies, when it comes back up, only it will access this data.
 # nginx-1 => nginx-1 pvc
 # nginx-2 => nginx-2 pvc
 # nginx-3 => nginx-3 pvc
 #
 #============================================================
 # Notes:
-# An important detail is when I expose a statefullset,
-# unlike a deployment when a service is created, this works differently,
-# The service of a statefulset creates a Headless Service (A Service of Type ClusteIP, but WITHOUT IP),
-# This service is a name resolver that knows all replicas (nginx-1, nginx-2, nginx-3), it does not have an IP.
-# This DNS returns all statefull IPs ( nginx-1, nginx-2, nginx-3 ) and the client that requested
-# choose which one he wants to connect to.
+# An important detail: exposing a StatefulSet
+# works differently from exposing a Deployment.
+# A StatefulSet uses a Headless Service (a Service of type ClusterIP, but WITHOUT an IP).
+# This Service is a name resolver that knows all replicas (nginx-1, nginx-2, nginx-3); it has no IP of its own.
+# Its DNS returns the IPs of all StatefulSet Pods ( nginx-1, nginx-2, nginx-3 ) and the client
+# chooses which one to connect to.
 #============================================================
 #
 # Each Pod receives a DNS name that does not change, even if the Pod is rescheduled.
@@ -3633,16 +3632,16 @@ storageclass.kubernetes.io/is-default-class: true
 # Doc
 # https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
 
-# Explain YAML construction of a PVC
+# Explain the YAML structure of the PVC template
 k explain statefulsets.spec
 k explain statefulsets.spec.volumeClaimTemplates
 k explain statefulsets.spec.volumeClaimTemplates.spec
 k explain statefulsets.spec.volumeClaimTemplates.metadata
 
-# Access mode (Link)
+# Access modes (link)
 k explain statefulsets.spec.volumeClaimTemplates.spec.accessModes
 
-# Computational Resources (Link)
+# Compute resources (link)
 k explain statefulsets.spec.volumeClaimTemplates.spec.resources
 
 #====================================================
@@ -3650,7 +3649,7 @@ k explain statefulsets.spec.volumeClaimTemplates.spec.resources
 # StatefulSet itself automatically creates PVCs from volumeClaimTemplates
 #====================================================
 
-# Ex:
+# Example:
 volumeClaimTemplates:
 - metadata:
     name: nginx-html
@@ -3661,7 +3660,7 @@ volumeClaimTemplates:
         storage: 1G
 
 
-# Now within the spec I need to define how it will be mounted inside the container
+# Now, in the spec, define how the volume is mounted inside the container
 
 k explain statefulsets.spec.template.spec.containers
 k explain statefulsets.spec.template.spec.containers.volumeMounts
@@ -3675,15 +3674,15 @@ spec:
       mountPath: "/usr/share/nginx/html"
 
 # NOTE:
-# StatefulSet troubleshooting is the same as a Pod.
-# You can create it as a deployment, but you must change the Kind to StatefulSet
-# StatefulSet has the order of creation and removal of Pods, unlike a Deployment.
+# StatefulSet troubleshooting is the same as for a Pod.
+# You can generate it from a Deployment, but you must change the kind to StatefulSet.
+# Unlike a Deployment, a StatefulSet creates and removes Pods in order.
 #
-# Veja o guia sobre ( Affinity )
+# See the guide on ( Affinity )
 k taint nodes master01 node-role.kubernetes.io/control-plane=:NoSchedule
 k describe node master01 | grep Taint
 #
-# Gerando os manifestos
+# Generating the manifests
 k neat <<< $(k create deployment --image=nginx nginx-paulo --dry-run=client -o yaml) | sed 's/Deployment/StatefulSet/'
 
 k neat <<< $(k create service clusterip nginx --clusterip="None" --dry-run=client -o yaml)
@@ -3746,8 +3745,8 @@ ssh root@worker01 ls /opt/local-path-provisioner
 pvc-5e022a02-521f-4f6b-906b-870992018639_default_nginx-html-nginx-0
 pvc-e7a97210-ef2c-488b-979a-9ae4bf75ecdd_default_nginx-html-nginx-1
 
-# Note that there is no IP linked to the service.
-# It just creates individual DNS records for each Pod
+# Note that the Service has no IP.
+# It only creates individual DNS records for each Pod
 nginx-0.nginx.default.svc.cluster.local
 nginx-1.nginx.default.svc.cluster.local
 
@@ -3755,22 +3754,22 @@ k get svc nginx
 NAME    TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
 nginx   ClusterIP   None         <none>        80/TCP    4d4h
 
-# Insert data into Nginx-0 statefulset mount point
+# Write data to the nginx-0 mount point
 kubectl exec -it nginx-0 -- bash -c "echo 'abacate' > /usr/share/nginx/html/index.html"
 
-# k port-forward pod/<pod-name> <Minha-Porta>:<Porta-App>
+# k port-forward pod/<pod-name> <my-port>:<app-port>
 k port-forward pod/nginx-0 8181:80
 
-# In another terminal, when doing a curl you will always get the response "abacate", as the forward was at the Pod level.
+# In another terminal, curl will always return "abacate" (avocado), because the port-forward targets a single Pod.
 
-# Insert data into Nginx-1 statefulset mount point
+# Write data to the nginx-1 mount point
 kubectl exec -it nginx-1 -- bash -c "echo 'morango' > /usr/share/nginx/html/index.html"
 
 k port-forward svc/nginx 8181:80
 
-# In another terminal, when doing a curl you will always get the response "morango", as the forward was at the Pod level.
+# In another terminal, curl will always return "morango" (strawberry): port-forward to a Service still picks a single Pod.
 
-# Test resolv Name containers
+# Check the container hostnames
 for i in 0 1; do kubectl exec "nginx-$i" -- sh -c 'hostname'; done
 
 # Test DNS
@@ -3800,7 +3799,7 @@ Address:	10.96.0.10:53
 Name:	nginx-1.nginx.default.svc.cluster.local
 Address: 10.244.1.52
 
-# Test Nginx Content Public HTML
+# Test the Nginx HTML content
 kubectl run -it --image nginx dns-test --rm -- bash
 
 root@dns-test:/# curl nginx-0.nginx
@@ -3808,7 +3807,7 @@ bacate
 root@dns-test:/# curl nginx-1.nginx
 morango
 
-# Note: The service does round-robin between the 2 statefulset
+# Note: the Service name resolves to the 2 StatefulSet Pods in turn (round-robin DNS)
 #
 root@dns-test:/# apt update && apt -y install iputils-ping
 
@@ -3824,7 +3823,7 @@ PING nginx.default.svc.cluster.local (10.244.1.56) 56(84) bytes of data.
 
 
 #=============================================================================
-# If you don't create the PVCs before creating the Taint rule, what would happen?
+# What happens if the PVCs are not created before the taint is applied?
 #=============================================================================
 
 kgp
@@ -3838,17 +3837,17 @@ Events:
   ----     ------            ----   ----               -------
   Warning  FailedScheduling  3m57s  default-scheduler  0/2 nodes are available: 1 node(s) didn't match PersistentVolume's node affinity, 1 node(s) had untolerated taint(s). no new claims to deallocate, preemption: 0/2 nodes are available: 2 Preemption is not helpful for scheduling.
 
-# Possible Problems...
-# PVC accessModes: [ "ReadWriteOnce" ], does not have an explicit affinity node in the manifest,
-# so PVC could not easily mount 2 different volumes on the same worker.
+# Possible causes...
+# The PVC uses accessModes: [ "ReadWriteOnce" ] and the manifest has no explicit node affinity,
+# so the PVCs could not easily mount 2 different volumes on the same worker.
 
 k get pvc
 k describe pvc nginx-html-nginx-1
 k get pv
 k describe pv pvc-003a61ee-f231-474a-9902-9300cf230553
 
-# PVC zuado....
-# The problem was that there is an affinity rule for the PV, but we have a taint that blocks schedule in the control-plane
+# Broken PVC...
+# The problem: the PV has a node affinity rule (master01), but a taint blocks scheduling on the control plane.
 k describe pv pvc-003a61ee-f231-474a-9902-9300cf230553
 Name:              pvc-003a61ee-f231-474a-9902-9300cf230553
 Labels:            <none>
@@ -3878,16 +3877,16 @@ Events:            <none>
 # 🚀 Create Object - PDB / PodDisruptionBudget
 
 ```bash
-# It is a cluster object that ensures that a POD is never unavailable
-# Mostly used with statefulset
+# It is a cluster object that limits how many Pods can be unavailable at the same time (during voluntary disruptions)
+# Mostly used with StatefulSets
 
 k api-resources | grep disrup
 poddisruptionbudgets                pdb          policy/v1                         true         PodDisruptionBudget
 
-# With this feature I can tell k8s that out of 100% of my pods I want 90% always available.
-# Or how many unavailable replicas I can tolerate, Ex: if I have 3 replicas, I can tolerate the loss of 2 at most.
+# With this feature, I can tell Kubernetes that I want 90% of my Pods always available,
+# or how many unavailable replicas I can tolerate, e.g. if I have 3 replicas, I can tolerate losing at most 2.
 #
-# This is a protection against the node being drained
+# It protects the workload when a node is drained
 #
 # Doc:
 https://kubernetes.io/docs/tasks/run-application/configure-pdb/
@@ -3895,10 +3894,10 @@ https://kubernetes.io/docs/tasks/run-application/configure-pdb/
 k explain poddisruptionbudget
 k explain poddisruptionbudget.spec
 
-# maxUnavailable => Maximum that I accept as unavailable
-# minAvailable   => Minimum available
+# maxUnavailable => maximum number of Pods I accept as unavailable
+# minAvailable   => minimum number of Pods that must stay available
 
-# Check if I have PBD enabled
+# Check whether any PDB exists
 k get pdb
 
 # Check my pod labels
@@ -3907,12 +3906,12 @@ NAME      READY   STATUS    RESTARTS      AGE   LABELS
 nginx-0   1/1     Running   1 (27m ago)   47h   app=nginx,apps.kubernetes.io/pod-index=0,controller-revision-hash=nginx-6cb5bc47cd,statefulset.kubernetes.io/pod-name=nginx-0
 nginx-1   1/1     Running   1 (27m ago)   47h   app=nginx,apps.kubernetes.io/pod-index=1,controller-revision-hash=nginx-6cb5bc47cd,statefulset.kubernetes.io/pod-name=nginx-1
 
-# List plus Clean
+# Same list, easier to read
 kubectl get pod --show-labels | tr ',' '\n'
 
 
 #========================================================================
-# THIS WAY I AM NOT INFERRING THAT ANYONE MAY BE UNAVAILABLE.
+# WITH THIS SETTING, NO POD IS ALLOWED TO BE UNAVAILABLE.
 #========================================================================
 cat <<EOF | k apply -f -
 apiVersion: policy/v1
@@ -3930,9 +3929,9 @@ k get pdb
 NAME        MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
 nginx-pdb   N/A             0                 0                     6s
 
-# This guy applies the cordon (Marks the node to not accept new pods)
-# Then start evicting (Get all the pods running on this worker and throw them to another node)
-# The pod (statefulset) could not be migrated due to the pdb rule
+# drain first cordons the node (marks it so it does not accept new Pods)
+# and then starts evicting (takes all Pods running on this worker and moves them to another node).
+# The StatefulSet Pods could not be evicted because of the PDB rule.
 #
 k drain worker01 --ignore-daemonsets --delete-emptydir-data
 node/worker01 cordoned
@@ -3941,7 +3940,7 @@ evicting pod local-path-storage/local-path-storage-local-path-provisioner-f555d4
 evicting pod default/nginx-1
 evicting pod default/nginx-0
 
-# The Node was marked not to receive any schedule
+# The node was marked as unschedulable
 k get nodes
 NAME       STATUS                     ROLES           AGE   VERSION
 master01   Ready                      control-plane   12d   v1.34.4
@@ -3953,10 +3952,10 @@ NAME      READY   STATUS    RESTARTS      AGE
 nginx-0   1/1     Running   1 (38m ago)   2d
 nginx-1   1/1     Running   1 (38m ago)   2d
 
-# To solve this I must delete the PDB
+# To fix this, delete the PDB
 k delete pdb nginx-pdb
 
-# Now I can do the drain
+# Now the drain works
 k drain worker01 --ignore-daemonsets --delete-emptydir-data
 node/worker01 already cordoned
 Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-6vxfh, kube-system/kube-proxy-jrxg8, metallb-system/metallb-speaker-9vkng
@@ -3964,7 +3963,7 @@ evicting pod default/nginx-1
 pod/nginx-1 evicted
 node/worker01 drained
 
-# After completing the process, ensure that the node can receive Pod schedules
+# When you are done, make the node schedulable again
 k uncordon worker01
 node/worker01 uncordoned
 
@@ -3996,12 +3995,12 @@ worker01   Ready    worker          12d   v1.34.4
 
 • Replace – cancels the currently running Job and starts the new one
 
-# Batch Jobs (Executes 1x only)
-# Job => Executes a Pod => During execution, its status is Running => Once finished, it transitions to Completed => and Bye
+# Batch Jobs (run once)
+# Job => runs a Pod => while running, its status is Running => once finished, it becomes Completed => done
 #
 k get job -A
 
-# The last 3 cronjob executions are always kept (k get pods)
+# By default, CronJobs keep the last 3 successful Jobs (visible with k get pods)
 
 # Doc
 https://kubernetes.io/docs/concepts/workloads/controllers/job/
@@ -4029,8 +4028,8 @@ spec:
       restartPolicy: Never
 
 #============================================================================================
-# Job is immutable, once created I cannot apply the manifest to override its content.
-# It is necessary to delete the old content.
+# A Job is immutable: once created, you cannot re-apply the manifest to change its template.
+# You have to delete the old Job first.
 #
 #============================================================================================
 
@@ -4083,8 +4082,8 @@ my-job2   Running              0/1           5s         5s
 my-job2   SuccessCriteriaMet   0/1           6s         6s
 my-job2   Complete             1/1           6s         6s
 
-# Another way to view the Log
-# Get the Pod Id generated by the Job
+# Another way to view the logs
+# Get the name of the Pod created by the Job
 k logs $(k get pods -l job-name=my-job2 -o name)
 
 #=====================================
@@ -4108,7 +4107,7 @@ EOF
 
 kubectl describe jobs.batch sleepy
 
-# See fields
+# Fields to look at
 * backoffLimit
 * completions
 * parallelism
@@ -4180,7 +4179,7 @@ sleepy-vbg84   0/1     Completed   0          5s
 
 #=====================================
 # Example 03
-# Change completions to 5 and parallelism 2
+# Change completions to 5 and parallelism to 2
 #
 cat <<EOF | k apply -f -
 apiVersion: batch/v1
@@ -4214,14 +4213,14 @@ sleepy   Running   5/5           6s         6s
 
 #=====================================
 # Example 04
-# Alterar o completions para 5 e parallelism 2 and activeDeadlineSeconds: to 15
+# Set completions to 5, parallelism to 2 and activeDeadlineSeconds to 15
 #
 #
-# Add a parameter which will stop the job after a certain number of seconds. Set the activeDeadlineSeconds: to 15.
-# The job and all pods will end once it runs for 15 seconds. We will also increase the sleep argument to five, just to be sure does not expire by itself.
-# Ensure the .spec.activeDeadlineSeconds property is above the .spec.template line
+# Add a parameter that stops the Job after a certain number of seconds: set activeDeadlineSeconds to 15.
+# The Job and all its Pods will end once it has run for 15 seconds. We also increase the sleep argument to 5, to make sure the Job does not finish on its own first.
+# Make sure .spec.activeDeadlineSeconds is at the Job spec level (above the .spec.template line).
 #
-# It should run for 15 seconds, complete 2/5 or 3/3 of the tasks and then continue waiting without completing any more.
+# It should run for 15 seconds, complete 2/5 or 3/5 of the tasks, and then stop without completing any more.
 #
 
 cat <<EOF | k apply -f -
@@ -4278,8 +4277,8 @@ status:
 # 🚀 Create Object - CronJobs
 
 ```bash
-# If I need to run this every day?
-# CronJob => Create the Job => Create the Pod (Running) => Once finished, it transitions to Completed
+# What if I need to run this every day?
+# CronJob => creates the Job => creates the Pod (Running) => once finished, it becomes Completed
 #
 # Example
 
@@ -4295,8 +4294,8 @@ k get cronjob
 k get job
 k get pods -
 
-# Another way to view the Log
-# Get the Pod Id generated by the Job
+# Another way to view the logs
+# Get the name of the Pod created by the Job
 k logs my-cronjob-29546778-4fr8t
 2026-03-06-14:18:01 - Output...
 2026-03-06-14:18:02 - Output...
@@ -4309,7 +4308,7 @@ k logs my-cronjob-29546778-4fr8t
 2026-03-06-14:18:10 - Output...
 2026-03-06-14:18:11 - Output...
 
-# Grabbing dynamically
+# Get the latest Job dynamically
 kubectl logs $(kubectl get jobs --sort-by=.metadata.creationTimestamp -o name | tail -1)
 
 # Example 01
@@ -4381,12 +4380,12 @@ sleepy   Running     0/1         11s         11s
 
 ```bash
 
-#  kube-controller-manager => object responsible for creating services
+#  kube-controller-manager => the component that runs the Service-related controllers
 
-# Internal communication within k8s and access does not happen directly in the Pod.
-# Communication happens through a services.
-# Internal communication (2 pods in the same namespace communicate through service Cluster IP).
-# Service is the way I communicate with the cluster, whether internally or externally.
+# Inside Kubernetes, traffic does not go directly to a Pod.
+# Communication happens through Services.
+# Internal communication: 2 Pods in the same namespace communicate through a ClusterIP Service.
+# A Service is how you reach workloads in the cluster, whether from inside or outside.
 #
 # DNS Name ( Service Discovery )
 
@@ -4408,26 +4407,26 @@ sleepy   Running     0/1         11s         11s
 
 # Cluster IP
 # Cluster IP is only for internal communication within the cluster.
-# When creating the service, you indicate the selector and it already knows who to send the request to.
+# When you create the Service, you set the selector, and the Service then knows which Pods to send requests to.
 k get svc kubernetes -o yaml
 
-# name => Name of my service ( rails-services ) this name that the cluster performs DNS lookup to discover the service.
-# port => The port that the k8s service will listen to
-# targetPort => The port that the application listens to. Here it redirects everything that arrives at 80 and sends it to 3000
-# selector => This is what will match in Deployment, it is what defines where the request will be sent.
+# name => name of my Service ( rails-services ); the cluster uses this name in DNS lookups to discover the Service.
+# port => the port the Service listens on
+# targetPort => the port the application listens on. Here, everything that arrives on 80 is forwarded to 3000
+# selector => must match the Deployment's Pods; it defines where requests are sent.
 # This is done through labels
-# Ex:
---port # (It is the service port)
---target-port # (It is the nginx port running in the container)
+# Example:
+--port # (the Service port)
+--target-port # (the nginx port inside the container)
 
 k get pods --show-labels
   selector:
     app: nginx
 
 k explain svc.spec
-k explain svc.spec.selector ( map => chave / valor )
+k explain svc.spec.selector ( map => key / value )
 
-# Ex:
+# Example:
 k neat <<< $(k create service clusterip mymysql --tcp=80:80 --dry-run=client -o yaml)
 
 apiVersion: v1
@@ -4458,30 +4457,30 @@ PING mymysql (10.108.151.234): 56 data bytes
 # How does name resolution happen when I'm in another namespace?
 #************************************************************************
 #
-# Apenas por FQDN
-# Executando Pod no namespace kube-system
+# Qualify the name with the namespace (mymysql.default) or use the FQDN
+# Running a Pod in the kube-system namespace
 k run --namespace kube-system --image alpine --rm -it teste-curl sh
 
-# This (OK)
+# This works
 ping -c 2 mymysql.default.svc.cluster.local
 
-# That (Doesn't Respond)
+# This does not resolve
 ping -c 2 mymysql
 
 #************************************************************************
-# How to create a service via command line?
+# How do I create a Service from the command line?
 #************************************************************************
 #
-# Create deployment
+# Create a Deployment
 k create deployment --image=nginx nginx-paulo
 k expose deployment nginx-paulo --port=80 --type='ClusterIP' --target-port=80
 
 #************************************************************************
-# CoWhat does a service know how to get to a Pod?
+# How does a Service know how to reach a Pod?
 #************************************************************************
 #
 # Through endpoints
-# This command (endpoints) will be deprecated in future versions (1.33+)
+# The Endpoints API is deprecated as of v1.33; use EndpointSlices instead
 k get endpoints nginx
 
 k get endpointslices.discovery.k8s.io
@@ -4494,7 +4493,7 @@ nginx-paulo-hspkj   IPv4          80        10.244.1.129              5m10s
 
 
 #************************************************************************
-# How to Apply Blue-Green Deployment
+# How to do a Blue-Green Deployment
 #************************************************************************
 #
 # ------------- Create Pod - V1 ---------------
@@ -4584,11 +4583,11 @@ v2
 # 🚀 Create Object - Services NodePort
 
 ```bash
-# Little used
+# Rarely used
 # Range => 30000-32767
-# If I choose port 30000, this port is opened on each of the nodes.
-# To access I need to inform the Node IP:Port
-# Purpose (tests and demos)
+# If I choose port 30000, this port is opened on every node.
+# To access it, use NodeIP:Port
+# Purpose: tests and demos
 
 # This will open and listen on port 30999 on all worker nodes and control-planes
 # (unless there is some very specific network configuration that isolates nodes from the control plane).
@@ -4631,14 +4630,14 @@ spec:
 
 ```bash
 #
-# It is customary to have one L.B per application
-# If you use this service to expose your app to the world, remember that each endpoint will have its L.B.
+# It is common to have one LB per application.
+# If you use this Service to expose your app to the world, remember that each Service gets its own LB.
 # Ideal for TCP/UDP (Layer 4)
 
 # Note:
-# If I am working in the http application layer (Layer 7)
-# the Gateway Api e (Deceeded Ingress) is the best alternative, as it is only used
-# a single LoabBalancer and creates access routes and endpoints.
+# If you are working at the HTTP application layer (Layer 7),
+# the Gateway API (successor to Ingress) is the best alternative, because it uses
+# a single LoadBalancer and creates the access routes and endpoints.
 
 # When supported, the cloud provider provisions a load balancer and directs external traffic
 # to the appropriate nodes and Pods, distributing requests automatically.
@@ -4671,16 +4670,16 @@ spec:
 #
 # Services => (CNAME) => DNS
 #
-# It is a service used to resolve names.
-# Suppose you use AWS's RDS to give you a URL (Endpoint), but you don't want to use the DNS that AWS sent you,
+# It is a Service used for name resolution.
+# Suppose AWS RDS gives you a URL (endpoint), but you don't want your apps to use that AWS DNS name directly,
 # because if it changes you will have to redeploy all your apps.
 #
-# Then you can create this service (External Name) to create a valid DNS within the Cluster
+# Instead, you can create an ExternalName Service to get a valid DNS name inside the cluster.
 #
-# Service , it would be your service ex: "db" which is nothing more than a cname for (AWS DNS URL),
-# so when your bank URL changes you only change this service and your app remains the same as before.
+# Your Service, e.g. "db", is just a CNAME for the AWS DNS URL,
+# so when your database URL changes you only update this Service, and your app stays the same.
 #
-# All services are done on the node
+# All of this is handled by the cluster DNS
 k neat <<< $(kubectl create service externalname url-remota --external-name bar.com --dry-run=client -o yaml)
 
 # Result
@@ -4732,11 +4731,11 @@ k delete svc url-remota
 
 ```bash
 #
-# We have already talked about this service in (Create Object -Statefullset), but here we will deal with it in isolation.
+# We already covered this Service in (Create Object - StatefulSet), but here we look at it on its own.
 #
-# Headless Service, it is a clusterIP without IP, this is used specifically in statefullset and the search is performed by DNS
+# A Headless Service is a ClusterIP Service without an IP. It is mainly used with StatefulSets, and lookups are done through DNS.
 #
-# The service continues to be a clusterIp, but I set (ClusterIP to None)
+# The Service is still of type ClusterIP, but with clusterIP set to None
 
 # Generating the manifests
 k neat <<< $(k create deployment --image=nginx nginx-paulo --dry-run=client -o yaml) | sed 's/Deployment/StatefulSet/'
@@ -4790,13 +4789,13 @@ NAME         TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
 kubernetes   ClusterIP   10.96.0.1    <none>        443/TCP   78m
 nginx        ClusterIP   None         <none>        80/TCP    28s
 
-# This is not load balancing, as I solve it directly for the pod.
+# This is not load balancing, because the name resolves directly to the Pod.
 #
 # The key to this working is to define the serviceName
 spec:
   serviceName: "nginx"
 
-# To consume ( Pod Name . Service Name ) Ex: nginx-0.nginx
+# To reach a Pod, use ( Pod name . Service name ), e.g. nginx-0.nginx
 
 kubectl run -i --tty --image alpine dns-test --restart=Never --rm
 
@@ -4846,9 +4845,12 @@ Address 1: 10.244.2.14 nginx-1.nginx.default.svc.cluster.local
 
 [Menu](#-menu)
 
-# 🚀 Create Object - Kube-Proxy
+# 🚀 Create Object - kubectl proxy
 
 ```bash
+# kubectl proxy (not kube-proxy!) opens a local proxy to the kube-apiserver,
+# handling authentication with your kubeconfig credentials.
+
 k get po
 NAME       READY   STATUS    RESTARTS   AGE
 nginx-v1   1/1     Running   0          162m
@@ -4874,7 +4876,7 @@ curl -sSL http://localhost:8001
     ...
 
 
-# Explorer API Kubernetes ( objeto Service )
+# Explore the Kubernetes API ( Service object )
 curl -sSL http://localhost:8001/api/v1/namespaces/default/services/nginx-service
 {
   "kind": "Service",
@@ -4888,7 +4890,7 @@ curl -sSL http://localhost:8001/api/v1/namespaces/default/services/nginx-service
     ...
 
 
-# When passed this in the URL ":80/proxy/" it proxy the request through this Service.
+# Adding ":80/proxy/" to the URL proxies the request through this Service.
 curl -sSL http://localhost:8001/api/v1/namespaces/default/services/nginx-service:80/proxy/
 v2
 ```
@@ -4905,7 +4907,7 @@ v2
 # advanced routing for external traffic. We will explore Ingress in more detail in a later chapter.
 
 
-                 Usuário ( http://app.meudominio.com.br)
+                 User ( http://app.mydomain.com )
                                     |
                                     |
                          -----------------------
@@ -4914,7 +4916,7 @@ v2
                                     |
                                     |
                          -----------------------
-                         Pod Ingress - Resources
+                          Ingress Controller Pod
                          -----------------------
                                     |
                                     |
@@ -4933,17 +4935,17 @@ v2
 # An Ingress Controller or proxy can be layered on top to provide more advanced traffic management,
 # such as HTTP routing, TLS termination, or load balancing.
 
-# Ingress is an application that needs to be deployed on the cluster.
-# The LoadBalancer Service delivers requests to (Ingress Pod).
-# DNS (app.demo.com) is resolved by LoadBalancer.
-# When my yaml manifest creates an ingress, it adds an access rule to the ingress Resource.
+# The Ingress Controller is an application that must be deployed in the cluster.
+# The LoadBalancer Service delivers requests to the Ingress Controller Pod.
+# DNS (app.demo.com) resolves to the LoadBalancer IP.
+# When a YAML manifest creates an Ingress resource, an access rule is added to the controller.
 #
-# A virtual host is created in the Ingress Resource Pod (dynamically)
-# Ingress, in turn, redirects to the application service (ClusterIP)
-# Ingress is a reverse proxy
+# A virtual host is created (dynamically) in the Ingress Controller Pod.
+# The controller then forwards requests to the application's Service (ClusterIP).
+# The Ingress Controller is a reverse proxy.
 
 
-# Limitacoes
+# Limitations
 # The Ingress specification is designed to handle basic HTTP and HTTPS routing based on hostnames and paths,
 # along with TLS termination for secure connections.
 #
@@ -4956,23 +4958,23 @@ v2
 # Canary Traffic Splitting
 # Gradually shifting traffic to a new version of an application isn’t natively available.
 
-# Ingress Maintained by the F5 Nginx Corporation itself
+# Ingress controller maintained by F5 / NGINX
 https://docs.nginx.com/nginx-ingress-controller/
 
-# Ingress maintained by the community (OpenSource)
+# Ingress controller maintained by the community (open source)
 https://kubernetes.github.io/ingress-nginx/
 
-# As I'm using MetalLB to simulate L.B, I can download the yaml manifest and replace the service
-# (NodePort by LoadBalancer).
+# Since I'm using MetalLB to simulate an LB, I can download the YAML manifest and change the Service type
+# (NodePort to LoadBalancer).
 
-curl -sSL https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.15.1/deploy/static/provider/baremetal/deploy.yaml | sed 's/NodePort/LoadBalancer/' | | k apply -f -
+curl -sSL https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.15.1/deploy/static/provider/baremetal/deploy.yaml | sed 's/NodePort/LoadBalancer/' | k apply -f -
 
-# Install by Helm
+# Install with Helm
 helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
 helm repo update
 helm install ingress-nginx ingress-nginx/ingress-nginx --set controller.service.type=LoadBalancer
 
-# Check Install
+# Check the installation
 k get pod -n ingress-nginx
 NAME                                        READY   STATUS      RESTARTS   AGE
 ingress-nginx-admission-create-p6hvd        0/1     Completed   0          53m
@@ -4985,7 +4987,7 @@ ingress-nginx-controller             LoadBalancer   10.101.12.218    172.17.0.24
 ingress-nginx-controller-admission   ClusterIP      10.108.227.154   <none>         443/TCP                      53m
 
 # Why did curl return 404, even though I have deployed the Ingress Controller?
-# A: No resources have yet been deployed ( ingress resources )
+# A: No Ingress resources have been created yet
 #
 curl -I http://172.17.0.240
 HTTP/1.1 404 Not Found
@@ -4996,15 +4998,15 @@ Connection: keep-alive
 
 # =============================== Ingress Class ====================================
 #
-# When creating my ingress resource, I define which ingress class will suit me.
-# This is because I can have multiple ingress installed on the cluster.
+# When creating an Ingress resource, I specify which IngressClass should handle it,
+# because there can be multiple Ingress Controllers installed in the cluster.
 k get ingressclasses
 NAME    CONTROLLER             PARAMETERS   AGE
 nginx   k8s.io/ingress-nginx   <none>       57m
 
 # **NOTE:**
-# If I do not inform the ingressclass, the creation of the ingress will be pending.
-# To avoid this, I can set niginx with ingressclass default.
+# If I do not specify an IngressClass, no controller will pick up the Ingress.
+# To avoid this, I can make nginx the default IngressClass.
 
 https://kubernetes.io/docs/concepts/services-networking/ingress/#ingress-class
 
@@ -5013,7 +5015,7 @@ https://kubernetes.io/docs/concepts/services-networking/ingress/#ingress-class
 k edit ingressclasses nginx
 ingressclass.kubernetes.io/is-default-class: "true"
 
-# Ex:
+# Example:
 apiVersion: networking.k8s.io/v1
 kind: IngressClass
 metadata:
@@ -5025,7 +5027,7 @@ metadata:
 spec:
   controller: k8s.io/ingress-nginx
 
-# =============================== Created Recurso ==================================
+# ============================= Creating the Resource ================================
 
 k explain ingress.spec
 k explain ingress.spec.rules.http
@@ -5038,10 +5040,10 @@ NAME          ADDRESSTYPE   PORTS   ENDPOINTS                            AGE
 kubernetes    IPv4          6443    172.17.0.3                           69m
 nginx-9slrs   IPv4          80      10.244.1.9,10.244.1.11,10.244.1.10   32s
 
-#1) Resolves DNS (nginx.demo.com => LoadBalancer IP)
-#2) When hitting this IP, it lands in the Ingress Controller Pod
-#3) Ingress will check your conf entries to see if there is a virtual host defined and the path
-#4) Forward to the backend running (nginx), to the Pod's clusterIp and this forwards to the Pod.
+#1) DNS resolves (nginx.demo.com => LoadBalancer IP)
+#2) Requests to this IP land on the Ingress Controller Pod
+#3) The controller checks its configuration for a matching virtual host and path
+#4) It forwards to the backend (nginx) Service's ClusterIP, which forwards to the Pod.
 
 cat <<EOF | k apply -f -
 apiVersion: networking.k8s.io/v1
@@ -5071,7 +5073,7 @@ k get ingress
 NAME                CLASS   HOSTS            ADDRESS     PORTS   AGE
 meu-nginx-ingress   nginx   nginx.demo.com   localhost   80      25s
 
-# Simulating a call via Vhost
+# Simulate a request to the virtual host
 curl 172.17.0.240 -H "Host: nginx.demo.com"
 
 <!DOCTYPE html>
@@ -5081,11 +5083,11 @@ curl 172.17.0.240 -H "Host: nginx.demo.com"
 <style>
 html { color-scheme: light dark; }
 
-# You could create an entry in ( /etc/host )
+# You could add an entry to ( /etc/hosts )
 172.17.0.240 nginx.demo.com
 curl nginx.demo.com
 
-# =============================== Traefic ==================================
+# =============================== Traefik ==================================
 
 helm repo add traefik https://traefik.github.io/charts
 helm repo update
@@ -5140,7 +5142,7 @@ Server: nginx/1.29.8
 
 ```bash
 
-# To exemplify this ingress functionality, let's create a simpler environment and adjust the paths and rewrite.
+# To demonstrate this Ingress feature, let's create a simpler environment and adjust the paths and the rewrite.
 
 k create deployment --image nginx --replicas 3 nginx
 k expose deployment nginx --type=ClusterIP --port=80 --target-port=80
@@ -5178,7 +5180,7 @@ k get svc -n ingress-nginx
 NAME                                 TYPE           CLUSTER-IP      EXTERNAL-IP    PORT(S)                      AGE
 ingress-nginx-controller             LoadBalancer   10.102.19.83    172.17.0.240   80:31519/TCP,443:31037/TCP   12m
 
-# Why were hosts not specified?
+# Why is no host specified?
 
   rules:
   - host: "nginx.demo.com"
@@ -5189,26 +5191,26 @@ ingress-nginx-controller             LoadBalancer   10.102.19.83    172.17.0.240
     ...
     ...
 
-# When the "Host" field is specified in the manifest, Ingress creates a specific rule.
-# Only route if the HTTP Host header is "nginx.demo.com".
-# curl 172.17.0.241 -H "Host: nginx.demo.com" => This way I force the Header
+# When the "Host" field is specified in the manifest, the Ingress creates a specific rule.
+# It only routes if the HTTP Host header is "nginx.demo.com".
+# curl 172.17.0.241 -H "Host: nginx.demo.com" => this forces the header
 #
-# Ex:
+# Example:
 server {
     server_name nginx.demo.com;
 }
 
-# When I DO NOT specify the "Host" field, ingress creates a Generic rule (catch-all)
-# Accepts any Host
+# When the "Host" field is NOT specified, the Ingress creates a generic (catch-all) rule
+# that accepts any host
 #
-# This _ is the default server /catch-all
-# Ex:
+# The _ is the default / catch-all server
+# Example:
 server {
     server_name _;
 }
 
 
-# This way I am accessing nginx from the Ingress Controller.
+# This way, I reach nginx through the Ingress Controller.
 curl 172.17.0.240 -I
 HTTP/1.1 200 OK
 Date: Mon, 20 Apr 2026 13:11:25 GMT
@@ -5220,10 +5222,10 @@ ETag: "69d4ec68-380"
 Accept-Ranges: bytes
 
 
-# If I need to define a route? Ex: /nginx
-# Would the Pod have to be able to work on this route too?
-# Whenever you enter /nginx I want it to be redirected to the Nginx container
-# I want the redirection to be based on the path and not based on the host.
+# What if I need to define a route, e.g. /nginx?
+# Would the Pod also have to serve this route?
+# Whenever someone accesses /nginx, I want the request routed to the Nginx container.
+# I want routing based on the path, not on the host.
 
 cat <<EOF | k apply -f -
 apiVersion: networking.k8s.io/v1
@@ -5262,7 +5264,7 @@ Events:
   ----    ------  ----                ----                      -------
   Normal  Sync    117s (x3 over 19m)  nginx-ingress-controller  Scheduled for sync
 
-# IT GOT BAD....
+# IT BROKE...
 
 curl 172.17.0.240 -I
 HTTP/1.1 404 Not Found
@@ -5297,32 +5299,32 @@ k logs nginx-66686b6766-xsxgz
 2026/04/20 13:29:34 [error] 37#37: *2 open() "/usr/share/nginx/html/nginx" failed (2: No such file or directory), client: 10.244.1.5, server: localhost, request: "HEAD /nginx HTTP/1.1", host: "172.17.0.240"
 
 
-# He tried to open a folder called nginx in ( /usr/share/nginx/html/nginx ), this is because he tried a /nginx route
+# nginx tried to open a folder called nginx ( /usr/share/nginx/html/nginx ), because the request path was /nginx
 
 
-#=========================== What we really wanted? ==============================
+#========================= What did we really want? ==============================
 #
-# When accessing /nginx, the nginx controller should remove the "/nginx" from the request and forward
-# it to the correct can in the "/"
+# When /nginx is accessed, the Ingress Controller should strip "/nginx" from the request and forward
+# it to the backend as "/"
 #
-# This error happened because the image does not have the /nginx path defined to respond to the request.
+# The error happened because the image has no /nginx path to serve the request.
 #
-# We need to rewrite the Routes Path
+# We need to rewrite the request path
 
 https://kubernetes.github.io/ingress-nginx/
 
 https://kubernetes.github.io/ingress-nginx/examples/rewrite/
 
-# Annotations injects configurations (Nginx Behavior)
+# Annotations inject configuration (Nginx behavior)
 
-# Everything that starts with /nginx must go to the nginx service, but rewriting the URL before sending.
-# nginx.ingress.kubernetes.io/use-regex: "true", Enables regex interpretation in path.
-# Without this, /nginx(/|$)(.*) would be treated as a string literal.
+# Everything that starts with /nginx must go to the nginx Service, with the URL rewritten before it is sent.
+# nginx.ingress.kubernetes.io/use-regex: "true" enables regex interpretation of the path.
+# Without it, /nginx(/|$)(.*) would be treated as a literal string.
 #
 # nginx.ingress.kubernetes.io/rewrite-target: /$2
 # $2 = regex group → (.*)
 
-# Internally, Nginx generates this...
+# Internally, Nginx generates something like this:
 
 location ~ /nginx(/|$)(.*) {
     rewrite ^ /$2 break;
@@ -5330,12 +5332,12 @@ location ~ /nginx(/|$)(.*) {
 }
 
 
-| URL externa   | Vai virar internamente |
-| --------------| ---------------------- |
-| /nginx        | /                      |
-| /nginx/       | /                      |
-| /nginx/teste  | /teste                 |
-| /nginx/api/v1 | /api/v1                |
+| External URL  | Becomes internally |
+| ------------- | ------------------ |
+| /nginx        | /                  |
+| /nginx/       | /                  |
+| /nginx/teste  | /teste             |
+| /nginx/api/v1 | /api/v1            |
 
 
 cat <<EOF | k apply -f -
@@ -5404,18 +5406,18 @@ spec:
       paths:
 
 # This defines:
-# -who receives the request
-# -where does she go (service)
-# -paths and hosts
+# - who receives the request
+# - where it goes (Service)
+# - paths and hosts
 
-# Annotations (depend on the controller) -extra routes
+# Annotations (controller-specific) - extra behavior
 # Annotations customize Ingress behavior
 
 ```
 
 [Menu](#-menu)
 
-# 🚀 Create Object - Ingress Múltiplos Paths
+# 🚀 Create Object - Ingress Multiple Paths
 
 ```bash
 k create deployment --image nginx --replicas 3 nginx
@@ -5468,7 +5470,7 @@ meu-nginx-ingress   nginx   *       localhost   80      20s
 curl 172.17.0.240/nginx -I
 curl 172.17.0.240/httpd -I
 
-# Another possibility is to expose via Virtual Host.
+# Another option is to expose them through virtual hosts.
 
 cat <<EOF | k apply -f -
 apiVersion: networking.k8s.io/v1
@@ -5514,7 +5516,7 @@ curl 172.17.0.240 -I -H "Host: httpd.demo.com"
 
 ```bash
 
-# I assume here that the httpd service and deployment are running.
+# This assumes the httpd Service and Deployment are running.
 
 while true; do curl 172.17.0.240 -H "Host: httpd.demo.com"; sleep 1; echo "============"; done
 
@@ -5549,7 +5551,7 @@ nginx        ClusterIP   10.96.129.112   <none>        80/TCP    18m
 
 k edit svc httpd
 
-# Alterar o nome do selector app para forcar um erro 500
+# Change the app selector to force a 503 error
 k patch svc httpd -p '{"spec":{"selector":{"app":"ui"}}}'
 
 <html>
@@ -5569,7 +5571,7 @@ k patch svc httpd -p '{"spec":{"selector":{"app":"ui"}}}'
 </html>
 ============
 
-# Change the name of the app selector to httpd and back
+# Change the app selector back to httpd
 k patch svc httpd -p '{"spec":{"selector":{"app":"httpd"}}}'
 
 ```
@@ -5581,7 +5583,7 @@ k patch svc httpd -p '{"spec":{"selector":{"app":"httpd"}}}'
 ```bash
 https://kubernetes.io/docs/concepts/services-networking/ingress/
 
-# Generating Certificates -Self Signed
+# Generating a self-signed certificate
 openssl req -x509 \
   -nodes \
   -days 365 \
@@ -5641,10 +5643,10 @@ k get svc -n ingress-nginx
 NAME                                 TYPE           CLUSTER-IP      EXTERNAL-IP    PORT(S)                      AGE
 ingress-nginx-controller             LoadBalancer   10.102.19.83    172.17.0.240   80:31519/TCP,443:31037/TCP   7h4m
 
-# Testing Http
+# Testing HTTP
 curl 172.17.0.240 -H "Host: nginx.prgs.corp"
 
-# Create Secrets
+# Create the Secret
 k create secret tls prgs-domain-secret --key /tmp/tls.key --cert /tmp/tls.crt
 
 k get secrets
@@ -5657,13 +5659,13 @@ k describe secrets prgs-domain-secret
 tls.crt:  1192 bytes
 tls.key:  1708 bytes
 
-# Rescue Certificated
+# Retrieve the certificate
 k get secrets prgs-domain-secret -o yaml
 
-# Decript Certificated
+# Decode the certificate
 base64 -d <<< $(k get secrets prgs-domain-secret -o=jsonpath='{.data.tls\.crt}')
 
-# This here injects TLS
+# This block enables TLS
   tls:
   - hosts:
     - *.demo.com
@@ -5719,7 +5721,7 @@ Events:
   Normal  Sync    35s (x5 over 169m)  nginx-ingress-controller  Scheduled for sync
 
 
-# Query made via http being redirected to https
+# An HTTP request is redirected to HTTPS
 curl 172.17.0.240 -I -H "Host: nginx.prgs.corp";
 HTTP/1.1 308 Permanent Redirect
 Date: Mon, 20 Apr 2026 20:15:07 GMT
@@ -5728,7 +5730,7 @@ Content-Length: 164
 Connection: keep-alive
 Location: https://nginx.prgs.corp
 
-# Query made via https ( -L / -k )
+# Follow the redirect to HTTPS ( -L / -k )
 curl 172.17.0.240 -k -I -L -H "Host: nginx.prgs.corp"
 
 HTTP/1.1 308 Permanent Redirect
@@ -5747,8 +5749,8 @@ etag: "69d4ec68-380"
 accept-ranges: bytes
 strict-transport-security: max-age=31536000; includeSubDomains
 
-# Or if you prefer, you can define this in the query, forcing curl to resolve the Name.
-# There is no redirect here, curl already talks via https.
+# Or, if you prefer, use --resolve to force how curl resolves the name.
+# There is no redirect here, because curl already uses HTTPS.
 curl -k -I -L \
   --resolve nginx.prgs.corp:443:172.17.0.240 \
   https://nginx.prgs.corp
@@ -5809,7 +5811,7 @@ HTTPRoute:
 # In contrast, developers manage the HTTPRoutes that define how traffic should flow to backend Services
 # (application-level logic). This separation makes the system both more secure and easier to maintain,
 # especially in multi-team or multi-tenant environments.
-# NOTES.:
+# NOTES:
 # HTTPRoutes enable you to define how HTTP traffic reaches your applications,
 # while Gateways control where traffic enters the cluster.
 # Together, they provide a powerful and flexible model for managing application networking.
@@ -5825,7 +5827,7 @@ TCPRoute / UDPRoute:
 # running on a particular port.
 
 
-# Setup Install
+# Installation
 #
 helm install ngf oci://ghcr.io/nginx/charts/nginx-gateway-fabric \
   --namespace nginx-gateway \
@@ -5833,7 +5835,7 @@ helm install ngf oci://ghcr.io/nginx/charts/nginx-gateway-fabric \
   --set nginx.service.type=LoadBalancer
 
 
-# Deploy App
+# Deploy the app
 #
 cat <<EOF | k apply -f -
 kind: Pod
@@ -5876,8 +5878,8 @@ service/foo-service   ClusterIP   10.96.43.7   <none>        80/TCP    12s
 service/kubernetes    ClusterIP   10.96.0.1    <none>        443/TCP   39m
 
 
-# Role infrastructure manager Cluster
-# Allows only routes created in the same namespace as this Gateway.
+# Cluster infrastructure administrator role
+# Only allows routes created in the same namespace as this Gateway.
 #
 cat <<EOF | k apply -f -
 apiVersion: gateway.networking.k8s.io/v1
@@ -5903,11 +5905,11 @@ k get gateway
 NAME           CLASS   ADDRESS         PROGRAMMED   AGE
 gateway-prgs   nginx   192.168.0.241   True         27s
 
-# Route Application
-# parentRefs => Associate this route with the gateway created above.
-# endpoint target
+# Application route (developer role)
+# parentRefs => associates this route with the Gateway created above.
+# To target a specific hostname, add:
 #   hostnames:
-#  - "www.empresa.com.br"
+#  - "www.company.com"
 #
 
 cat <<EOF | k apply -f -
@@ -5943,24 +5945,24 @@ Connection: keep-alive
 curl http://192.168.0.241/foo
 foo-app
 
-# If your nginx-gateway is running as a NodePort, the service could be consumed like this.
+# If your nginx-gateway Service is of type NodePort, you can reach it like this.
 #
-# Ip Worker
+# Worker IP
 k get node -o wide
 
-# Port Nginx NodePort
+# Nginx NodePort
 kubectl get service/nginx-gateway -n nginx-gateway
 
 # Curl
-curl --resolve <DNS>:<NodePort Gateway API>:<IP Worker> http://<DNS>:<NodePort>
+curl --resolve <DNS>:<Gateway API NodePort>:<Worker IP> http://<DNS>:<NodePort>
 curl --resolve shop.example.com:32108:10.104.222.41 http://shop.example.com:32108
 
 ```
 
 | Feature | Ingress Controller | Gateway API |
 | :--- | :--- | :--- |
-| **Scope of Protocols** | Only HTTP e HTTPS (L7). | HTTP, HTTPS, gRPC, TCP, UDP e TLS (L4 e L7). |
-| **Governance Model** | Monolithic (a single Ingress file combines infrastructure and application rules)). | Role-oriented (infrastructure and application routes reside in separate files). |
+| **Scope of Protocols** | Only HTTP and HTTPS (L7). | HTTP, HTTPS, gRPC, TCP, UDP and TLS (L4 and L7). |
+| **Governance Model** | Monolithic (a single Ingress file combines infrastructure and application rules). | Role-oriented (infrastructure and application routes reside in separate files). |
 | **Portability** | Low (relies on proprietary annotations for features like Canary or CORS). | High (advanced features such as traffic splitting and header rewriting are native). |
 | **Route Flexibility** | Limited (basic host and path rules). | Advanced (combinations by method, headers, cookies, and traffic weights). |
 
@@ -5971,13 +5973,13 @@ curl --resolve shop.example.com:32108:10.104.222.41 http://shop.example.com:3210
 ```bash
 # Service Mesh
 #
-# A service mesh is an infrastructure layer that uses a network of proxies.
-# Typically deployed as sidecars alongside application Pods - to manage how services communicate with each other.
+# A service mesh is an infrastructure layer that uses a network of proxies,
+# typically deployed as sidecars alongside application Pods, to manage how services communicate with each other.
 # These proxies handle both ingress and internal (mesh) traffic based on policies defined by a control plane.
 # The control plane distributes configuration, enforces rules, and manages certificates to secure communication.
 
 • Envoy
-# A highly modular and extensible proxy, Envoy is widely favored for its open architecture and commitment to remaining un-monetized.
+# A highly modular and extensible proxy, Envoy is widely favored for its open architecture and commitment to remaining non-commercial.
 # It serves as an effective data plane component in many service meshes
 # and is supported by the community at envoyproxy.io.
 # Its flexibility makes it a popular choice for advanced traffic management.
@@ -6045,13 +6047,13 @@ linkerd-viz
 
 Status check results are √
 
-#************************* Setup Linkerd ***********************
+#************************* Linkerd Setup ***********************
 #
 # Check
 #
 k get deployments.apps -n linkerd-viz web -o yaml
 
-# Apply patch to define vhost
+# Apply a patch to set the dashboard host
 #
 cat > patch.yaml <<EOF
 spec:
@@ -6075,7 +6077,7 @@ k patch deploy web -n linkerd-viz --patch-file patch.yaml && rm -f patch.yaml
 #
 k get deployments.apps -n linkerd-viz web -o yaml
 
-# Build certificate to Gateway Api
+# Create a certificate for the Gateway API
 openssl req \
   -x509 \
   -nodes \
@@ -6092,7 +6094,7 @@ k create secret tls linkerd-gateway-api-tls \
   --cert=tls.crt \
   --key=tls.key
 
-# Define Credential
+# Create the credentials
 htpasswd -b -c auth admin admin
 
 k create secret generic linkerd-dashboard-auth \
@@ -6127,7 +6129,7 @@ spec:
       name: linkerd-dashboard-auth
 EOF
 
-# Define Gateway API
+# Define the Gateway
 #
 cat <<EOF | k apply -f -
 apiVersion: gateway.networking.k8s.io/v1
@@ -6158,7 +6160,7 @@ k get svc -n linkerd-viz web
 NAME   TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)             AGE
 web    ClusterIP   10.96.193.145   <none>        8084/TCP,9994/TCP   24m
 
-# HttpRoute
+# HTTPRoute
 cat <<EOF | k apply -f -
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -6213,12 +6215,12 @@ k get httproutes -n linkerd-viz
 NAME           HOSTNAMES                   AGE
 http-linkerd   ["linkerd.prgs-corp.xyz"]   14s
 
-# Add entry into etc/hosts
+# Add an entry to /etc/hosts
 echo "192.168.0.241   linkerd.prgs-corp.xyz" | tee -a /etc/hosts
 
-#************************ Managment Mesh ***********************
+#************************ Managing the Mesh ********************
 #
-# Deploy App
+# Deploy the app
 
 cat <<EOF | k apply -f -
 apiVersion: apps/v1
@@ -6246,15 +6248,15 @@ spec:
           protocol: TCP
 EOF
 
-# Expose Service
+# Expose the Service
 k expose deployment nginx --port=80 --type='ClusterIP' --target-port=80
 
 # Diff
 k get deploy nginx -o yaml > nginx.yaml
 k get deploy nginx -o yaml | linkerd inject - > nginx-inject.yaml
 
-# NOTES.:
-# simply injects an annotation
+# NOTES:
+# it simply adds an annotation
 #
 diff nginx-inject.yaml nginx.yaml
 <       annotations:
@@ -6265,19 +6267,19 @@ k get deploy nginx -o yaml | linkerd inject - | kubectl apply -f -
 k get svc
 k scale deploy nginx --replicas=5
 
-# Defines an annotation in the default namespace (argocd) and restarts the pods to aplly roles proxy
+# Add the inject annotation to the (argocd) namespace and restart the Pods so the proxy is injected
 k get ns argocd -o yaml | linkerd inject - | kubectl apply -f -
 k rollout restart deploy -n argocd
 
-# Defines an annotation in the default namespace (default) and restarts the pods to aplly roles proxy
+# Add the inject annotation to the (default) namespace and restart the Pods so the proxy is injected
 k get ns default -o yaml | linkerd inject - | kubectl apply -f -
 k rollout restart deploy -n default
 
-# Defines an annotation in the default namespace (metallb-system) and restarts the pods to aplly roles proxy
+# Add the inject annotation to the (metallb-system) namespace and restart the Pods so the proxy is injected
 k get ns metallb-system -o yaml | linkerd inject - | kubectl apply -f -
 k rollout restart deploy -n metallb-system
 
-# Defines an annotation in the default namespace (nginx-gateway) and restarts the pods to aplly roles proxy
+# Add the inject annotation to the (nginx-gateway) namespace and restart the Pods so the proxy is injected
 k get ns nginx-gateway -o yaml | linkerd inject - | kubectl apply -f -
 k rollout restart deploy -n nginx-gateway
 
@@ -6285,40 +6287,40 @@ k rollout restart deploy -n nginx-gateway
 
 [Menu](#-menu)
 
-# 🚀 Create Object - Ipvs Vs Iptables
+# 🚀 Create Object - IPVS vs iptables
 
 ```bash
-# Kubernetes Componetes
+# Kubernetes components
 https://kubernetes.io/docs/concepts/overview/components/
 
-# Kube-Proxy Comandos Referência
+# kube-proxy command reference
 https://kubernetes.io/docs/reference/command-line-tools-reference/kube-proxy/
 
 # =================================== IPVS ========================================
 #
-# How to check if you are using Iptables or Ipvs?
-# -If you are using ipvs, the interface has the prefix ipvs
-# -Here the interfaces have the name (ipvs)
+# How do you check whether you are using iptables or IPVS?
+# - If you are using IPVS, there is an interface with the ipvs prefix
+#   (e.g. kube-ipvs0)
 ip a
 #
 #
 apt update && apt install ipvsadm -y
 ipvsadm -L -n
-TCP  10.102.184.126:8080 rr ( Esse rr significa Round Robin )
+TCP  10.102.184.126:8080 rr ( rr means round robin )
   -> 10.244.1.117:80     Masq  1  0  0
   -> 10.244.1.118:80     Masq  1  0  0
   -> 10.244.1.119:80     Masq  1  0  0
 
 # ================================= Iptables ======================================
 #
-# Cloud Provides ( AWS ) uses iptables to route traffic between pods
+# Cloud providers ( e.g. AWS ) use iptables to route traffic between Pods
 #
 # ================================= How to Change =================================
 #
-# How to change the routing mode?
+# How do you change the proxy mode?
 # Does the cloud provider support this?
 #
-# kube-proxy is configured via a configmap
+# kube-proxy is configured through a ConfigMap
 
 k get cm -n kube-system
 NAME                                                   DATA   AGE
@@ -6330,19 +6332,19 @@ kube-root-ca.crt                                       1      4h13m
 kubeadm-config                                         1      4h13m
 kubelet-config                                         1      4h13m
 
-# By default, kind operates with Iptables
+# By default, kind uses iptables
 #
 k neat <<< $(k get cm -n kube-system kube-proxy -o yaml) | grep mode
 mode: iptables
 
-# Ensure kernel modules are enabled
+# Make sure the kernel modules are loaded
 modprobe ip_vs
 modprobe ip_vs_rr
 modprobe ip_vs_wrr
 modprobe ip_vs_sh
 modprobe nf_conntrack
 
-# Change requires recycling of pods.
+# The change requires restarting the kube-proxy Pods.
 k edit cm -n kube-system kube-proxy -o yaml
 
 kubectl rollout restart daemonset kube-proxy -n kube-system
@@ -6352,7 +6354,7 @@ kubectl rollout restart daemonset kube-proxy -n kube-system
 # By default this image exposes port 80
 k create deployment --image nginx --replicas 3 nginx
 
-# Creating a service of type ClusterIP 8080 and redirects to port 80
+# Create a ClusterIP Service on port 8080 that forwards to port 80
 kubectl expose deployment nginx --port=8080 --type='ClusterIP' --target-port=80
 
 k get pod -o wide
@@ -6379,9 +6381,9 @@ curl nginx:8080
 ...
 ...
 
-# =========================== Como Debugar ( ClusterIP ) ==========================
+# =========================== How to Debug ( ClusterIP ) ==========================
 #
-# The Debug method is the same, regardless of the service. I left it separated by service type, just for organization purposes.
+# The debugging method is the same for every Service type; I split it by type just to keep things organized.
 #
 docker exec -it prgs-control-plane bash
 
@@ -6391,12 +6393,12 @@ root@prgs-control-plane:/# egrep '10.96.175.117' /tmp/iptables
 -A KUBE-SERVICES -d 10.96.175.117/32 -p tcp -m comment --comment "default/nginx cluster IP" -m tcp --dport 8080 -j KUBE-SVC-2CMXP7HKUVJN7L6M
 -A KUBE-SVC-2CMXP7HKUVJN7L6M ! -s 10.244.0.0/16 -d 10.96.175.117/32 -p tcp -m comment --comment "default/nginx cluster IP" -m tcp --dport 8080 -j KUBE-MARK-MASQ
 
-# Add rules at the end of the ruleset
+# -A appends a rule to the end of a chain
 iptables -A
 
-# This rule here that does the redirection
-# Iptables Rules on the Host (Worker)
-# Packet destined for host 10.96.175.117/32 (Service) on port 8080 action (KUBE-SVC-2CMXP7HKUVJN7L6M)
+# This is the rule that does the redirection
+# iptables rules on the host (worker)
+# Packets destined to 10.96.175.117/32 (the Service) on port 8080 jump to (KUBE-SVC-2CMXP7HKUVJN7L6M)
 -A KUBE-SERVICES -d 10.96.175.117/32 -p tcp -m comment --comment "default/nginx cluster IP" -m tcp --dport 8080 -j KUBE-SVC-2CMXP7HKUVJN7L6M
 
 root@prgs-control-plane:/# egrep 'KUBE-SVC-2CMXP7HKUVJN7L6M' /tmp/iptables
@@ -6407,26 +6409,26 @@ root@prgs-control-plane:/# egrep 'KUBE-SVC-2CMXP7HKUVJN7L6M' /tmp/iptables
 -A KUBE-SVC-2CMXP7HKUVJN7L6M -m comment --comment "default/nginx -> 10.244.0.21:80" -m statistic --mode random --probability 0.50000000000 -j KUBE-SEP-OI2S57TQ5WH5FOMC
 -A KUBE-SVC-2CMXP7HKUVJN7L6M -m comment --comment "default/nginx -> 10.244.0.22:80" -j KUBE-SEP-473MVOWGJMIYYUKK
 
-# This 10.244.0.0/16 is the CDIR that K8S will use for the Pods
-# Here Everything that comes from this Chain (KUBE-SVC-2CMXP7HKUVJN7L6M) except the Pod network will be Masked to leave.
+# 10.244.0.0/16 is the CIDR Kubernetes uses for Pods
+# Everything in this chain (KUBE-SVC-2CMXP7HKUVJN7L6M) that does not come from the Pod network is marked for masquerading (SNAT).
 -A KUBE-SERVICES -d 10.96.175.117/32 -p tcp -m comment --comment "default/nginx cluster IP" -m tcp --dport 8080 -j KUBE-SVC-2CMXP7HKUVJN7L6M
 -A KUBE-SVC-2CMXP7HKUVJN7L6M ! -s 10.244.0.0/16 -d 10.96.175.117/32 -p tcp -m comment --comment "default/nginx cluster IP" -m tcp --dport 8080 -j KUBE-MARK-MASQ
 
-# Here That Balancedly Happens
+# This is where the load balancing happens
 
-# 30% of requests that arrive on this host will be forwarded to (10.244.0.20) -m statistic (load balancer module)
+# 33% of requests that arrive on this host are forwarded to (10.244.0.20) -m statistic (load-balancing module)
 -A KUBE-SVC-2CMXP7HKUVJN7L6M -m comment --comment "default/nginx -> 10.244.0.20:80" -m statistic --mode random --probability 0.33333333349 -j KUBE-SEP-BRZDTZFF2SFWJV4H
 
-# 50% of requests that arrive at this host will be forwarded to (10.244.0.21)
+# 50% of the remaining requests are forwarded to (10.244.0.21)
 -A KUBE-SVC-2CMXP7HKUVJN7L6M -m comment --comment "default/nginx -> 10.244.0.21:80" -m statistic --mode random --probability 0.50000000000 -j KUBE-SEP-OI2S57TQ5WH5FOMC
 
-# the remaining % of requests that arrive at this host will be forwarded to (10.244.0.22)
+# All remaining requests are forwarded to (10.244.0.22)
 -A KUBE-SVC-2CMXP7HKUVJN7L6M -m comment --comment "default/nginx -> 10.244.0.22:80" -j KUBE-SEP-473MVOWGJMIYYUKK
 
-# =========================== Como Debugar ( NodePort ) ===========================
+# =========================== How to Debug ( NodePort ) ===========================
 #
---port # (It is the service port)
---target-port # (It is the nginx port running in the container)
+--port # (the Service port)
+--target-port # (the nginx port inside the container)
 
 k create deployment --image nginx --replicas 3 nginx
 k expose deployment nginx --type=NodePort --name=nginx --port=80 --target-port=80
@@ -6436,14 +6438,14 @@ NAME         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
 kubernetes   ClusterIP   10.96.0.1       <none>        443/TCP        99m
 nginx        NodePort    10.106.211.96   <none>        80:32674/TCP   4s
 
-# Essa Porta (32674) é aberta no Node ( Worker )
+# This port (32674) is opened on the node ( worker )
 docker exec -it prgs-worker2 bash -c "curl localhost:32674"
 
 
 # =========================  Local Port  ( Kind ) ===============================
 k delete svc nginx
 
-# If you are using Kind , you can redirect the NodePort port to your local machine
+# If you are using kind, you can map the NodePort to your local machine
 - role: worker
   kubeadmConfigPatches:
   - |
@@ -6457,7 +6459,7 @@ k delete svc nginx
     listenAddress: "0.0.0.0"
     protocol: TCP
 
-# No seu host local
+# On your local host
 netstat -an | grep 30999
 tcp4       0      0  *.30999                *.*                    LISTEN
 
@@ -6471,7 +6473,7 @@ nginx        NodePort    10.107.225.100   <none>        80:30999/TCP   3s
 curl localhost:30999
 
 # ============================== Debug ( LoadBalancer ) =========================
-# The LoadBalancer is triggered by the cloud-controller (This guy talks to the cloud Provider (via api))
+# The LoadBalancer is provisioned by the cloud-controller-manager (which talks to the cloud provider's API)
 
 https://metallb.universe.tf/installation/
 https://metallb.universe.tf/configuration/
@@ -6489,7 +6491,7 @@ iptables-save > /tmp/iptables
 egrep '172.18.255.201' /tmp/iptables
 -A KUBE-SERVICES -d 172.18.255.201/32 -p tcp -m comment --comment "default/nginx loadbalancer IP" -m tcp --dport 80 -j KUBE-EXT-2CMXP7HKUVJN7L6M
 
-# Here it balances for ClusterIp ( KUBE-SVC-2CMXP7HKUVJN7L6M )
+# Here it hands off to the ClusterIP chain ( KUBE-SVC-2CMXP7HKUVJN7L6M )
 
 egrep 'KUBE-EXT-2CMXP7HKUVJN7L6M' /tmp/iptables
 :KUBE-EXT-2CMXP7HKUVJN7L6M - [0:0]
@@ -6511,16 +6513,16 @@ egrep 'KUBE-SVC-2CMXP7HKUVJN7L6M' /tmp/iptables
 
 [Menu](#-menu)
 
-# 🚀 Create Object - Trafic Policy
+# 🚀 Create Object - Traffic Policy
 
 ```bash
 # This feature is interesting when we have critical applications that require performance.
 #
 # Traffic Policies, in a scenario with LoadBalancer, work as follows:
 #
-# Requests arrive via the LoadBalancer external IP and are received by a Node in the cluster.
-# When entering the Node, traffic is directed to the Service (ClusterIP),
-# From here, kube-proxy comes into action to decide which Pod will fulfill the request.
+# Requests arrive via the LoadBalancer external IP and are received by a node in the cluster.
+# Once on the node, traffic is directed to the Service (ClusterIP).
+# From there, the rules programmed by kube-proxy decide which Pod serves the request.
 #
 # To view the available Pods, we can list the EndpointSlices:
 #
@@ -6528,9 +6530,9 @@ k get endpointslices.discovery.k8s.io
 NAME         ADDRESSTYPE   PORTS   ENDPOINTS    AGE
 kubernetes   IPv4          6443    172.17.0.2   27m
 
-# These endpoints only inform which Pods are available for the Service.
+# These endpoints only show which Pods are available for the Service.
 #
-# Routing operation
+# How routing works
 #
 # The important point is that, by default, kube-proxy can forward the request to any Pod in the cluster,
 # regardless of the Node it is running on.
@@ -6541,13 +6543,13 @@ kubernetes   IPv4          6443    172.17.0.2   27m
 #
 # This ensures greater resilience and load distribution between Pods.
 #
-# How does this happen internally
+# How this happens internally
 #
-# The kube-proxy, running on Node (not inside Pods), programs iptables rules into the operating system kernel.
+# kube-proxy, running on each node, programs iptables rules into the operating system kernel.
 #
 # These rules load balance using probability, for example:
 #
-# Ex: 33% of requests served by this Pod.
+# e.g. 33% of requests are served by this Pod.
 
 -A KUBE-SVC-2CMXP7HKUVJN7L6M -m comment --comment "default/nginx -> 10.244.1.5:80" -m statistic --mode random --probability 0.33333333349 -j KUBE-SEP-IZW656N5ZXYN5BEC
 
@@ -6555,7 +6557,7 @@ kubernetes   IPv4          6443    172.17.0.2   27m
 #
 # Network impact
 #
-# As this communication occurs within the cluster network, normally (same VPC or datacenter) this is not a relevant problem.
+# Since this communication stays within the cluster network (usually the same VPC or datacenter), it is normally not a problem.
 #
 # However, it can become a problem when:
 #
@@ -6566,20 +6568,20 @@ kubernetes   IPv4          6443    172.17.0.2   27m
 #
 # Increased latency
 # Higher network consumption
-# Possible impact on response time sensitive applications
+# Possible impact on latency-sensitive applications
 #
-# In this mode:
+# That is where the Local traffic policy helps. In this mode:
 #
-# Traffic is only forwarded to Pods local to the Node
-# Avoid traffic between Nodes
-# Preserves the client's origin IP
+# Traffic is only forwarded to Pods local to the node
+# Traffic between nodes is avoided
+# The client's source IP is preserved
 #
 # On the other hand:
 #
 # If there is no local Pod, the request may fail
 # Global balancing between Pods becomes less efficient
 #
-# In a practical way
+# In practice
 
 k create deployment --image nginx --replicas 4 nginx
 k expose deployment nginx --type=LoadBalancer --port=80 --target-port=80
@@ -6598,7 +6600,7 @@ nginx-t9tfk   IPv4          80      10.244.0.23,10.244.0.22,10.244.0.24 + 1 more
 kubectl run -i --tty --image alpine apline --restart=Never --rm
 / # apk add curl
 
-# If I access the ClusterIP IP it will route traffic between all 4 Pods
+# Accessing the ClusterIP routes traffic across all 4 Pods
 curl -I http://10.96.247.192
 
 k get pods
@@ -6615,16 +6617,16 @@ k logs nginx-676b6c5bbc-n4slr -f
 k logs nginx-676b6c5bbc-pbmjh -f
 k logs nginx-676b6c5bbc-xkmqp -f
 
-# Requests will arrive at all POds, even if these Pods are in other Workers
+# Requests will reach all Pods, even Pods on other workers
 kubectl run -i --tty --image alpine apline --restart=Never --rm
 apk add curl
 while true; do curl -I http://10.96.247.192; done
 
-# ======================= Configuring Trafic Policy ==============================
+# ======================= Configuring Traffic Policy =============================
 
-# How do I know the default Traffic Policies policy?
+# How do I check the current traffic policy?
 #
-# The default is "Cluster", change it to "Local"
+# The default is "Cluster"; change it to "Local"
 
 k get svc nginx -o yaml
 
@@ -6637,13 +6639,13 @@ spec:
   internalTrafficPolicy: Cluster
   ipFamilies:
 
-# Change to Location
+# Change it to Local
 k neat <<< $(k get svc nginx -o yaml) > svc.yaml
 
   externalTrafficPolicy: Local
   internalTrafficPolicy: Local
 
-# =========================== Debung Trafic Policy =================================
+# =========================== Debug Traffic Policy =================================
 
 iptables-save > /tmp/iptables
 
@@ -6661,13 +6663,13 @@ egrep 'KUBE-EXT-2CMXP7HKUVJN7L6M' /tmp/iptables
 -A KUBE-NODEPORTS -p tcp -m comment --comment "default/nginx" -m tcp --dport 30655 -j KUBE-EXT-2CMXP7HKUVJN7L6M
 -A KUBE-SERVICES -d 172.17.0.241/32 -p tcp -m comment --comment "default/nginx loadbalancer IP" -m tcp --dport 80 -j KUBE-EXT-2CMXP7HKUVJN7L6M
 
-# Now routing is only for Pods belonging to the same Worker.
+# Now traffic is only routed to Pods on the same worker.
 
 egrep 'KUBE-SVL-2CMXP7HKUVJN7L6M' /tmp/iptables
 -A KUBE-SVL-2CMXP7HKUVJN7L6M -m comment --comment "default/nginx -> 10.244.1.6:80" -m statistic --mode random --probability 0.50000000000 -j KUBE-SEP-C4VXQDW52UV45WW3
 -A KUBE-SVL-2CMXP7HKUVJN7L6M -m comment --comment "default/nginx -> 10.244.1.7:80" -j KUBE-SEP-DST4PJJC54MIXJRG
 
-# Requests will only arrive in Pods on the same Node
+# Requests only reach Pods on the same node
 #
 kubectl run -i --tty --image alpine apline --restart=Never --rm
 apk add curl
@@ -6677,10 +6679,10 @@ while true; do curl -I http://10.96.247.192; done
 
 [Menu](#-menu)
 
-# 🚀 Create Object - Estratégias Deploy
+# 🚀 Create Object - Deployment Strategies
 
 ```bash
-Deployment   => Aplicação stateless ( Aplicação escaláveis )
+Deployment   => stateless applications ( scalable applications )
 
                            -----------
                            Deployment
@@ -6698,19 +6700,19 @@ Deployment   => Aplicação stateless ( Aplicação escaláveis )
          Pod1 Pod2 Pod3   Pod1 Pod2 Pod3  Pod1 Pod2 Pod3
 
 # How does Deployment interact with replicasets?
-O deployments orquestra os replicaset, e são os replicaset que cria os pods. Os Replicaset defini a quantidade de replicas que estaram rodando.
+# The Deployment orchestrates the ReplicaSets, and the ReplicaSets create the Pods. Each ReplicaSet defines how many replicas will be running.
 
 # What is a Rolling Update?
-# It is a term used when I update my products ( pods ). Ex: My manifest (Deployment)
+# It is the term used when I update my workloads ( Pods ), e.g. through my manifest (Deployment).
 #
-# Deployment creates 1 replicaset with 3 pods, now I need to change the manifest image.
+# The Deployment creates 1 ReplicaSet with 3 Pods; now I need to change the image in the manifest.
 #
-# When applying the deployment, another replicaset ( replicaset2 ) will be created with 3 new Pods, this happens gradually.
+# When the Deployment is applied, another ReplicaSet ( replicaset2 ) is created with 3 new Pods; this happens gradually.
 #
-# There are other ways to deploy Ex: canary, but in this format ( rolling Update ) Replicaset1 removes (-) a pod as the
-# Replicaset2 adds (+) a pod.
+# There are other deployment strategies, e.g. canary, but in this one ( rolling update ) ReplicaSet1 removes (-) a Pod as
+# ReplicaSet2 adds (+) a Pod.
 #
-# This allows me to UNDO another replicaset
+# Keeping the old ReplicaSet lets me UNDO (roll back) to it.
 ```
 
 [Menu](#-menu)
@@ -6718,9 +6720,9 @@ O deployments orquestra os replicaset, e são os replicaset que cria os pods. Os
 # 🚀 Create Object - Deploy Canary
 
 ```bash
-Canary Deploy ( Root )
+Canary Deploy ( the manual way )
 
-( Joao ) => LoadBalance
+( User ) => LoadBalancer
                |
                |
                |
@@ -6730,7 +6732,7 @@ Canary Deploy ( Root )
         |                 |
     80%( v1/old )    20%( v2/new )
 
-# Generating Model
+# Generating a template
 k neat <<< $(k create deployment --image nginx --replicas 0 nginx-blue --dry-run=client -o yaml)
 
 # Create 2 Deployments, blue with 1 replica and green with 9 replicas
@@ -6792,7 +6794,7 @@ spec:
   type: LoadBalancer
 EOF
 
-# All Pods enter the same Pool
+# All Pods join the same pool (same selector)
 selector:
   app: nginx
 
@@ -6807,7 +6809,7 @@ apk add curl
 
 i=0; while [[ $i -le 10 ]]; do echo $i; curl nginx -I; let i=i+1; done
 
-# Forcing each request to create a new TCP connection, each request 1 Pod
+# Force each request to open a new TCP connection, so each request can hit a different Pod
 keep-alive     # → reuse connection → same pod
 --no-keepalive # → new connection → new pod
 
@@ -6843,9 +6845,9 @@ Content-Type: text/html
 # 🚀 Create Object - Deploy Blue Green
 
 ```bash
-# Blue-Green Deploy ( Root )
+# Blue-Green Deploy ( the manual way )
 #
-# I upload the entire application infrastructure to other Pods and switch the application to the Service selector.
+# I bring up the entire application in a second set of Pods and switch traffic by changing the Service selector.
 
 cat <<EOF | k apply -f -
 apiVersion: apps/v1
@@ -6962,23 +6964,23 @@ Server: nginx/1.27.3
 
 [Menu](#-menu)
 
-# 🚀 Create Object - ConfigMap Vs Secrets
+# 🚀 Create Object - ConfigMap vs Secrets
 
 ```bash
 
-# Configmap and Secrets => Kubernetes Objects
+# ConfigMaps and Secrets => Kubernetes objects
 #
-# Configmap => Composed of key=value
-# Secrets => Key stored in base64 format
+# ConfigMap => made of key=value pairs
+# Secret    => values stored in base64 format
 #
 # Both inject data into a Pod.
 #
-# How to inject this into the Pod?
-# -Environment Variables
-# -Mount it as a file within the filesystem
-# -A secret usually becomes a text file (Ex: Vault)
+# How do you inject them into the Pod?
+# - As environment variables
+# - Mounted as files in the filesystem
+# - A secret usually becomes a text file (e.g. Vault)
 #
-# Note: Secret is not encrypted, it is just encoded (base64)
+# Note: a Secret is not encrypted, it is just encoded (base64)
 ```
 [Menu](#-menu)
 
@@ -6991,7 +6993,7 @@ Server: nginx/1.27.3
 # They can be populated from literal values, individual files, or entire directories and consumed in Pods as environment variables,
 # command arguments, or volume files.
 
-# ConfigMaps store non-sensitive configuration data, such as environment variables or configuration files
+# ConfigMaps store non-sensitive configuration data, such as environment variables or configuration files.
 
 # A ConfigMap can be consumed by Pods and other Kubernetes components in several ways:
 
@@ -7045,8 +7047,8 @@ metadata:
   name: coredns
   namespace: kube-system
 
-# Corefile => Represents my key
-# Everything after the "|" is the content (Multi line)
+# Corefile => the key
+# Everything after the "|" is the value (multi-line)
 
 k create configmap --help
 k create configmap my-config --from-literal=key1=config1 --from-literal=key2=config2
@@ -7071,7 +7073,7 @@ k delete cm my-config
 
 https://kubernetes.io/docs/concepts/configuration/configmap/
 
-# Generate model
+# Generate a template
 k neat <<< $(k create deployment --image nginx --replicas 1 nginx --dry-run=client -o yaml)
 
 cat <<EOF | k apply -f -
@@ -7114,7 +7116,7 @@ nginx-96b46d48d-h6ft2   0/1     CreateContainerConfigError   0          8s
 # Get events
 k describe pod nginx-96b46d48d-h6ft2
 
-# The error occurred because the configmap was not defined
+# The error occurred because the ConfigMap does not exist
 
 Events:
   Type     Reason     Age               From               Message
@@ -7130,9 +7132,9 @@ Events:
 
 
 # Notes
-# To avoid the above error, use optional true
+# To avoid the error above, use optional: true
 
-# By default, a ConfigMap must exist before a Pod can reference it. To make a ConfigMap optional, add .
+# By default, a ConfigMap must exist before a Pod can reference it. To make a ConfigMap optional, add:
 optional: true
 
 # Example:
@@ -7187,7 +7189,7 @@ spec:
 EOF
 
 
-# get Pod
+# Get the Pod name
 k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}'
 
 # Extract variables
@@ -7195,12 +7197,12 @@ k exec -it $(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}'
 VHOSTS_PAULO=prgs.corp
 API_URL=https://api.prgs.corp
 
-# Delete all
+# Delete everything
 k delete deployments.apps nginx && k delete cm virtualhost
 
 #============================= ConfigMap without SubPaths ==============================
 
-# Generate model
+# Generate a template
 k neat <<< $(k create deployment --image nginx --replicas 1 nginx --dry-run=client -o yaml)
 
 cat <<EOF | k apply -f -
@@ -7261,10 +7263,10 @@ spec:
             path: "index.html"
 EOF
 
-# Create service
+# Create the Service
 k expose deployment nginx --type=ClusterIP --port=80 --target-port=80
 
-# This way all html contained in this directory ( /usr/share/nginx/html ) is replaced
+# This way, all HTML in this directory ( /usr/share/nginx/html ) is replaced
 
 kubectl run -i --tty --image alpine test --restart=Never --rm
 apk add curl
@@ -7275,15 +7277,15 @@ curl nginx
   </h1>
 </html>
 
-# Here is mounting the entire volume in the directory. Therefore, the entire contents of the original folder are replaced.
+# Here the whole volume is mounted on the directory, so the original contents of the folder are hidden (replaced).
 k exec -it $(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}') -- ls /usr/share/nginx/html
 index.html
 
 
-#====================== ConfigMap With SubPaths - Avoid Replace =====================
+#==================== ConfigMap with subPath - Avoid Replacing =====================
 
-# To avoid replacing the directory and replacing only the index.html we need to adjust the deployment.
-# In this implementation, the folder is not overwritten.
+# To avoid replacing the whole directory and replace only index.html, we need to adjust the Deployment.
+# With this approach, the folder is not overwritten.
 
 cat <<EOF | k apply -f -
 apiVersion: v1
@@ -7345,7 +7347,7 @@ spec:
 EOF
 
 
-# Get Pod
+# Get the Pod name
 k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}'
 
 # Extract variables
@@ -7353,11 +7355,11 @@ k exec -it $(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}'
 VHOSTS_PAULO=prgs.corp
 API_URL=https://api.prgs.corp
 
-# As subPath was used, the file 50x.html (Original) remained
+# Because subPath was used, the original 50x.html file is still there
 k exec -it $(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}') -- ls /usr/share/nginx/html
 50x.html  index.html
 
-# Index.html content managed by configmap is replaced.
+# index.html is replaced by the content managed by the ConfigMap.
 k exec -it $(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}') -- cat /usr/share/nginx/html/index.html
 <html>
   <h1>
@@ -7365,7 +7367,7 @@ k exec -it $(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}'
   </h1>
 </html>
 
-# Another Exemplos....
+# More examples...
 
 mkdir primary
 echo "c" > primary/cyan && \
@@ -7416,7 +7418,7 @@ spec:
           key: favorite
 EOF
 
-# Check enviroments variables...
+# Check the environment variables...
 k exec shell-demo -- /bin/bash -c 'echo $ilike'
 blue
 
@@ -7476,14 +7478,14 @@ spec:
       name: fast-car
 EOF
 
-# For the pod /etc/cars is a mount point.
-# The pod fills the mount point as a partition within the container's mount namespace
-# But this does not necessarily mean that there is a dedicated physical partition for /etc/cars.
+# For the Pod, /etc/cars is a mount point.
+# It appears as a separate mount inside the container's mount namespace,
+# but this does not mean there is a dedicated physical partition for /etc/cars.
 
 kubectl exec shell-demo -- /bin/bash -c 'df -ha |grep car'
 /dev/vda1        96G  4.1G   92G   5% /etc/cars
 
-# Print content file
+# Print the file contents
 kubectl exec shell-demo -- /bin/bash -c 'cat /etc/cars/car.trim && xargs'
 Shelby
 
@@ -7506,13 +7508,13 @@ data:
   index.html: |
     <html>
       <h1>
-        Chegou Index.html prgs.corp
+        Index.html prgs.corp (from the ConfigMap)
       </h1>
     </html>
   index_app1.html: |
     <html>
       <h1>
-        Sou o Index App1
+        I am the App1 index
       </h1>
     </html>
   vhost_app1.conf: |
@@ -7651,42 +7653,42 @@ nginx-5b56d896c6-4b4rh   1/1     Running   0          4m6s   10.244.1.9    prgs-
 kubectl run -i --tty --image alpine test --restart=Never --rm
 apk add curl
 
-# Consuming directly from the Pod -Without virtual Host
+# Request directly to the Pod - without a virtual host
 / # curl 10.244.1.9
 <html>
   <h1>
-    Chegou Index.html prgs.corp
+    Index.html prgs.corp (from the ConfigMap)
   </h1>
 </html>
 
-# Consuming directly from the Pod -With virtual Host
+# Request directly to the Pod - with a virtual host
 / # curl 10.244.1.9 -H "Host: app.prgs.corp"
 <html>
   <h1>
-    Sou o Index App1
+    I am the App1 index
   </h1>
 </html
 
 
-# Hitting straight to Ingress -No virtual Host
+# Request through the Ingress - without a virtual host
 curl 172.17.0.240
 <html>
   <h1>
-    Chegou Index.html prgs.corp
+    Index.html prgs.corp (from the ConfigMap)
   </h1>
 </html>
 
-# Hitting straight to Ingress -With virtual Host
+# Request through the Ingress - with a virtual host
 curl 172.17.0.240 -H "Host: app.prgs.corp"
 <html>
   <h1>
-    Sou o Index App1
+    I am the App1 index
   </h1>
 </html>
 
 #================================ Projected-Volumes =================================
 #
-# Allows you to mount 2 or more mount points pointing to the same file.
+# Lets you combine several sources in one volume and expose the same source under 2 or more paths.
 #
 cat <<EOF | k apply -f -
 apiVersion: v1
@@ -7697,7 +7699,7 @@ data:
   index.html: |
     <html>
       <h1>
-        Chegou Index.html novo
+        New Index.html (from the ConfigMap)
       </h1>
     </html>
 ---
@@ -7741,7 +7743,7 @@ k get pods
 NAME                     READY   STATUS    RESTARTS   AGE
 nginx-66d8fc6cdb-s9x7q   1/1     Running   0          13s
 
-# We have 2 different files that reference the same source ( configmap )
+# We have 2 different files that reference the same source ( ConfigMap )
 k exec nginx-66d8fc6cdb-s9x7q -- bash -c "ls /usr/share/nginx/html"
 index.html
 index2.html
@@ -7754,7 +7756,7 @@ index2.html
 ```bash
 
 # Secrets can be mounted as volumes or exposed as environment variables in Pods, providing secure access to containers.
-# Secrets store sensitive data, such as passwords or SSH keys, in base64-encoded format
+# Secrets store sensitive data, such as passwords or SSH keys, in base64-encoded format.
 
 #**************** Encrypting Secrets at Rest *******************
 #
@@ -7804,7 +7806,7 @@ stringData:
 #
 echo "password" > key.txt
 
-# Define key name
+# Set the key name
 k create secret generic sec-file-01 --from-file=password=./key.txt
 k get secrets
 k describe secrets sec-file-01
@@ -7816,18 +7818,18 @@ k get secrets
 k describe secrets sec-file-02
 base64 -d <<< $(k get secrets sec-file-02 -o=jsonpath='{.data.key\.txt}')
 
-# Mixing key name with file
+# Mixing a literal key with a file
 k create secret generic sec-file-03 --from-literal=key=value --from-file=./key.txt
 k get secrets
 k describe secrets sec-file-03
 base64 -d <<< $(k get secrets sec-file-03 -o=jsonpath='{.data.key\.txt}')
 base64 -d <<< $(k get secrets sec-file-03 -o=jsonpath='{.data.key}')
 
-#================================ Secrets Encode ====================================
+#=============================== Encoding Secrets ===================================
 #
-# Generating a secret type manifest with encoded data
+# Generate a Secret manifest with encoded data
 #
-echo -n "segredo" | base64
+echo -n "secret" | base64
 
 k create secret \
   generic credentials \
@@ -7857,7 +7859,7 @@ data:
   index.html: |
     <html>
       <h1>
-        Chegou Index.html novo
+        New Index.html (from the ConfigMap)
       </h1>
     </html>
 ---
@@ -7902,7 +7904,7 @@ spec:
           subPath: "index.html"
           readOnly: true
         - name: secret-password
-          mountPath: "/segredo"
+          mountPath: "/secret"
           readOnly: true
       volumes:
         - name: index-html
@@ -7918,18 +7920,18 @@ EOF
 
 k exec -it $(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}') -- ls /
 
-# Mount the directory ( /segredo ) and within this directory ( /segredo ) the file (username).
+# The Secret is mounted as a directory ( /secret ), with one file per key, e.g. ( username ).
 
-k exec -it $(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}') -- cat /segredo/username && echo
+k exec -it $(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}') -- cat /secret/username && echo
 admin
 
-#*************** Limitacoes ********************
+#*************** Limitations *******************
 #
 # Secrets are stored on the node in tmpfs (in-memory storage), ensuring they are not written to disk.
 # They are only delivered to nodes running the requesting Pod.
 
 
-# Another Exemplos:
+# More examples:
 
 kubectl create secret generic mysql --from-literal=password=root
 
@@ -7960,10 +7962,10 @@ spec:
 # dynamically provisioned by a storage class.
 # PVs can be backed by various storage systems, such as NFS, cloud storage (e.g., AWS EBS), or Ceph.
 #
-# Let's separate the storage block into 3 themes:
-# -Dynamic Provisioning
-# -Static Provisioning
-# -Access Modes
+# Let's split the storage topic into 3 themes:
+# - Dynamic provisioning
+# - Static provisioning
+# - Access modes
 #
 #========================== Static Provisioning  ===============================
 #
@@ -7977,33 +7979,33 @@ spec:
                                PV
                                 |
                                 |
-(POD Controller) =>  PVC (Persistent Volume Clain) => PV ( Persistent Volume )
+(POD Controller) =>  PVC (Persistent Volume Claim) => PV ( Persistent Volume )
 
 #
 # Infra:
 #
-# Persistent Volume (PV) => We need (Persistent Volume Object), we can have several types of persistent Volumes
-# and once created I can offer it to the pod.
+# Persistent Volume (PV) => we need a PersistentVolume object; there are several types of persistent volumes,
+# and once one is created it can be offered to Pods.
 #
-# In Persistent Volume (PV), you as admin define the type, characteristics and size.
-# This will now allow my cluster to have an Object to persist data.
+# In the PV, you (the admin) define the type, characteristics and size.
+# This gives the cluster an object to persist data.
 #
 # A common scenario is to have an external disk connected to one of the Nodes (Worker).
 #
 # On that specific node that has the disk attached, you can write the data to that volume.
-# This type of provisioning is called "local". Ex: Create a 100GB PV
+# This type of provisioning is called "local", e.g. create a 100GB PV
 #
 # PV => Storage that I am making available
 #
 # App:
 #
-# Persistent Volume Clain (PVC) => The app then asks for (clain), requests this volume,
-# then this object (PVC) is used, a piece (Ex: 5GB) to serve the Pod.
+# Persistent Volume Claim (PVC) => the app then claims (requests) this volume;
+# this object (PVC) requests a piece of it (e.g. 5GB) to serve the Pod.
 #
 # Note:
-# The pod does not speak directly to PV
+# The Pod does not talk directly to the PV
 #
-# PVC is a request for a part of this storage. Each App will have its PVC
+# A PVC is a request for part of this storage. Each app has its own PVC.
 #
 
 https://kubernetes.io/docs/concepts/storage/volumes/
@@ -8012,7 +8014,7 @@ https://kubernetes.io/docs/concepts/storage/volumes/#local
 
 # To illustrate, we will start with PV (PersistentVolume)
 #
-# PV is global, this means that it is not attached to ANY namespace.
+# A PV is cluster-scoped, which means it does not belong to ANY namespace.
 #
 k api-resources| grep persis
 persistentvolumeclaims              pvc          v1                                true         PersistentVolumeClaim
@@ -8037,7 +8039,7 @@ prgs-worker          Ready    worker-apps     13m     v1.34.0   beta.kubernetes.
                                                                 kubernetes.io/role=worker-apps,prgs/apps=true
 
 
-# In my environment, I only have 1 Node (Control Plane) and 1 Node (Control Data)
+# In my environment, I only have 1 control plane node and 1 worker node
 #
 docker exec prgs-worker bash -c "mkdir -p /data"
 docker exec prgs-worker bash -c "ls -la /"
@@ -8070,8 +8072,8 @@ spec:
           - prgs-worker
 EOF
 
-# RECLAIM POLICY => Retain (Will not delete data)
-# STATUS         => Available (Available and not attached and no PVC)
+# RECLAIM POLICY => Retain (data will not be deleted)
+# STATUS         => Available (not bound to any PVC)
 
 k get pv
 NAME             CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS      CLAIM   STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
@@ -8084,9 +8086,9 @@ prgs-worker-pv   1Gi        RWO            Retain           Available           
 
 ```bash
 
-# The kubelet creates a directory in the Node's local filesystem.
-# This directory now represents the emptyDir volume.
-# The kubelet binds mount this directory into the container at:
+# The kubelet creates a directory in the node's local filesystem.
+# This directory represents the emptyDir volume.
+# The kubelet bind-mounts this directory into the container at:
 
 ┌────────────────────────────────────┐
 │ /var/lib/kubelet/pods/<UID>/       │
@@ -8108,7 +8110,7 @@ prgs-worker-pv   1Gi        RWO            Retain           Available           
 
 ✅ Pros: Simple to set up; no external dependencies.
 
-✅ Cons: Non-persistent; data is lost when the Pod is deleted.
+❌ Cons: Non-persistent; data is lost when the Pod is deleted.
 
 apiVersion: v1
 kind: Pod
@@ -8140,7 +8142,7 @@ spec:
 
 ✅ Pros: Direct access to host resources; for flexibility, DirectoryOrCreate and FileOrCreate options allow Kubernetes to create resources on the host if they don’t already exist.
 
-✅ Cons: Tightly coupled to the node; not portable across clusters; potential security risks.
+❌ Cons: Tightly coupled to the node; not portable across clusters; potential security risks.
 
 
 #************************* Network-Based Volumes *********************
@@ -8186,11 +8188,11 @@ https://kubernetes.io/docs/concepts/storage/persistent-volumes/
 
 https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims
 
-# In my kind environment, the StorageClass is already provisioned, but IT WILL NOT BE informed when defining the PVC
-# If I don't define the storageClassName, it will get it dynamically, it will get the cluster's default.
+# In my kind environment, a StorageClass already exists, but it WILL NOT be used for this PVC.
+# If I omit storageClassName, the cluster's default StorageClass is used (dynamic provisioning).
 #
 # Notes:
-# So I NEED to leave the storageClassName empty, and I need to inform the PV created in the previous phase in the volumeName field.
+# So I NEED to set storageClassName to an empty string, and set volumeName to the PV created in the previous step.
 #
 k explain pvc.spec.storageClassName
 
@@ -8283,18 +8285,18 @@ k exec -it $pod -- bash -c "du -hs /data"
 #
 # How is that possible?
 
-✅  PVC does not limit space by itself.
-✅  Local PV has no quota (You must use LVM with PV limiting block capacity, or even StorageClass like Ceph (RBD) /Longhorn).
-✅  Here the entire block where the PV is defined is used. Actual limit depends on the storage backend.
-✅ It is expected behavior.
+✅  A PVC does not limit space by itself.
+✅  A local PV has no quota (you need LVM with a size-limited volume, or a StorageClass such as Ceph (RBD) / Longhorn).
+✅  Here, the whole filesystem where the PV lives is available. The actual limit depends on the storage backend.
+✅  This is expected behavior.
 
-# And this excerpt below, shouldn't it do that?
+# But shouldn't the excerpt below enforce that?
 
 resources:
   requests:
     storage: 10Mi
 
-✅ No !! That's a hard limit, it's just a minimum requirement for binding.
+✅ No! It is not a hard limit, just a minimum requirement for binding.
 
 k exec -it $pod -- bash -c "df -h"
 Filesystem                         Size  Used Avail Use% Mounted on
@@ -8421,18 +8423,18 @@ Resource Quotas
   requests.storage        200Mi  500Mi
 
 
-# I have a PVC that consumes a PV that is allocated in /opt/sfw
+# I have a PVC bound to a PV located in /opt/sfw
 #
-# ResourceQuota of 500Mi was created, as shown below.
+# A ResourceQuota of 500Mi was created, as shown above.
 #
-# My pod is consuming this PVC and has already shown that it is consuming 200Mi of the 500Mi
+# My Pod uses this PVC, and the quota already shows 200Mi of the 500Mi in use
 #
-# Create a 300MB file randomly on the worker where the /opt/sfw folder that PV delivers is located
+# Create a 300MB file on the machine that hosts the /opt/sfw folder backing the PV
 
 sudo dd if=/dev/zero of=/opt/sfw/bigfile bs=1M count=300
 
-# The dd command was made outside the pod, in the worker that serves the PV folder.
-# After creating 300MB of random data, my resourcequota continued to show the same values.
+# The dd command was run outside the Pod, on the machine that serves the PV folder.
+# After writing 300MB of data, the ResourceQuota still shows the same values.
 
 kubectl describe ns small
 Name:         small
@@ -8448,11 +8450,11 @@ Resource Quotas
   requests.storage        200Mi  500Mi
 
 # Why?
-# The resourcequota only monitors the size that was defined in the PVC manifest
-# It does not manage the filesystem itself. ResourceQuota works at the Kubernetes API level.
-# It reads the spec.resources.requests.storage field
+# The ResourceQuota only tracks the size defined in the PVC manifest.
+# It does not manage the filesystem itself; ResourceQuota works at the Kubernetes API level.
+# It reads the spec.resources.requests.storage field.
 
-# Assuming that the PVC was deleted before and recreated now with a value above the quota.
+# Suppose the PVC was deleted and is now recreated with a value above the quota.
 
 cat <<EOF | kubectl -n small create -f -
 apiVersion: v1
@@ -8487,22 +8489,22 @@ Error from server (Forbidden): error when creating "pvc.yaml": persistentvolumec
     (POD Controller) =>   Storage Class => ( NFS / Local Path)
 
 # App
-# It doesn't change anything compared to (Static Provisioning), that is, I need a PVC to request part of the storage.
+# Nothing changes compared to static provisioning: I still need a PVC to request part of the storage.
 #
-# Each App will have its PVC.
+# Each app has its own PVC.
 #
-# The change is that when creating a PVC there will be a field for me to inform the StorageClass, depending on the storageClass, its type will be defined.
+# The difference is that the PVC has a field to set the StorageClass, and the StorageClass defines the storage type.
 #
-# Storage Class is a shelf with several types of storage that I can use. Ex: (EFS which is AWS's NFS, EBS, NFS, Longhorn)
+# A StorageClass is like a shelf with several types of storage to choose from, e.g. (EFS, which is AWS's NFS; EBS; NFS; Longhorn)
 #
-# The controller pod is responsible for managing this dynamism. He's the one who takes care of creating the PV.
+# A controller (provisioner) Pod handles this dynamic behavior; it is the one that creates the PV.
 #
-# Every dynamic provisioning will have a controller involved doing the magic...
+# Every dynamic provisioning setup has a controller doing the magic...
 #
-# StoragClasses => NOT specific to a namespace
+# StorageClasses => NOT namespaced
 #
-# Advantages of Dynamic Volume, I just choose from the shelf which PVC will suit me and the rest k8s
-# is responsible for doing this, which is mounting the PV.
+# The advantage of dynamic volumes: I just pick from the shelf the class that suits my PVC, and Kubernetes
+# takes care of the rest, i.e. creating and mounting the PV.
 
 
 k get storageclasses
@@ -8513,9 +8515,9 @@ https://artifacthub.io/packages/helm/kvaps/nfs-server-provisioner
 
 https://medium.com/@dikkumburage/how-to-deploy-nfs-client-provionser-31407a3746c8
 
-# I don't have to inform volumeName (PV) when working with dynamic volume
+# With dynamic volumes, I don't need to set volumeName (PV)
 #
-# I need to inform which storageClass
+# I need to set the storageClassName
 #
 k get sc
 NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
@@ -8564,14 +8566,14 @@ spec:
 EOF
 
 
-# Physically, the data is being persisted within the worker
+# Physically, the data is stored on the node
 docker exec prgs-control-plane bash -c "ls -la /var/local-path-provisioner"
 drwxr-xr-x  3 root root 4096 Apr 23 13:06 .
 drwxr-xr-x 12 root root 4096 Apr 23 13:06 ..
 drwxrwxrwx  2 root root 4096 Apr 23 13:06 pvc-1f64a261-b8b2-4e36-a8a7-33969078cc41_default_prgs-control-plane-pvc
 
 
-# Each pod wrote 10 .txt files on the same volume.
+# Each Pod writes 10 .txt files to the same volume.
 pods=$(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}')
 
 while IFS= read -r pod;
@@ -8580,7 +8582,7 @@ do
 done <<< "$pods"
 
 
-# Read
+# Read them back
 while IFS= read -r pod;
 do
   k exec $pod -- bash -c "ls /data"
@@ -8629,11 +8631,11 @@ nginx-7b98f58f85-wq6mg-9.txt
 #*************** Using Rook for Storage Orchestration *************
 
 # With Rook, administrators and developers can unify the management of both compute and storage within Kubernetes,
-# reducing complexity and embracing the Kubernetes-native pattern of declarative configuration and automation
+# reducing complexity and embracing the Kubernetes-native pattern of declarative configuration and automation.
 
-# Another Exempla using NFS
+# Another example using NFS
 #
-# Master - Control Plane
+# Control plane node
 
 sudo apt update && sudo apt install -y nfs-kernel-server
 sudo mkdir /opt/sfw
@@ -8643,8 +8645,8 @@ sudo cp /etc/exports{,.ori}
 echo "/opt/sfw/ *(rw,sync,no_root_squash,subtree_check)" | sudo tee -a /etc/exports
 sudo exportfs -ra
 
-# Workers - Control Nodes
-# Notes.: My control-plane called cp
+# Worker nodes
+# Note: my control plane node is called cp
 
 sudo apt install -y nfs-common
 showmount -e cp
@@ -8782,41 +8784,41 @@ Volumes:
 
 [Menu](#-menu)
 
-# 🚀 Create Object - Storage AccessMode
+# 🚀 Create Object - Storage Access Modes
 
 | Access Mode | Description | Valid Usage Example | Invalid Usage Example |
 | :--- | :--- | :--- | :--- |
-| **ReadWriteOnce (RWO)** | The volume can be mounted as read and write by a single node. | Two Pods on the same node can write to the volume. | A Pod on a different node tries to mount the same volume → Error `FailedAttachVolume`. |
-| **ReadOnlyMany (ROX)** | The volume can be mounted as readable by multiple nodes. | Multiple Pods on different nodes mount the same volume in read-only mode. | The Pod attempts to mount the volume in read-write mode → Access Denied. |
-| **ReadWriteMany (RWX)** | The volume can be mounted as read and write by multiple nodes. | Pods on multiple nodes can simultaneously read and write to the shared volume. | Storage backend does not support RWX (e.g. some cloud disks) → Pod scheduling failed. |
-| **ReadWriteOncePod (RWOP)** | The volume can be mounted as read and write by a single Pod on a single node. | A Pod mounts the volume exclusively, ensuring that no other Pods in the cluster access it. | A second Pod attempts to mount the volume (on the same or another node) → Mount rejected due to uniqueness. |
+| **ReadWriteOnce (RWO)** | The volume can be mounted read-write by a single node. | Two Pods on the same node can write to the volume. | A Pod on a different node tries to mount the same volume → Error `FailedAttachVolume`. |
+| **ReadOnlyMany (ROX)** | The volume can be mounted read-only by multiple nodes. | Multiple Pods on different nodes mount the same volume in read-only mode. | The Pod attempts to mount the volume in read-write mode → Access Denied. |
+| **ReadWriteMany (RWX)** | The volume can be mounted read-write by multiple nodes. | Pods on multiple nodes can simultaneously read and write to the shared volume. | Storage backend does not support RWX (e.g. some cloud disks) → provisioning fails. |
+| **ReadWriteOncePod (RWOP)** | The volume can be mounted read-write by a single Pod on a single node. | A Pod mounts the volume exclusively, ensuring that no other Pods in the cluster access it. | A second Pod attempts to mount the volume (on the same or another node) → Mount rejected due to uniqueness. |
 
 ```bash
 
-# By having this access mode (ReadWriteOnce) all Pods scheduled on this Node can write.
+# With this access mode (ReadWriteOnce), all Pods scheduled on this node can write.
 #
 # That's why this directory was not mounted on the other worker ( prgs-worker )
 #
-✅ Meaning: the volume can be mounted in read/write mode by ONE NODE at a time
-✅ Filesystem sharing within the same node, not cluster-wide.
+✅ Meaning: the volume can be mounted read-write by ONE NODE at a time
+✅ The filesystem is shared within the same node, not cluster-wide.
 
 #================================== Access Modes ====================================
 
-# AccessModes => The defined PV (ReadWriteOnce) will have the disk attached to only one Node.
+# AccessModes => a PV defined as ReadWriteOnce has its disk attached to only one node.
 #
-# I can even have more Pods reading the same disk, as long as these Pods run on the same worker.
+# More than one Pod can use the same disk, as long as these Pods run on the same worker.
 #
-# PersistentVolumeReclaimPolicy => When the PV is deleted, what behavior?
-# All data will be deleted once the PV has already been removed (By setting this to Delete this will happen)
+# persistentVolumeReclaimPolicy => what happens to the volume when its claim is released?
+# With Delete, the volume and all its data are deleted once the PVC is removed.
 #
 # Each type of storage will support different access modes.
 
 https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes
 
-# ReadWriteOnce ( RWO ) => I can even have more Pod reading the same disk/volume,
-# as long as these POds run on the same worker, or storage is shared NFS.
+# ReadWriteOnce ( RWO ) => more than one Pod can use the same disk/volume,
+# as long as these Pods run on the same worker, or the storage is shared (NFS).
 #
-# ReadWriteMany (RWX) => Mother Joana's house (Everyone can do anything)
+# ReadWriteMany (RWX) => a free-for-all (everyone can read and write)
 
 cat <<EOF | k apply -f -
 apiVersion: v1
@@ -8860,7 +8862,7 @@ spec:
             claimName: prgs-worker-claim
 EOF
 
-# When trying to apply the manifest, the kube-scheduler will try to distribute the load among the cluster members.
+# When the manifest is applied, the kube-scheduler tries to spread the Pods across the cluster nodes.
 # What will happen in this scenario above?
 
 k describe pvc prgs-worker-claim
@@ -8873,7 +8875,7 @@ Events:
   Warning  ProvisioningFailed    15s (x2 over 30s)  rancher.io/local-path_local-path-provisioner-57c5987fd4-m2f5m_840e8c44-e7d9-427b-93e5-a2b88ac268c5  failed to provision volume with StorageClass "standard": Only support ReadWriteOnce access mode
   Normal   ExternalProvisioning  10s (x3 over 30s)  persistentvolume-controller                                                                         Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
 
-# The error is due to compatibility between the volume type and the access mode that was requested.
+# The error is caused by an incompatibility between the volume type and the requested access mode.
 
 accessModes:
   - ReadWriteMany
@@ -8881,44 +8883,44 @@ accessModes:
 # But the provisioner being used is local-path-provisioner, and it only supports: ReadWriteOnce (RWO)
 # The message "Only support ReadWriteOnce access mode" makes this clear.
 #
-# How to fix?
+# How do we fix it?
 
 accessModes:
   - ReadWriteOnce
 
-# All pods will use separate volumes
-# or the scheduler can focus on the same node.
+# With RWO, the Pods either use separate volumes
+# or the scheduler places them on the same node.
 #
-# Use storage that supports RWX (recommended in this case)
-# Ex:
+# Or use storage that supports RWX (recommended in this case)
+# e.g.:
 # NFS
 # CephFS
-# Longhorn (com RWX habilitado)
+# Longhorn (with RWX enabled)
 # GlusterFS
 ```
 
 [Menu](#-menu)
 
-# 🚀 Create Object - Storage CSDriver
+# 🚀 Create Object - Storage CSIDriver
 
 ```bash
 #
-# Um CSIDriver (Container Storage Interface Driver object) é uma Interface de armazenamento de contêiner (CSI) para Kubernetes (disponibilidade geral).
+# A CSIDriver object describes a Container Storage Interface (CSI) driver installed in the cluster (generally available).
 #
-# A CSI é um mecanismo padronizado que permite que provedores de armazenamento ofereçam suporte a armazenamento persistente para Kubernetes.
+# CSI is a standard mechanism that lets storage providers offer persistent storage for Kubernetes.
 #
-# Como esse CSI driver deve se comportar dentro do cluster?
+# How should this CSI driver behave in the cluster?
 #
-# Ele NÃO:
+# It does NOT:
 
 🚫 create records
-🚫 creates volumes
+🚫 create volumes
 🚫 provision storage
 
-✅ It just configures CSI driver behavior.
+✅ It only configures how Kubernetes interacts with the CSI driver.
 
 👉
-👉 For this lab we are going to use Vms
+👉 For this lab we are going to use VMs
 👉
 
 scp root@10.100.100.11:/root/.kube/config ~/.kube/config
@@ -8940,10 +8942,10 @@ helm install longhorn longhorn/longhorn \
     --create-namespace \
     --version 1.12.0
 
-# List Sotrage Class
+# List StorageClasses
 kubectl get sc
 
-# Check is enable storage
+# Check that Longhorn storage is enabled on the nodes
 kubectl -n longhorn-system get nodes.longhorn.io
 
 kubectl -n longhorn-system get settings.longhorn.io default-replica-count -o yaml
@@ -8970,7 +8972,7 @@ false → volume can be used directly (e.g. NFS, hostPath CSI, etc.)
 
 # podInfoOnMount
 ✅ If true
-- Kubernetes passes information from the Pod to the CSI driver
+- Kubernetes passes Pod information to the CSI driver on mount
 
 ✅ useful for:
 - identity-based storage
@@ -8979,8 +8981,8 @@ false → volume can be used directly (e.g. NFS, hostPath CSI, etc.)
 
 # storageCapacity
 ✅ If true
-- driver reports available capacity
-- scheduler can better decide where to schedule pods
+- the driver reports available capacity
+- the scheduler can better decide where to place Pods
 
 # YAML Structure
 
@@ -8993,12 +8995,12 @@ spec:
   podInfoOnMount: true
   storageCapacity: true
 
-# How does this connect to CSI in practice
+# How this connects to CSI in practice
 
 Pod
  ↓ requests
 PVC
- ↓ reference
+ ↓ references
 StorageClass
  ↓ uses
 CSI Driver
@@ -9006,7 +9008,7 @@ CSI Driver
 PV
  ↓ bind
 PVC
- ↓ assemble
+ ↓ mounted by
 Pod
 
 The StorageClass defines which CSI provisioner will be used.
@@ -9085,7 +9087,7 @@ k get pvc
 NAME         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
 nginx-data   Bound    pvc-cf95ce02-4219-4c0b-b0ed-771a91c80e91   1Gi        RWO            longhorn       <unset>                 14m
 
-# Which CSI is used to provision PVC
+# Which CSI driver provisioned the PVC
 k get pv pvc-cf95ce02-4219-4c0b-b0ed-771a91c80e91 -o yaml
 
 csi:
@@ -9095,7 +9097,7 @@ csi:
 # Check volume attachments
 k get volumeattachments
 
-# Get Details
+# Get details
 k describe volumeattachment csi-0ce87283acb0da652c480808f0295cf5d6f68052add6fb188d532164e41824b0
 
 # Web-UI
@@ -9113,18 +9115,18 @@ k exec -it -n nginx-paulo ${POD} -- bash -c "ls /data"
 Wrong StorageClass
 CSI driver not installed
 CSIDriver not registered
-provisioner does not respond
+provisioner not responding
 
 # Pod ContainerCreating
 
 # Causes:
 
-attachRequired failing
-unmounted volume
+attach failing (attachRequired)
+volume not mounted
 node plugin crashing
 
 # Volume does not mount
-# To check:
+# To troubleshoot:
 
 kubectl describe pod
 kubectl logs csi-nodeplugin
@@ -9133,7 +9135,7 @@ kubectl logs csi-nodeplugin
 | Object       | Function                               |
 | ------------ | -------------------------------------- |
 | CSIDriver    | driver behavior                        |
-| CSI Driver   | real software (controller/node plugin) |
+| CSI Driver   | the actual software (controller/node)  |
 | StorageClass | defines storage type                   |
 | PV/PVC       | storage usage                          |
 
@@ -9150,10 +9152,10 @@ kubectl get events
 ```bash
 https://kubernetes.io/docs/concepts/storage/persistent-volumes/#reclaim-policy
 
-# Delete => Default (As soon as you delete the pvc resources, the data is deleted)
-# Retain => Deletes the PVC, but the data is still there
+# Delete => default for dynamically provisioned volumes (as soon as the PVC is deleted, the data is deleted)
+# Retain => the PVC is deleted, but the data is kept
 #
-# It is in the PVC definition that I apply the Policy type
+# The policy is set in the StorageClass (reclaimPolicy) or in the PV (persistentVolumeReclaimPolicy)
 
 reclaimPolicy: Retain
 
@@ -9172,7 +9174,7 @@ reclaimPolicy: Retain
           persistentVolumeClaim:
             claimName: volume-persistente
 
-# This means that Deployments that use this PVC (persistent-volume) will not have their data deleted
+# This means that Deployments using this PVC (volume-persistente) will not have their data deleted
 #
 Deployment
     │
@@ -9180,7 +9182,7 @@ Deployment
           │
           └── PVC ──> PV ──> Longhorn Volume
 
-# When executed...
+# When you run...
 k delete deployment minha-app
 
 Deployment  ❌
@@ -9195,7 +9197,7 @@ Volume      ✅
 #
 # The (Delete) policy is applied when the PVC is deleted.
 #
-# Ex:
+# e.g.:
 k delete pvc minha-pvc
 
 PVC             ❌
@@ -9206,25 +9208,25 @@ Longhorn Volume ❌
 # Deleting the Deployment does not automatically delete the PVC,
 # even if the PVC uses Longhorn and the StorageClass has ( reclaimPolicy: Delete).
 
-# Using Policy Retain
+# Using the Retain policy
 #
-# If I delete Deployment + PVC, my data is still intact,
-# because the StorageClass of type Retain is guaranteeing this.
+# If I delete the Deployment + PVC, my data is still intact,
+# because the Retain reclaim policy guarantees it.
 
-# The PV will still be there but with status ( Release )
+# The PV will still be there, but with status ( Released )
 # Notes:
 # ******************************************************************
-# Once in this state (Release), it can be attached again.
+# Once in this state (Released), it can be bound again (after removing its claimRef).
 # ******************************************************************
 
-# This will be shown in the next topics.
-# Notes.:
+# This is shown in the next topics.
+# Notes:
 
 k get pv
 
-# To reuse this PV it is necessary to adjust the PVC deployment to "specify the PV" and leave the storageClass blank.
+# To reuse this PV, adjust the PVC manifest to "specify the PV" (volumeName) and leave storageClassName empty.
 #
-# Ex: pv-55be07b6-f39c-41e5-90bc-59885eecdc2d
+# e.g.: pv-55be07b6-f39c-41e5-90bc-59885eecdc2d
 
 kind: PersistentVolumeClaim
 metadata:
@@ -9248,16 +9250,16 @@ spec:
 
 #================================== PVC Policy Retain ===============================
 #
-# Nothing prevents having multiple storageClass in your cluster. In the example below, a new PVC will be created
-# manually, and it will be labeled that this PVC will have any name like StorageClass
+# Nothing prevents having multiple StorageClasses in your cluster. In the example below, a PV and PVC are created
+# manually, and the PVC references an arbitrary storageClassName
 
 # Create the directory
 docker exec prgs-control-plane bash -c "mkdir -p /data"
 docker exec prgs-control-plane bash -c "ls /data"
 
-# For this laboratory, first create the PV
-# As this PV has a specific affinity rule,
-# it will only mount the pods with this volume on this node ( prgs-control-plane )
+# For this lab, first create the PV
+# Because this PV has a node affinity rule,
+# Pods using this volume can only run on this node ( prgs-control-plane )
 
 cat <<EOF | k apply -f -
 apiVersion: v1
@@ -9310,7 +9312,7 @@ k get pvc
 NAME                     STATUS   VOLUME                  CAPACITY   ACCESS MODES   STORAGECLASS            VOLUMEATTRIBUTESCLASS   AGE
 prgs-control-plane-pvc   Bound    prgs-control-plane-pv   10Mi       RWX            prgs-control-plane-sc   <unset>                 4s
 
-# Although the PVC was labeled with StorageClass, called "prgs-control-plane-sc", this storageClass does not exist in K8S.
+# Although the PVC references a StorageClass called "prgs-control-plane-sc", this StorageClass does not exist in the cluster.
 
 k get sc
 NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
@@ -9362,7 +9364,7 @@ do
 done <<< "$pods"
 
 
-# Read
+# Read them back
 while IFS= read -r pod;
 do
   k exec $pod -- bash -c "ls /data"
@@ -9385,7 +9387,7 @@ nginx-7b98f58f85-4trx6-1.txt
 nginx-7b98f58f85-4trx6-10.txt
 -------------------
 
-# Reading in worker
+# Read on the node
 docker exec prgs-control-plane bash -c "ls /data"
 nginx-7b98f58f85-4trx6-1.txt
 nginx-7b98f58f85-764fk-10.txt
@@ -9407,11 +9409,11 @@ deployment.apps "nginx" deleted from default namespace
 k delete pvc prgs-control-plane-pvc
 persistentvolumeclaim "prgs-control-plane-pvc" deleted from default namespace
 
-# Delete Pv
+# Delete the PV
 k delete pv prgs-control-plane-pv
 persistentvolume "prgs-control-plane-pv" deleted
 
-# Reading in worker
+# Read on the node
 # The data is there
 #
 docker exec prgs-control-plane bash -c "ls /data"
@@ -9426,14 +9428,14 @@ nginx-7b98f58f85-764fk-10.txt
 nginx-7b98f58f85-jr46k-1.txt
 nginx-7b98f58f85-jr46k-10.txt
 
-# If I Upgrade again (PV/PVC/Deployment) what happens?
+# What happens if I apply everything again (PV/PVC/Deployment)?
 k get pods
 NAME                     READY   STATUS    RESTARTS   AGE
 nginx-6767449f59-h58tb   1/1     Running   0          63s
 nginx-6767449f59-pg2sl   1/1     Running   0          63s
 nginx-6767449f59-vdxbp   1/1     Running   0          63s
 
-# Reading via Pod
+# Read through the Pods
 pods=$(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}')
 
 while IFS= read -r pod;
@@ -9442,8 +9444,8 @@ do
   echo "-------------------"
 done <<< "$pods"
 
-# Can mount and read data normally.
-# This is because when creating the PVC it ​​was defined ( persistentVolumeReclaimPolicy: Retain )
+# The Pods can mount and read the data normally.
+# This is because the data is still on the node and the PV was created with ( persistentVolumeReclaimPolicy: Retain )
 
 nginx-7b98f58f85-4trx6-1.txt
 ...
@@ -9468,15 +9470,15 @@ nginx-7b98f58f85-4trx6-10.txt
 
 ```bash
 
-#============================= StoraClass Policy Retain =============================
+#=========================== StorageClass Policy Retain =============================
 #
-# The idea here is to apply the same Retain rules made in PVC, but at the StorageClass level
+# The idea here is to apply the same Retain policy used in the PV, but at the StorageClass level
 #
-# The pv is created by inheriting what was defined in StorgaClass
+# The PV is created inheriting what was defined in the StorageClass
 #
-# It is in the StorageClass definition that I apply the Policy type
+# Here, the policy is set in the StorageClass definition
 #
-# Let's create a Custom StorageClass.
+# Let's create a custom StorageClass.
 
 k neat <<< $(k get sc standard -o yaml) | sed 's/true/false/;s/standard/volume-persistente/;s/Delete/Retain/'
 
@@ -9498,17 +9500,17 @@ NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE  
 standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  4h25m
 volume-persistente   rancher.io/local-path   Retain          WaitForFirstConsumer   false                  3s
 
-# Creating the PVC
+# Create the PVC
 #
-# Note: Here it was defined that the access mode ...
+# Note: here the access mode is...
 
 accessModes:
   - ReadWriteOnce
 
-✅ By having this access mode (ReadWriteOnce) all Pods scheduled on this Node can write/read.
-✅ Volume can be mounted in read/write mode by ONE NODE at a time
-✅ Filesystem sharing within the same node, not cluster-wide.
-✅ The defined PV (ReadWriteOnce) will have the disk attached to only one Node.
+✅ With this access mode (ReadWriteOnce), all Pods scheduled on this node can read/write.
+✅ The volume can be mounted read-write by ONE NODE at a time
+✅ The filesystem is shared within the same node, not cluster-wide.
+✅ A ReadWriteOnce PV has its disk attached to only one node.
 ✅ Multiple Pods can use the same volume if they are on the same node.
 
 cat <<EOF | k apply -f -
@@ -9526,13 +9528,13 @@ spec:
 EOF
 
 # Check
-# NOTE: Here it will remain as Pending until a POD makes a request to use this PVC
+# NOTE: it stays Pending until a Pod uses this PVC (volumeBindingMode: WaitForFirstConsumer)
 
 k get pvc
 NAME                     STATUS    VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS         VOLUMEATTRIBUTESCLASS   AGE
 prgs-control-plane-pvc   Pending                                      volume-persistente   <unset>                 2s
 
-# Create Deployment
+# Create the Deployment
 cat <<EOF | k apply -f -
 apiVersion: apps/v1
 kind: Deployment
@@ -9562,7 +9564,7 @@ spec:
             claimName: prgs-control-plane-pvc
 EOF
 
-# How was the assembly point inside the Worker?
+# What does the mount point look like on the node?
 #
 docker exec prgs-control-plane bash -c "ls /var/local-path-provisioner"
 pvc-25c56de4-a766-4d72-9ecf-566c0074cbfd_default_prgs-control-plane-pvc
@@ -9576,7 +9578,7 @@ nginx-6767449f59-6duhg   1/1     Running   0          2s
 nginx-6767449f59-7dujg   1/1     Running   0          2s
 nginx-6767449f59-u7d6y   1/1     Running   0          2s
 
-# Injecting Data
+# Write some data
 pods=$(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}')
 
 while IFS= read -r pod;
@@ -9584,7 +9586,7 @@ do
   k exec $pod -- bash -c 'for i in {1..10}; do touch "/data/${HOSTNAME}-$i.txt"; done'
 done <<< "$pods"
 
-# Listing directly from Worker
+# List directly on the node
 docker exec prgs-control-plane bash -c "ls /var/local-path-provisioner/pvc-25c56de4-a766-4d72-9ecf-566c0074cbfd_default_prgs-control-plane-pvc"
 nginx-7b98f58f85-5lt9h-1.txt
 nginx-7b98f58f85-5lt9h-10.txt
@@ -9620,7 +9622,7 @@ nginx-7b98f58f85-ph4cz-9.txt
 
 [Menu](#-menu)
 
-# 🚀 Create Object - Storage / Recover PVC / Attach PVC into PV Existent
+# 🚀 Create Object - Storage / Recover PVC / Attach PVC to an Existing PV
 
 ```bash
 
@@ -9632,8 +9634,8 @@ deployment.apps "nginx" deleted from default namespace
 k delete pvc prgs-control-plane-pvc
 persistentvolumeclaim "prgs-control-plane-pvc" deleted from default namespace
 
-# Listing directly from Worker
-# The data is still there, due to the rule (Policy Retain)
+# List directly on the node
+# The data is still there, because of the Retain policy
 #
 docker exec prgs-control-plane bash -c "ls /var/local-path-provisioner/pvc-25c56de4-a766-4d72-9ecf-566c0074cbfd_default_prgs-control-plane-pvc"
 nginx-7b98f58f85-5lt9h-1.txt
@@ -9649,22 +9651,22 @@ nginx-7b98f58f85-ph4cz-10.txt
 ...
 ...
 
-# If I no longer have a PVC, but the data is physically mounted on this Worker
-# with this NAME ( pvc-25c56de4-a766-4d72-9ecf-566c0074cbfd_default_prgs-control-plane-pvc ).
-# How would I mount this PVC again?
+# I no longer have a PVC, but the data is physically stored on this node
+# under this NAME ( pvc-25c56de4-a766-4d72-9ecf-566c0074cbfd_default_prgs-control-plane-pvc ).
+# How do I mount it again?
 #
 # NOTE:
-# NOTE: THIS IS ONLY POSSIBLE BECAUSE WHEN DELETING THE PVC, THE PV IS KEPT
+# NOTE: THIS IS ONLY POSSIBLE BECAUSE THE PV IS KEPT WHEN THE PVC IS DELETED
 # NOTE:
 
 k get pv
 NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS     CLAIM                            STORAGECLASS         VOLUMEATTRIBUTESCLASS   REASON   AGE
 pvc-25c56de4-a766-4d72-9ecf-566c0074cbfd   10Mi       RWO            Retain           Released   default/prgs-control-plane-pvc   volume-persistente   <unset>                          9m45s
 
-# Recreating the PVC by matching the existing PV
+# Recreate the PVC pointing to the existing PV
 #
 # Note:
-# The PV ID was defined in the PVC
+# The PV name is set in the PVC (volumeName)
 
 cat <<EOF | k apply -f -
 apiVersion: v1
@@ -9687,7 +9689,7 @@ NAME                     STATUS    VOLUME                                     CA
 prgs-control-plane-pvc   Pending   pvc-25c56de4-a766-4d72-9ecf-566c0074cbfd   0                         volume-persistente   <unset>                 9s
 
 # Notes:
-# If the PV is mounted on a specific node, it is better to define an affinity rule when mounting the deployment.
+# If the PV lives on a specific node, it is better to add a node affinity rule to the Deployment.
 
 cat <<EOF | k apply -f -
 apiVersion: apps/v1
@@ -9728,38 +9730,37 @@ spec:
 EOF
 
 # Notes:
-# Listing the Pod...
-# Nothing went up!!!
+# Listing the Pods...
+# Nothing started!!!
 #
 NAME                     READY   STATUS    RESTARTS   AGE
 nginx-6767449f59-2jhlp   0/1     Pending   0          2s
 nginx-6767449f59-8blp8   0/1     Pending   0          2s
 nginx-6767449f59-hrxn8   0/1     Pending   0          2s
 
-# This happens because the PV is still linked to the old PVC that died
-# The fact that the Status is (Released) points to this characteristic.
+# This happens because the PV is still bound to the old, deleted PVC
+# The (Released) status shows exactly that.
 #
 k get pv
 NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS     CLAIM                            STORAGECLASS         VOLUMEATTRIBUTESCLASS   REASON   AGE
 pvc-25c56de4-a766-4d72-9ecf-566c0074cbfd   10Mi       RWO            Retain           Released   default/prgs-control-plane-pvc   volume-persistente   <unset>                          25m
 
 # ---------------------- Hard Core -------------------------
-# Another solution would be to do static provisioning.
-# I define storageClass as ""
-# I point out which pv I want to use using the volumeName object
+# One solution would be to use static provisioning:
+# set storageClassName to ""
+# and point to the PV with the volumeName field
 #
-# Another alternative would be to edit the PV and remove the ID linked to the PV
-# Ex: Remove entry ( claimRef => uid: 0e436051-7441-42d5-83d9-3a8362ee0d34 )
+# Another alternative is to edit the PV and remove the old claim reference
+# e.g.: remove the entry ( claimRef => uid: 0e436051-7441-42d5-83d9-3a8362ee0d34 )
 # ---------------------------------------------------------
 
-# Apply patch ...
-# Notes.:
+# Apply the patch...
 kubectl patch pv pvc-25c56de4-a766-4d72-9ecf-566c0074cbfd -p '{"spec":{"claimRef": null}}'
 
 k delete deployments.apps nginx
 k delete pvc prgs-control-plane-pvc
 
-# Apply PVC again
+# Apply the PVC again
 cat <<EOF | k apply -f -
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -9784,7 +9785,7 @@ do
 done <<< "$pods"
 
 
-# Can mount and read data normally. This is because when creating the PVC it ​​was defined ( persistentVolumeReclaimPolicy: Retain )
+# The Pods can mount and read the data normally, because the volume's reclaim policy is Retain
 
 nginx-7b98f58f85-4trx6-1.txt
 ...
@@ -9805,14 +9806,14 @@ nginx-7b98f58f85-4trx6-10.txt
 
 [Menu](#-menu)
 
-# 🚀 Create Object - Storage / Re-Create PV and Attach PVC into Block Existent
+# 🚀 Create Object - Storage / Re-Create PV and Attach PVC to Existing Data
 
 ```bash
 
 #================================= PV Policy Retain =================================
 #
-# I created StorageClass with Policy Retain, but killed the PV
-# How is it?
+# I created a StorageClass with the Retain policy, but deleted the PV
+# What now?
 #
 k delete deployments.apps nginx
 deployment.apps "nginx" deleted from default namespace
@@ -9825,7 +9826,7 @@ persistentvolume "pvc-25c56de4-a766-4d72-9ecf-566c0074cbfd" deleted
 
 # My volume is orphaned
 #
-# However, the data still exists in my cluster
+# However, the data still exists on the node
 docker exec prgs-control-plane bash -c "ls /var/local-path-provisioner/pvc-25c56de4-a766-4d72-9ecf-566c0074cbfd_default_prgs-control-plane-pvc"
 nginx-7b98f58f85-5lt9h-1.txt
 nginx-7b98f58f85-5lt9h-10.txt
@@ -9858,9 +9859,9 @@ nginx-7b98f58f85-ph4cz-7.txt
 nginx-7b98f58f85-ph4cz-8.txt
 nginx-7b98f58f85-ph4cz-9.txt
 
-# The process of recovering an orphaned PV is manual.
+# Recovering an orphaned volume is a manual process.
 #
-# Creating PV
+# Create the PV
 #
 cat <<EOF | k apply -f -
 apiVersion: v1
@@ -9886,7 +9887,7 @@ spec:
           - prgs-control-plane
 EOF
 
-# Creating PVC
+# Create the PVC
 #
 cat <<EOF | k apply -f -
 apiVersion: v1
@@ -9903,12 +9904,12 @@ spec:
       storage: 10Mi
 EOF
 
-# Listing PVC
+# List the PVC
 k get pvc
 NAME             STATUS    VOLUME          CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
 pvc-recuperado   Pending   pv-recuperado   0                                        <unset>                 3s
 
-# Creating App
+# Create the app
 cat <<EOF | k apply -f -
 apiVersion: apps/v1
 kind: Deployment
@@ -9951,7 +9952,7 @@ k get pvc
 NAME             STATUS   VOLUME          CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
 pvc-recuperado   Bound    pv-recuperado   10Mi       RWO                           <unset>                 81s
 
-# Listing content
+# List the contents
 #
 pods=$(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}')
 
@@ -9961,7 +9962,7 @@ do
   echo "-------------------"
 done <<< "$pods"
 
-# Can mount and read data normally. This is because when creating the PVC it ​​was defined ( persistentVolumeReclaimPolicy: Retain )
+# The Pods can mount and read the data normally, because the volume's reclaim policy is Retain
 
 nginx-7b98f58f85-4trx6-1.txt
 ...
@@ -9993,7 +9994,7 @@ nginx-7b98f58f85-4trx6-10.txt
 #
 # HPA queries metrics every 15 seconds to determine if scaling is needed. It scales up immediately when additional pods are required but delays scaling down by 300 seconds (5 minutes) to avoid premature reductions during workload fluctuations.
 #
-#While CPU is the default metric, HPA can also scale workloads based on other metrics, such as memory usage or custom application metrics, queried through REST APIs.
+# While CPU is the default metric, HPA can also scale workloads based on other metrics, such as memory usage or custom application metrics, queried through REST APIs.
 
 # Cluster Autoscaler (CA)
 The Cluster Autoscaler (CA) adjusts the number of nodes in a Kubernetes cluster based on pod scheduling demands and resource utilization, complementing HPA and VPA.
@@ -10013,40 +10014,40 @@ The Cluster Autoscaler (CA) adjusts the number of nodes in a Kubernetes cluster 
 # VPA and CA do not directly conflict, as CA operates at the node level. However, monitor VPA’s resource adjustments to avoid triggering excessive node scaling by CA.
 #
 #
-# Vertical Scale X Horizontal Scale (Components that monitor resources)
+# Vertical scaling vs horizontal scaling (components that monitor resources)
 #
 #================================ Horizontal (HPA) =================================
 #
 # Deployment => ReplicaSet => Pod
 #
-# In Deployment we inject a new object called HPA, it will listen to some metrics (CPU /RAM),
-# but you can use external metrics and once this threshold hits the defined limit, the HPA will scale the PODS.
+# We attach a new object called HPA to the Deployment. It watches some metrics (CPU / RAM),
+# but external metrics can also be used. Once the metric crosses the defined threshold, the HPA scales the Pods.
 #
 
 https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/
 
 https://kubernetes.io/docs/reference/command-line-tools-reference/kube-controller-manager/
 
-# At start in kube-controller there are parameters listed in the link above that define HPA behaviors
-# Ex: --horizontal-pod-autoscale-xxxx
+# The kube-controller-manager has startup flags (see the link above) that define HPA behavior
+# e.g.: --horizontal-pod-autoscaler-xxxx
 #
-# In managed environments, you will hardly adjust these behaviors as you have no control over the control plane.
+# In managed environments, you will rarely tune these, since you have no control over the control plane.
 #
 # How does HPA collect metrics?
 
 https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#support-for-resource-metrics
 
-✅ Custom Metrics (CPU-based Scalar)
-✅ APi Metrics (Collects metrics from a Prometheus)
-✅ Scaling based on request, SQS queue.. etc
+✅ Resource metrics (CPU / memory)
+✅ Custom metrics API (e.g. metrics collected from Prometheus)
+✅ External metrics (e.g. requests, SQS queue, etc.)
 
 # NOTE:
-# I need metrics-server deployed on the cluster
+# metrics-server must be deployed in the cluster
 #
-# CPU-based Metric Server
+# Resource metrics (CPU / memory) - metrics-server
 metrics.k8s.io API
 
-# Custom Metrics / How metrics are collected?
+# Custom / external metrics
 custom.metrics.k8s.io API.
 external.metrics.k8s.io API.
 
@@ -10127,17 +10128,17 @@ EOF
 # ==========================================================================
 # Note:
 #
-# Request is always used when a pod is placed inside a node.
-# It is taken into account when choosing the node where the pod will be placed.
-# Kube-schedules decides which worker my pod will run on, it evaluates the resources.
+# Requests are always used when a Pod is placed on a node.
+# They are taken into account when choosing the node for the Pod.
+# The kube-scheduler decides which worker the Pod runs on by evaluating these resources.
 # ==========================================================================
 # Note:
 #
-# The secret is to declare the resources in the deployment
-# What HPA takes into account is ( request ).
-# Limits is used to define the maximum amount of CPU /RAM used by a POd (hard limit)
-# The HPA does not consult the limits to make scaling decisions.
-# The scheduler's decision to start a new Pod takes place through the request metric.
+# The key is to declare resources in the Deployment
+# HPA utilization is calculated against the ( requests ).
+# Limits define the maximum CPU / RAM a Pod can use (hard limit)
+# The HPA does not look at limits to make scaling decisions.
+# The scheduler also places new Pods based on requests.
 
 k explain horizontalpodautoscalers.spec
 k explain horizontalpodautoscalers.spec.metrics.resource.target
@@ -10145,15 +10146,15 @@ k explain horizontalpodautoscalers.spec | grep required
 maxReplicas	<integer> -required-
 scaleTargetRef	<CrossVersionObjectReference> -required-
 
-# A namespace resource
+# A namespaced resource
 k api-resources | grep hpa
 horizontalpodautoscalers            hpa                               autoscaling/v2                    true         HorizontalPodAutoscaler
 
 k neat <<< $(k autoscale deployment nginx --cpu=50 --min=1 --max=5 --dry-run=client -o yaml)
 
-# HPA (Based on CPU millicore)
+# HPA (based on CPU millicores)
 # When workloads vary greatly
-# Requires absolute CPU control
+# When you need absolute CPU values
 
 cat <<EOF | k apply -f -
 apiVersion: autoscaling/v2
@@ -10183,16 +10184,16 @@ spec:
         periodSeconds: 15
 EOF
 
-# HPA output when using Milicore-based rules
+# HPA output when using millicore-based rules
 k get hpa
 NAME    REFERENCE          TARGETS      MINPODS   MAXPODS   REPLICAS   AGE
 nginx   Deployment/nginx   cpu: 0/10m   1         5         1          51m
 
 
-# HPA (Based on % CPU Usage)
+# HPA (based on % CPU utilization)
 #
-# When well defined requests.cpu
-# In the vast majority of workloads (APIs, web, microservices)
+# When requests.cpu is well defined
+# For the vast majority of workloads (APIs, web, microservices)
 
 cat <<EOF | k apply -f -
 apiVersion: autoscaling/v2
@@ -10221,8 +10222,8 @@ nginx   Deployment/nginx   cpu: 0%/50%   1         5         1          16s
 
 k describe hpa nginx
 
-# Validating process
-# Monitor HPA
+# Validate the process
+# Watch the HPA
 k get hpa -w
 nginx   Deployment/nginx   cpu: 0%/50%     1         5         1          114s
 
@@ -10231,20 +10232,20 @@ nginx   Deployment/nginx   cpu: 200%/50%   1         5         1          5m31s
 nginx   Deployment/nginx   cpu: 200%/50%   1         5         4          5m46s
 nginx   Deployment/nginx   cpu: 110%/50%   1         5         4          6m1s
 
-# Generating Stress load in Nginx
+# Generate stress load on nginx
 k run --image alpine --rm -it teste-curl sh
 apk add curl
 while true; do curl -I nginx; done
 
-# Vendo os Pods sendo criados.
+# Watch the Pods being created.
 k get pods
 nginx-7577f95fd6-2zqjb   0/1     ContainerCreating   0          5s
 nginx-7577f95fd6-hdmbf   0/1     ContainerCreating   0          5s
 nginx-7577f95fd6-sl8fh   1/1     Running             0          30m
 nginx-7577f95fd6-vhn74   0/1     ContainerCreating   0          5s
 
-# After ending the Stress load, the Pods must assume the default deployment value.
-# Even with low CPU, it “holds” the pods for a few minutes before killing
+# After the stress load ends, the replicas go back to the minimum.
+# Even with low CPU, the HPA “holds” the Pods for a few minutes before removing them
 
 k get pods
 NAME                     READY   STATUS        RESTARTS   AGE
@@ -10255,8 +10256,8 @@ nginx-7577f95fd6-sl8fh   1/1     Running       0          36m
 nginx-7577f95fd6-vhn74   1/1     Terminating   0          6m32s
 teste-curl               1/1     Running       0          7m50s
 
-# How to make scale down faster.
-# Adding the Block below to the manifest...
+# How to make scale-down faster:
+# add the block below to the manifest...
 
   behavior:
     scaleDown:
@@ -10295,7 +10296,7 @@ spec:
         periodSeconds: 15
 EOF
 
-# Another laboratory
+# Another lab
 
 cat <<EOF | k apply -f -
 apiVersion: apps/v1
@@ -10358,7 +10359,7 @@ sudo apt update && sudo apt install -y siege
 New configuration template added to /home/student/.siege
 Run siege -C to view the current settings in that file
 
-# Run
+# Run the load test
 siege -q -c 5 -t 2m http://10.104.151.90
 {       "transactions":                           51,
         "availability":                       100.00,
@@ -10386,35 +10387,35 @@ hpa-app-6d7d9c7c9c-7k2h4   1/1     Running   0          1m    worker
 ...
 
 
-#*************************** Extending or calculating HPA *****************************
+#***************************** How HPA calculates replicas *****************************
 #
 
 https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#algorithm-details
 
-# ceil => Rounding function (Golang)
+# ceil => rounds up (Go function)
 
-# Formula to determine the number of replicas to handle requests.
-# It will calculate the number of desired replicas
+# Formula used to determine how many replicas are needed to handle the load.
+# It calculates the desired number of replicas
 #
-# currentReplicas => Replicas defined in deployment
-# desiredMetricValue => HPA averageUtilization
-# currentMetricValue => Usage/Desired This is calculated based on request limits ( requests => cpu: 10m )
+# currentReplicas => current number of replicas in the Deployment
+# desiredMetricValue => the HPA target (e.g. averageUtilization)
+# currentMetricValue => current usage, calculated relative to the requests ( requests => cpu: 10m )
 k get hpa
 NAME        REFERENCE          TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
 nginx    Deployment/nginx    cpu: 0%/50%       1         5         1        105m
 
 # Ex:
-# If my app needs 10m (milli core or millicpu), but at the moment it has no use and the pod is consuming 3m of cpu.
-# Therefore, 10m was defined for this POD. This is the maximum and as if it were the hard limit.
-# This 10m is the request because it is in this field that the HPA operates.
+# Suppose my app requests 10m (millicores / millicpu), but right now it is idle and the Pod is using 3m of CPU.
+# 10m was defined for this Pod; for the HPA, this value represents 100%.
+# This 10m is the request, because that is the field the HPA works with.
 #
 k top pods
 NAME                     CPU(cores)   MEMORY(bytes)
 nginx-7577f95fd6-sl8fh   0m           10Mi
 
-# Let's imagine that you defined this in your HPA
-# Out of nowhere your Pod starts using 12m cpu, this means that 12m is greater than 10m which is greater than 100%
-# OS 10m represents the total CPU tolerated by the HPA (it represents 100%)
+# Imagine you defined this in your HPA
+# Suddenly your Pod starts using 12m CPU: 12m is greater than 10m, so it is above 100%
+# The 10m represents the total CPU tolerated by the HPA (100%)
 
 - resource:
     name: cpu
@@ -10423,28 +10424,28 @@ nginx-7577f95fd6-sl8fh   0m           10Mi
       type: AverageValue
   type: Resource
 
-# Pods working without overhead
+# Pods running without load
 k get hpa
 NAME    REFERENCE          TARGETS      MINPODS   MAXPODS   REPLICAS   AGE
 nginx   Deployment/nginx   cpu: 0/10m   1         5         1          73m
 
-# Pods working with overload
+# Pods running under load
 k get hpa
 nginx   Deployment/nginx   cpu: 10m/10m   1         5         4          69m
 
-# Regra de 3
+# Rule of three
 10m -- 100%
 32m -- x
 10x = 3200
 x = 320%
 
-# So I can say that the request defined in the manifest (10m is equivalent to 100%)
-# This value will be the attribute used to calculate the HPA.
-# But with Pods consuming 32m has it consumed 320% of the defined cpu?
+# So the request defined in the manifest (10m) is equivalent to 100%
+# This value is the basis for the HPA calculation.
+# So Pods using 32m are using 320% of the requested CPU (with a 60% target, as below):
 
 desiredReplicas = ceil[currentReplicas * ( currentMetricValue / desiredMetricValue )]
 
-desiredReplicas = ceil[1 * ( X / 50 )]
+desiredReplicas = ceil[1 * ( X / 60 )]
 
 desiredReplicas = ceil[1 * ( 320 / 60 )]
 
@@ -10452,13 +10453,13 @@ desiredReplicas = ceil[1  * ( 5.3 )]
 
 desiredReplicas = 6
 
-# Doing it in practice
+# In practice
 watch kubectl top pod nginx-599d9c6bc5-twzk8
 NAME                     CPU(cores)   MEMORY(bytes)
 nginx-599d9c6bc5-twzk8   58m           3Mi
 
 # Suppose that
-# 58m => Rule of 3 (That means almost 580%)
+# 58m => by the rule of three, that is about 580%
 
 desiredReplicas = ceil[1 * ( 580 / 60 )]
 
@@ -10466,8 +10467,8 @@ desiredReplicas = ceil[1 * ( 9.666 )]
 
 desiredReplicas = 10
 
-# Therefore, the desired value to meet this demand would be 10 Replicas.
-# If any pod is working with more than 10m cpu HPA will provision more nodes.
+# Therefore, 10 replicas would be needed to meet this demand.
+# While the average usage stays above the target, the HPA keeps adding Pods (not nodes).
 
 k get hpa -w
 NAME        REFERENCE          TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
@@ -10479,10 +10480,10 @@ nginx-hpa   Deployment/nginx   cpu: 0%/60%     1         50        10          1
 
 https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#default-behavior
 
-# Stabillization window, defines how kubernetes descales pods (This is punk for him)
-# used to scale down.
+# The stabilization window defines how Kubernetes scales Pods down (this is the tricky part)
+# It is used for scale-down.
 #
-# Standard (300s /5 minutes)
+# Default (300s / 5 minutes)
 
 k explain hpa.spec
 k explain hpa.spec.behavior
@@ -10493,33 +10494,33 @@ k explain hpa.spec.behavior.scaleDown.stabilizationWindowSeconds
 #================================= Vertical (VPA) ===================================
 #
 # Deployment => ReplicaSet => Pod
-# NOTE: VPA will only work on deployments that have at least 2 replicas
-# What behavior?
+# NOTE: by default, the VPA updater only evicts Pods of workloads with at least 2 replicas
+# How does it behave?
 #
-# It kills one of the pods, the new Pod when created will be intercepted by the VPA which will adjust the request limits with
-# a value defined in the VPA (required resources) and then the Pod goes up.
+# It evicts one of the Pods; when the new Pod is created, the VPA intercepts it and adjusts its requests/limits to
+# the value recommended by the VPA, and then the Pod starts.
 #
-# Monolith Applications is a good use case for VPA
-# Just like HPA, VPA takes request limits into account.
+# Monolithic applications are a good use case for VPA
+# Just like HPA, VPA works with requests.
 #
 #
 # VPA is not automatically deployed
 
 https://github.com/kubernetes/autoscaler
 
-# NOTE: Checkout the last stable tag
+# NOTE: check out the latest stable tag
 #
 # VPA acts on events
 #
-# cluster-autoscaler is used by cloud providers to scale nodes
+# cluster-autoscaler is used with cloud providers to scale nodes
 #
-# Deploy Manual
+# Manual deploy
 git clone https://github.com/kubernetes/autoscaler.git
 git checkout vertical-pod-autoscaler-1.32.7
 cd vertical-pod-autoscaler/
 ./hack/vpa-up.sh
 
-# Deploy Helm
+# Deploy with Helm
 helm repo add fairwinds-stable https://charts.fairwinds.com/stable
 helm repo update
 helm install vertical-pod-autoscaler fairwinds-stable/vpa \
@@ -10531,23 +10532,23 @@ helm install vertical-pod-autoscaler fairwinds-stable/vpa \
 k describe pods -n vertical-pod-autoscaler vertical-pod-autoscaler-vpa-admission-controller-7f4667b6fszspr
 
 # How does VPA work?
-# It intercepts the creation of the POD and dynamically adjusts the request limits, note that it acts at the Pod level.
-# It uses this Webhook feature to manage this.
+# It intercepts Pod creation and dynamically adjusts requests/limits; note that it acts at the Pod level.
+# It uses a mutating webhook to do this.
 
 k get mutatingwebhookconfigurations
 NAME                                         WEBHOOKS   AGE
 vertical-pod-autoscaler-vpa-webhook-config   1          3m18s
 
-# Yaml
+# YAML
 k get mutatingwebhookconfigurations vertical-pod-autoscaler-vpa-webhook-config -o yaml
 
-# Actions that this mutatingweebhook will trigger.
-# -Any create call on the POds resource. Whenever a pod is created, it will fall into this Hook
-# -Whenever you update or create a VPA
+# Requests that trigger this mutating webhook:
+# - Any create call on the Pods resource. Whenever a Pod is created, it goes through this webhook
+# - Whenever a VPA is created or updated
 #
-# What does he do?
+# What does it do?
 #
-# It takes the request and sends it to your service (HPA Webhook)
+# It sends the request to its Service (the VPA webhook)
 
   service:
       name: vertical-pod-autoscaler-vpa-webhook
@@ -10561,20 +10562,20 @@ k get endpointslices.discovery.k8s.io -n vertical-pod-autoscaler
 NAME                                        ADDRESSTYPE   PORTS   ENDPOINTS     AGE
 vertical-pod-autoscaler-vpa-webhook-r59kl   IPv4          8000    10.244.0.23   8m42s
 
-# Who is this POd ( 10.244.0.23 )?
+# Which Pod is this ( 10.244.0.23 )?
 k get pods -A -o wide | grep 10.244.0.23
 vertical-pod-autoscaler   vertical-pod-autoscaler-vpa-admission-controller-7f4667b6fszspr   1/1     Running   0          9m56s   10.244.0.23
 
 # Note:
 #
 ✔️ Vertical Pod Autoscaler calculates new requests
-✔️ It can recreate the pod to apply these values
+✔️ It can recreate the Pod to apply these values
 ✔️ It uses the Target value, not the YAML manifest
 
 # Who defines the final value?
 #
-👉 He is the VPA recommender
-👉 Ele calcula:
+👉 The VPA recommender
+👉 It calculates:
 
 Target:
   cpu: 350m
@@ -10585,15 +10586,15 @@ Target:
 
 ✔️ VPA calculated
 ✔️ VPA decided
-✔️ VPA killed the pod
+✔️ VPA evicted the Pod
 ✔️ VPA applied new requests
 
 💥 VPA DOES NOT react directly to OOM
 
-❌ it doesn’t say “it went OOM → goes up to 1GB”
-✅ says “average usage indicates you need ~335Mi”
+❌ it doesn’t say “it went OOM → raise to 1GB”
+✅ it says “average usage indicates you need ~335Mi”
 
-#********************************* VPA Na prática ***********************************
+#********************************* VPA in Practice ***********************************
 #
 cat <<EOF | k apply -f -
 apiVersion: apps/v1
@@ -10626,7 +10627,7 @@ spec:
             memory: 200M
 EOF
 
-# Check recurso
+# Check the resources
 pod=$(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}' | grep '^stress-')
 
 while read i;
@@ -10650,22 +10651,22 @@ done <<< ${pod}
         cpu: 200m
         memory: 200M
 
-# Monitor Pod Events live
-# This feature will not notify the creation of Pods for this laboratory.
-# Observe that after creating the Pods above, there will be no create action.
+# Watch events live
+# For this lab, nothing new shows up yet.
+# Note that after the Pods above are created, there are no new create events.
 k get events --sort-by=.lastTimestamp -w
 ...
 ...
 ...
 
-# Check consumo do Pod
+# Check the Pod usage
 watch kubectl top pod -l app=stress
 NAME                     CPU(cores)   MEMORY(bytes)
 stress-59788cbb7-6f9xs   1m           0Mi
 stress-59788cbb7-8lht5   0m           0Mi
 stress-59788cbb7-jxc7v   0m           0Mi
 
-# Appply VPA
+# Apply the VPA
 cat <<EOF | k apply -f -
 apiVersion: "autoscaling.k8s.io/v1"
 kind: VerticalPodAutoscaler
@@ -10694,8 +10695,8 @@ k get vpa
 NAME         MODE       CPU    MEM     PROVIDED   AGE
 stress-vpa   Recreate   200m   200Mi   True       14s
 
-# After applying VPA, PODs were intercepted and recreated.
-# As I have 3 Pods, I did this one for each Pod.
+# After the VPA was applied, the Pods were evicted and recreated.
+# Since I have 3 Pods, it did this for each one.
 k get events --sort-by=.lastTimestamp -w
 
 0s          Normal   Killing                   pod/stress-59788cbb7-8lht5            Stopping container stress
@@ -10727,8 +10728,8 @@ k get events --sort-by=.lastTimestamp -w
 0s          Normal   Started                   pod/stress-59788cbb7-wptm6            Started container stress
 
 
-# Because He Killed the Pros and Created Them
-# The Recommendation field dictates the rules of the VPA game
+# Why did it evict and recreate the Pods?
+# The Recommendation field sets the rules of the VPA game
 k describe vpa stress-vpa
 
 Status:
@@ -10759,7 +10760,7 @@ Events:
   Normal  EvictedPod  11m   vpa-updater  VPA Updater evicted Pod stress-59788cbb7-6f9xs to apply resource recommendation.
 
 
-# Generating Stress Load
+# Generate stress load
 pod=$(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}' | grep '^stress-')
 while read i;
 do
@@ -10782,7 +10783,7 @@ stress-59788cbb7-9c9sv   200m         66Mi
 stress-59788cbb7-wptm6   1m           1Mi
 stress-59788cbb7-zdrzw   1m           1Mi
 
-# Note that the VPA has already changed the resource limits to the value it proposed.
+# Note that the VPA has already changed the resources to the value it recommended.
 k get pods stress-59788cbb7-9c9sv -o yaml | grep memo
     vpaUpdates: 'Pod resources updated by stress-vpa: container 0: cpu request, memory
       request, cpu limit, memory limit'
@@ -10797,14 +10798,14 @@ k get pods stress-59788cbb7-9c9sv -o yaml | grep memo
 https://grafana.com/docs/k6/latest/
 
 #
-# Generating data load.
+# Generate load.
 #
-# Watching
+# Watch
 watch -n 2 "kubectl get pod -l app=nginx -o wide"
 
 k get events --sort-by=.lastTimestamp -w
 
-# Running Stress
+# Run the stress test
 cat > script.js <<EOF
 import http from 'k6/http';
 import { sleep, check } from 'k6';
@@ -10831,7 +10832,7 @@ EOF
 
 k6 run --insecure-skip-tls-verify script.js
 
-# Running Stress - Another form
+# Run the stress test - another way
 k run --image alpine --rm -it teste-curl sh
 apk add curl
 while true; do curl -I nginx-service; done
@@ -10842,21 +10843,21 @@ while true; do curl -I nginx-service; done
 # 🚀 Create Object - CNI
 
 ```bash
-# CNI is different between clusters (AWS /Azure)
-# CNI is a specification of how the network should behave in a K8S cluster.
-# This generates a great diversity of implementations, with each cloud provider having its own needs to be met.
+# The CNI differs between clusters (AWS / Azure)
+# CNI is a specification of how the network should behave in a Kubernetes cluster.
+# This leads to a wide variety of implementations, since each cloud provider has its own needs.
 
-# So this cannot be implemented by the k8s code core, but by the vendor that will deliver k8s as a service to you.
+# So it is not implemented by the Kubernetes core, but by whoever provides the network plugin (e.g. the vendor offering Kubernetes as a service).
 
-# A pod communicates with another pod regardless of which node it is running on, without using nat.
-# A daemonset must have the ability to communicate directly with the pod.
-# CNI is usually a daemonset that runs on each node in the cluster
+# A Pod can communicate with any other Pod, regardless of which node it runs on, without NAT.
+# The CNI agent must be able to configure networking for every Pod on the node.
+# The CNI plugin usually runs as a DaemonSet on each node in the cluster
 
 k get pods -n kube-system -o wide | grep kindnet
 
 kindnet-7npgk   1/1     Running   0          4h50m   172.17.0.2   prgs-control-plane  <none>           <none>
 
-# Creating a Deployment and a Service
+# Create a Deployment and a Service
 k create deployment --image=nginx nginx
 k create service clusterip nginx --tcp=80:80
 
@@ -10864,7 +10865,7 @@ k get pods -o wide
 NAME                     READY   STATUS    RESTARTS   AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
 nginx-66686b6766-xgt78   1/1     Running   0          71s   10.244.0.32   prgs-control-plane   <none>           <none>
 
-# Listing the Interfaces on the Host
+# List the interfaces on the host
 docker exec prgs-control-plane bash -c "ip a | grep veth"
 
 3: veth82067b25@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
@@ -10904,53 +10905,53 @@ docker exec prgs-control-plane bash -c "ip a | grep veth"
 33: veth8b8a115d@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
     inet 10.244.0.1/32 scope global veth8b8a115d
 
-# Why are so many network interfaces created on the Host? No Conflict?
-👉 Because each pod needs its own "virtual network card".
-👉 In Kubernetes, a pod does not share the node interface directly.
-👉 Resource that is mapped to a Network namespace at the host kernel level (isolates the network).
-👉 Then the kernel creates a veth pair:
+# Why are so many network interfaces created on the host? Don't they conflict?
+👉 Because each Pod needs its own "virtual network card".
+👉 In Kubernetes, a Pod does not use the node's interface directly.
+👉 Each Pod gets its own network namespace in the host kernel (which isolates the network).
+👉 Then a veth pair is created:
 
 [pod netns] eth0 <------> vethXXXX [node]
 
 👉 It is literally a “virtual Ethernet cable”.
-👉 one end is in the pod namespace, the other end is in the node.
+👉 one end is in the Pod's namespace, the other end is on the node.
 👉 traffic enters one side and leaves the other
-👉 edge of the interface on the node/container
+👉 each end is an interface: one on the node, one in the container
 
-# Do these same IPs NOT conflict?
-👉 IP representa SOMENTE este endpoint.
-👉 No /32 subnet
+# Don't these identical IPs conflict?
+👉 The IP represents ONLY this endpoint.
+👉 It is a /32 (no subnet)
 
 # Why does Linux allow the SAME IP on different interfaces?
-👉 Are routes point-to-point
-👉 used policy routing
-👉 used namespaces
-👉 or are used as internal CNI next-hop
+👉 the routes are point-to-point
+👉 policy routing is used
+👉 namespaces are used
+👉 or the address is used as an internal CNI next hop
 
 # Ex:
 inet 10.244.0.1/32 scope global vethXXXX
 
-# In a practical way
-pod A <-> veth A usa 10.244.0.1
-pod B <-> veth B usa 10.244.0.1
+# In practice
+pod A <-> veth A uses 10.244.0.1
+pod B <-> veth B uses 10.244.0.1
 
-pod1 ===== network private ===== node
-pod2 ===== network private ===== node
-pod3 ===== network private ===== node
+pod1 ===== private network ===== node
+pod2 ===== private network ===== node
+pod3 ===== private network ===== node
 
 👉 each pod needs its own TCP/IP stack
 👉 network isolation
 👉 independent firewall
 👉 independent routing
 👉 independent policy
-👉 independent Observability
+👉 independent observability
 
 1 pod = 1 netns = 1 eth0 = 1 veth pair
 
 
 #************************************ Debug CNI ************************************
 #
-# Tenho essa procissão de Network, qual delas atende meu Pod ( nginx-66686b6766-xgt78 )
+# With this long list of network interfaces, which one serves my Pod ( nginx-66686b6766-xgt78 )?
 k get pods -o wide
 NAME                     READY   STATUS    RESTARTS   AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
 nginx-66686b6766-xgt78   1/1     Running   0          24h   10.244.0.32   prgs-control-plane   <none>           <none>
@@ -10959,9 +10960,9 @@ nginx-66686b6766-xgt78   1/1     Running   0          24h   10.244.0.32   prgs-c
 
 # Note:
 # The 10.244.0.1/32 you saw is NOT the pod's IP.
-# This is normally the IP of the bridge/route used by the CNI.
+# It is usually the gateway/next-hop IP used by the CNI.
 #
-# Discover the other end of veth
+# Find the other end of the veth
 docker exec prgs-control-plane bash -c "ip link"
 
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
@@ -11005,12 +11006,12 @@ docker exec prgs-control-plane bash -c "ip link"
 33: veth8b8a115d@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
     link/ether 6a:7b:2e:1f:68:11 brd ff:ff:ff:ff:ff:ff link-netns cni-bab69db5-ed3d-ef0e-4aae-2c8fc10d3c25
 
-# Ao ver essa informação ( veth82067b25@if2 ), esse @if2 significa que:
-👉  the other end of the veth pair has Menu 2 within the pod namespace.
-👉  It is necessary to go through CNI by CNI to know which interface is being served by the Pod.
+# In ( veth82067b25@if2 ), the @if2 means that:
+👉  the other end of the veth pair is interface index 2 inside the Pod's namespace.
+👉  You need to check each CNI network namespace to find which one belongs to the Pod.
 
-# Inspect CNI ( cni-aa5c9c4e-2a72-db95-c2b8-ef261bf21dc2 )
-# Ex:
+# Inspect the namespace ( cni-aa5c9c4e-2a72-db95-c2b8-ef261bf21dc2 )
+# e.g.:
 docker exec prgs-control-plane bash -c "nsenter --net=/var/run/netns/cni-aa5c9c4e-2a72-db95-c2b8-ef261bf21dc2 ip link"
 
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
@@ -11019,14 +11020,14 @@ docker exec prgs-control-plane bash -c "nsenter --net=/var/run/netns/cni-aa5c9c4
     link/ether 3a:ba:dd:52:a3:38 brd ff:ff:ff:ff:ff:ff link-netnsid 0
 
 # What does this mean?
-👉 host see if2
-👉 pod  see if3
+👉 the host sees if2 (the peer's index inside the Pod)
+👉 the Pod sees if3 (the peer's index on the host)
 
-# NOtes:
-#*********  How to identify which CNI is linked to my Pod and Service? *************
-# NOtes:
+# Notes:
+#****** How to identify which CNI network namespace belongs to my Pod? ******
+# Notes:
 
-# Export Variable
+# Export the variable
 export cnis=$(docker exec prgs-control-plane bash -c "ip link | egrep -o 'cni-[a-z0-9-]+'")
 
 # Print
@@ -11039,12 +11040,12 @@ docker exec prgs-control-plane bash -c "printf '%s\n' \"${cnis}\""
 
 # Regex
 # (?<=inet\s)\d+(\.\d+){3}
-# (?<=...) → lookbehind Positive ( I look back )
-# inet     → tliteral text matches inet keyword
-# \s       → a blank space
-# I got IPV4 after this match
-# Ex:
-# 10.244.0.32 => Ip do Pod ( Nginx )
+# (?<=...) → positive lookbehind ( looks back )
+# inet     → literal text matching the inet keyword
+# \s       → a whitespace character
+# Captures the IPv4 address after this match
+# e.g.:
+# 10.244.0.32 => the Pod's IP ( nginx )
 
 while read -r cni;
 do
@@ -11052,7 +11053,7 @@ do
   [[ ${match} == "10.244.0.32" ]] && echo "${cni} - ${match}"
 done <<< ${cnis}
 
-# So the CNI that is serving the Nginx Pod is...
+# So the network namespace serving the nginx Pod is...
 cni-bab69db5-ed3d-ef0e-4aae-2c8fc10d3c25 - 10.244.0.32
 ```
 
@@ -11061,13 +11062,13 @@ cni-bab69db5-ed3d-ef0e-4aae-2c8fc10d3c25 - 10.244.0.32
 # 🚀 Create Object - DNS
 
 ```bash
-# Kube-DNS resolv Name
+# kube-dns name resolution
 k get svc -n kube-system
 NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                  AGE
 kube-dns         ClusterIP   10.96.0.10      <none>        53/UDP,53/TCP,9153/TCP   78m
 metrics-server   ClusterIP   10.108.129.79   <none>        443/TCP                  73m
 
-# Creating a Deployment and a Servicee
+# Create a Deployment and a Service
 k create deployment --image=nginx nginx
 k create service clusterip nginx --tcp=80:80
 
@@ -11086,21 +11087,21 @@ nginx.default.svc.cluster.local
 nginx.svc.cluster.local
 nginx.cluster.local
 
-👉 Nameserver => Ip do servidor.
+👉 Nameserver => DNS server IP.
 👉 options    => ndots:5
 
 # It controls when a name is considered “absolute” (FQDN) or “relative”.
-# If the hostname has LESS than 5 dots (.), the resolver will try to apply the search domains.
-# Ex:
+# If the hostname has FEWER than 5 dots (.), the resolver tries the search domains first.
+# e.g.:
 # curl google.com
-# Will try to resolve...
+# It will try to resolve...
 # google.com.default.svc.cluster.local
 # google.com.svc.cluster.local
 # google.com.cluster.local
-# Try this before trying this...
+# before finally trying...
 # google.com
 
-# These are the Pods that will respond to these requests
+# These are the Pods that answer these queries
 k get endpoints -n kube-system kube-dns
 NAME       ENDPOINTS                                               AGE
 kube-dns   10.244.0.2:53,10.244.0.4:53,10.244.0.2:53 + 3 more...   14m
@@ -11109,7 +11110,7 @@ k get pods -n kube-system -o wide | grep coredns
 coredns-66bc5c9577-9wjg7                     1/1     Running   0          15m   10.244.0.2   prgs-control-plane   <none>           <none>
 coredns-66bc5c9577-t4k6n                     1/1     Running   0          15m   10.244.0.4   prgs-control-plane   <none>           <none>
 
-# Monitoring the Logs
+# Monitor the logs
 dns=$(k get pods -n kube-system -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}' | grep '^coredns-')
 
 while true;
@@ -11125,8 +11126,8 @@ done
 pod=$(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}')
 k exec -it $pod -- bash -c "curl nginx"
 
-# Note that the kube-system Logs do not include Name resolution
-# How to Activate /Enable (Logs and Debug)?
+# Note that the CoreDNS logs do not show the name resolution queries
+# How do we enable logging and debugging?
 
 k get cm -n kube-system coredns
 k get cm -n kube-system coredns -o yaml
@@ -11169,14 +11170,14 @@ deployment.apps/coredns restarted
 [INFO] 10.244.0.11:50750 - 44854 "AAAA IN nginx.default.svc.cluster.local. udp 49 false 512" NOERROR qr,aa,rd 142 0.000279647s
 
 
-# If you have an internal DNS, resolving another domain, how do you make this domain accessible in the cluster?
-# An External DNS must be configured.
+# If you have an internal DNS server for another domain, how do you make that domain resolvable in the cluster?
+# Configure a forward to that external DNS server in CoreDNS.
 
 k get cm -n kube-system coredns
 k get cm -n kube-system coredns -o yaml
 k edit cm -n kube-system coredns -o yaml
 
-# Add a new block, in my case the block is called "interno.prgs.corp"
+# Add a new server block; in my case, the block is for "interno.prgs.corp"
 
 apiVersion: v1
 data:
@@ -11213,10 +11214,10 @@ data:
         reload
     }
 
-# Restart Pods
+# Restart the Pods
 k rollout restart -n kube-system deployment coredns
 
-# In this scenario, the external DNS ( vault.interno.prgs.corp points to 192.168.56.56 )
+# In this scenario, the external DNS server is 192.168.56.56 ( vault.interno.prgs.corp points to it )
 #
 k run --image alpine --rm -it curl sh
 / # ping 192.168.56.56
@@ -11247,7 +11248,7 @@ PING vault.interno.prgs.corp (192.168.56.56): 56 data bytes
 #****************************** Rewrite Domain ***************************
 
 # What is the use case for this?
-# Let's assume there is a Pod (sidecar).
+# Let's assume there is a Pod with a sidecar:
 # 1 - container listening on port 3000 (Rails)
 # 1 - container listening on port 80 (Nginx)
 
@@ -11266,10 +11267,10 @@ Kubernetes plugin
 10.104.248.141
 
 
-# This Nginx container performs a (proxy_pass) to the Rails port when a request requires processing within the Rails pod.
+# The Nginx container does a (proxy_pass) to the Rails port when a request needs to be processed by Rails.
 # When the request is for a static file, Nginx serves it directly.
-# This assumes the Nginx pod is configured to accept requests for this virtual host only under the name ( api.example.com )
-# because application required certificates into pod.
+# This assumes Nginx is configured to accept requests for this virtual host only under the name ( monolito.financas.example.com ),
+# because the application requires certificates for that name inside the Pod.
 
 server {
     server_name monolito.financas.example.com;
@@ -11300,7 +11301,7 @@ Host: monolito.financas.example.com
       └── /users → proxy → Rails :3000
 
 
-# Setup Rewrite
+# Set up the rewrite
 
 k -n kube-system get svc kube-dns -o yaml
 k get pod -l k8s-app=kube-dns -n kube-system --show-labels
@@ -11315,7 +11316,7 @@ k -n kube-system edit configmaps coredns
 
 # What does this configuration do?
 #
-# CoreDNS rewrites the name in the response before delivering it to the client.
+# CoreDNS rewrites the queried name before resolving it.
 #
 # With this setup, you are telling CoreDNS:
 #
@@ -11323,7 +11324,7 @@ k -n kube-system edit configmaps coredns
 #
 # This does not mean that CoreDNS has become an authoritative DNS server for the entire example.com domain.
 #
-# It transforms this:
+# It turns this:
 # monolito.financas.example.com
 #
 # Into this:
@@ -11337,9 +11338,9 @@ k -n kube-system edit configmaps coredns
 #
 # Why is this particularly interesting?
 #
-# Because now you can make example.com function as a transparent alias for Kubernetes Services.
+# Because now example.com works as a transparent alias for Kubernetes Services.
 #
-# This is important for clients that perform name validation/TLS.
+# This is important for clients that validate the name (e.g. TLS).
 
 ....
 data:
@@ -11363,35 +11364,35 @@ data:
   └──────────────── {1} = monolito
 
 
-Componente Regex      |  Group  |         Matching            |  Exemple
+Regex component        |  Group  |         Matches             |  Example
 ---------------------------------------------------------------------------
-      ^([^.]+)        |   {1}   |   The name of the service   |   monolito
-                      |         |   (anyr character           |
+      ^([^.]+)        |   {1}   |   The Service name          |   monolito
+                      |         |   (any character            |
                       |         |   except a dot)             |
 ----------------------------------------------------------------------------
-    ([a-z0-9-]+)      |   {2}   |   The name of the namespace |  financas
-                      |         |    / aplication             |
+    ([a-z0-9-]+)      |   {2}   |   The namespace name        |  financas
+                      |         |    / application            |
 ---------------------------------------------------------------------------
-    \.example\.com    |   N/A   |   The sufixo your domain    |   .example.com
+    \.example\.com    |   N/A   |   Your domain suffix        |   .example.com
 
 
 
-# Rollout os Pods
+# Restart the Pods
 k rollout restart deployment coredns -n kube-system
 k get pod -l k8s-app=kube-dns -n kube-system --show-labels
 
-# ndots define how many dots (.) the name needs to have [it] to be considered "absolute" for resolution.
+# ndots defines how many dots (.) a name needs to be considered "absolute" for resolution.
 
-| Nome consultado               | Nº de pontos | Com `ndots:2`           |
-| ----------------------------- | -----------: | ----------------------- |
-| `nginx`                       |            0 | tenta `search` primeiro |
-| `nginx.financas`              |            1 | tenta `search` primeiro |
-| `nginx.financas.example.com`  |            2 | trata como absoluto     |
-| `nginx.financas.example.com.` |           3+ | absoluto                |
+| Queried name                  | Dots | With `ndots:2`       |
+| ----------------------------- | ---- | -------------------- |
+| `nginx`                       | 0    | tries `search` first |
+| `nginx.financas`              | 1    | tries `search` first |
+| `nginx.financas.example.com`  | 2    | treated as absolute  |
+| `nginx.financas.example.com.` | 3+   | absolute             |
 
-# Why Kubernetes used ndots:5?
+# Why does Kubernetes use ndots:5?
 #
-# This is optimized to facilitate the resolution of internal Kubernetes names..
+# It is optimized to make resolving internal Kubernetes names easier.
 curl http://nginx
 curl http://nginx.default
 
@@ -11402,7 +11403,7 @@ search default.svc.cluster.local
 nginx.financas.default.svc.cluster.local
 ping nginx.default.svc.cluster.local
 
-# NOTES.
+# NOTES:
 
 # Marketing
 k create ns marketing
@@ -11523,25 +11524,25 @@ security features and capabilities please refer to
 
 [Menu](#-menu)
 
-# 🚀 Kubernetes Secure - Autentication Methods
+# 🚀 Kubernetes Secure - Authentication Methods
 
 ```bash
 #
 # In its simplest form, Kubernetes supports authentication through certificates, tokens, or basic authentication (username and password).
 # More advanced options include webhooks to verify bearer tokens and integration with external identity providers using OpenID Connect (OIDC).
 
-# User Mangment
+# User management
 # The Kubernetes API does not create or store user accounts.
 # Instead, user identities should be managed externally, such as through your organization’s identity provider or authentication system.
 
-# S.a
+# Service accounts
 # Processes and Pods often use service accounts to authenticate when accessing the API.
 # These accounts are created and managed within Kubernetes itself and are the recommended
 # way for workloads to communicate with the control plane.
-# In other words, the pod is born authenticated.
+# In other words, the Pod starts out already authenticated.
 
 • --basic-auth-file
-# Enables authentication with a username and password file.
+# Enables authentication with a username and password file (removed in Kubernetes 1.19).
 
 • --token-auth-file
 # Uses static tokens for authentication.
@@ -11550,17 +11551,17 @@ security features and capabilities please refer to
 # Connects to an external OpenID provider.
 
 • --authorization-webhook-config-file
-# Uses a webhook service for authentication decisions.
+# Uses a webhook service for authorization decisions.
 
 
 # Kubernetes does not maintain a registry of human users within etcd.
 # The kube-apiserver authenticates a request through one or more configured mechanisms and transforms
-# the presented credentials into an identity (username/groups), which is then subjected to authorization, normally RBAC."
+# the presented credentials into an identity (username/groups), which is then subject to authorization, normally RBAC.
 #
 #
-# Authentication does not necessarily mean certified. The result of authentication is an identity
+# Authentication does not necessarily mean a certificate. The result of authentication is an identity.
 #
-# After authenticating comes the RBAC.
+# After authentication comes authorization (RBAC).
 
                 HTTP Request
                      │
@@ -11578,29 +11579,29 @@ security features and capabilities please refer to
          username       RBAC
          groups
 
-# Kubernetes supports HTTP Basic Authentication. In this model, the client sends an HTTP request like this:
+# Historically, Kubernetes supported HTTP Basic Authentication. In this model, the client sends an HTTP request like this:
 
 GET /api/v1/namespaces/default/pods HTTP/1.1
 Host: kubernetes.example.com
 Authorization: Basic YWRtaW46c2VjcmV0
 
-# This Basic means this...
+# This Basic value decodes to...
 YWRtaW46c2VjcmV0 => admin:secret
 
-# How would kube-apiserver know who is admin?
+# How would the kube-apiserver know who admin is?
 
 # You configure the API server to use a user/password file.
 
-Historicamente, seria algo semelhante a:
+Historically, it would look something like this:
 /etc/kubernetes/basic-auth.csv
-admin,senha-super-secreta,1000
-paulo,outra-senha,1001
+admin,super-secret-password,1000
+paulo,another-password,1001
 
-# The API server uses this mechanism to authenticate:
+# The API server can authenticate with these mechanisms:
 #
 #======================= Certificate =======================
 #
-certificado X.509
+X.509 certificate
         │
         │ CN=paulo
         ▼
@@ -11619,7 +11620,7 @@ kube-apiserver
         ▼
 username = paulo
 
-#========================== OICD ==========================
+#========================== OIDC ==========================
 #
 JWT
  │
@@ -11653,7 +11654,7 @@ groups = devops
 
                     Basic Auth
                         │
-                        │ usuário = paulo
+                        │ user = paulo
                         ▼
                     Authentication
                         │
@@ -11670,23 +11671,23 @@ groups = devops
 
 # The important point is to separate identity from authorization.
 #
-# The CN=intern becomes the identity presented to Kubernetes during TLS authentication.
+# The CN=estagiario (intern) becomes the identity presented to Kubernetes during TLS authentication.
 #
-# The kube-api server does not need to query etcd to find out who is an intern.
+# The kube-apiserver does not need to query etcd to find out who the intern is.
 #
-# It can determine identity from the certificate:
+# It can determine the identity from the certificate.
 #
 # So where does the user exist?
 #
 # Outside of Kubernetes.
 #
-# In this model, the "existence" of the user is determined by the system that issued the certificate.
+# In this model, the user "exists" because the system that issued the certificate says so.
 CA
 │
-├── certificate of estagiario
-├── certificate of joao
-├── certificate of maria
-└── certificate of pedro
+├── estagiario's certificate
+├── joao's certificate
+├── maria's certificate
+└── pedro's certificate
 
 ```
 
@@ -11734,7 +11735,7 @@ sudo cat /etc/kubernetes/manifests/kube-apiserver.yaml
 
 # Define which verbs can be performed on which resources within an API group.
 # A collection of rules applied within a single namespace.
-• Rules
+• Roles
 
 # Similar to Roles, but with cluster-wide scope.
 • ClusterRoles
@@ -11745,7 +11746,7 @@ sudo cat /etc/kubernetes/manifests/kube-apiserver.yaml
 # Define how subjects are connected to specific Roles or ClusterRoles.
 • RoleBindings / ClusterRoleBindings
 
-# It is now that Kubernetes begins to "know" this identity.
+# This is where Kubernetes starts to "know" this identity.
 
 kind: RoleBinding
 metadata:
@@ -11762,12 +11763,12 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
 
 # It's just a rule saying:
-# If an authenticated request arrives whose identity is an intern, apply these permissions.
+# if an authenticated request arrives whose identity is estagiario (the intern), apply these permissions.
 #
 # Kubernetes does not necessarily have a user registry.
 # It trusts the authority that issued the certificate and maintains only the access rules.
 
-Certificado
+Certificate
     ↓
 Authentication
     ↓
@@ -11777,7 +11778,7 @@ Authorization (RBAC)
     ↓
 Allow / Deny
 
-# Ex:
+# Example:
 #---------------------------------------------------------------------------------------
 
 kubectl create ns development
@@ -11839,11 +11840,11 @@ metadata:
 subjects:
 - kind: User
   name: DevDan
-  apiGroup: ""
+  apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: Role
   name: developer
-  apiGroup: ""
+  apiGroup: rbac.authorization.k8s.io
 EOF
 
 kubectl --context=DevDan-context get pods
@@ -11879,11 +11880,11 @@ metadata:
 subjects:
 - kind: User
   name: DevDan
-  apiGroup: ""
+  apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: Role
   name: dev-prod
-  apiGroup: ""
+  apiGroup: rbac.authorization.k8s.io
 EOF
 
 kubectl config set-context ProdDan-context \
@@ -11929,7 +11930,7 @@ CURRENT   NAME                          CLUSTER      AUTHINFO           NAMESPAC
 ```bash
 #
 # Admission controllers are the final gatekeepers in the Kubernetes API request process.
-# Admission controllers are software components within the API server that can validate
+# Admission controllers are software components within the API server that can validate or modify requests.
 
 • NamespaceLifecycle
 # Prevents object creation in non-existent namespaces and ensures cleanup when namespaces are deleted.
@@ -11950,7 +11951,7 @@ CURRENT   NAME                          CLUSTER      AUTHINFO           NAMESPAC
 
 
 # What is the role of an admission controller in Kubernetes?
-R.: To verify or modify requests after authentication and authorization but before they are persisted
+A: To validate or modify requests after authentication and authorization, but before they are persisted.
 ```
 
 
@@ -11993,11 +11994,11 @@ securityContext:
   runAsNonRoot: true
 
 
-# In this example, runAsNonRoot: true ensures the container runs as a non-root
-# (removing full root privileges) and capabilities.add adds specific Linux capabilities
-# (e.g., NET_ADMIN, SYS_TIME) to assign granular root privileges to the container
+# In the example below, runAsNonRoot: true ensures the container runs as a non-root user
+# (removing full root privileges), and capabilities.add adds specific Linux capabilities
+# (e.g., NET_ADMIN, SYS_TIME) to grant granular root privileges to the container.
 #
-# But modern Linux divides various root privileges into capabilities.
+# Modern Linux splits root privileges into capabilities:
 
 NET_ADMIN
 SYS_TIME
@@ -12008,10 +12009,10 @@ SETUID
 SETGID
 ...
 
-# It allows administrative operations related to the network.
-# It is not root, but it is granted certain privileges normally associated with administrative operations.
+# NET_ADMIN, for example, allows network administration operations.
+# The process is not root, but it gets certain privileges normally reserved for root.
 #
-# Ex:
+# e.g.:
 ip route add ...
 
 apiVersion: v1
@@ -12052,7 +12053,7 @@ spec:
 # behavior where only explicitly allowed traffic is permitted.
 
 • Ingress/Egress rules
-# Define what traffic is allowed to (ingress) or from (egress) Pods, based on IP blocks, ports, and protocols.
+# Define what traffic is allowed into (ingress) or out of (egress) Pods, based on selectors, IP blocks, ports, and protocols.
 
 
 # The following example demonstrates how a NetworkPolicy can be used to restrict traffic for Pods in the default namespace.
@@ -12097,8 +12098,9 @@ spec:
 
 • Ingress Rules
 # Allow traffic from the 172.17.0.0/16 IP range, except for the smaller subnet 172.17.1.0/24.
-# When a namespaceSelector and podSelector are defined together in a single rule (as shown above), they are ANDed.
-# This means traffic is allowed only from Pods that have the label role: frontend and are located within a namespace labeled project: myproject.
+# In the example above, ipBlock, namespaceSelector and podSelector are separate items in the from list, so they are ORed:
+# traffic is allowed from that IP range, OR from any Pod in a namespace labeled project: myproject, OR from Pods labeled role: frontend in the same namespace.
+# (If namespaceSelector and podSelector were in the same item, they would be ANDed.)
 # In all of these cases, the traffic must be TCP traffic on port 6379.
 
 • Egress Rules
@@ -12158,7 +12160,7 @@ spec:
 # As the NetworkPolicy API continues to evolve, support for more complex selectors and traffic rules may expand.
 #
 #
-# OBS.:
+# Note:
 # A default deny policy blocks all ingress (incoming) traffic to Pods not targeted by other Network Policies,
 # leaving egress (outgoing) traffic unaffected.
 # This is achieved using an empty podSelector ({}) to match all Pods in a namespace.
@@ -12181,13 +12183,13 @@ spec:
 
 What happens when you create a NetworkPolicy with an empty podSelector: {} and policyTypes: [Ingress]?
 
-R.: All Pods in the namespace are denied ingress traffic by default
+A: All Pods in the namespace are denied ingress traffic by default
 
 #===================================================================
 
-# To reproduce this laboratory it is necessary to have a CNI that supports Policies. In the scenarios below, Kind was implemented with Cilium support.
+# To reproduce this lab, you need a CNI that supports NetworkPolicies. In the scenarios below, kind was set up with Cilium.
 #
-# Start kind with cilium support
+# Start kind with Cilium support
 
 k apply -f apps
 deployment.apps/backend created
@@ -12201,33 +12203,33 @@ database-57f5bfb9c5-tfb6b   1/1     Running   0          17m   10.244.2.181   pr
 frontend-64f4b788f9-hw8hb   1/1     Running   0          17m   10.244.1.49    prgs-worker2   <none>           <none>
 
 # Frontend:
-# -Receives traffic from outside, but can only talk to Backend.
-# -Cannot talk to database.
+# - Receives traffic from outside, but can only talk to the Backend.
+# - Cannot talk to the Database.
 
 # Backend:
-# -Receives requests from the Front End
-# -Can make requests to the Database.
+# - Receives requests from the Frontend
+# - Can make requests to the Database.
 
 # Database:
-#   -Only receives requests from the Frontend.
+# - Only receives requests from the Backend.
 
 
 #******************* Frontend cannot reach Database **********************
 #
-# 1) Connect to the Database and leave a Listen port (5432)
+# 1) Connect to the Database and listen on port (5432)
 
 k exec -it database-57f5bfb9c5-tfb6b  -- sh
 nc -lvp 5432
 listening on [::]:5432 ...
 connect to [::ffff:10.244.2.181]:5432 from [::ffff:10.244.1.49]:42587 ([::ffff:10.244.1.49]:42587)
 
-# 2) Connect to Frontend and try to connect to port (5432)
+# 2) Connect to the Frontend and try to reach port (5432)
 k exec -it frontend-64f4b788f9-hw8hb  -- sh
 nc -v 10.244.2.181 5432
 10.244.2.181 (10.244.2.181:5432) open
 
-# This applied policy allows external connection, but does not allow intra-cluster connection.
-# It blocks everything, as the DNS is in the Pods range (10.244.0.0/16) I cannot resolve names.
+# This policy allows external connections, but not connections inside the cluster.
+# It blocks too much: since DNS (CoreDNS) is in the Pod range (10.244.0.0/16), names cannot be resolved.
 #
 cat <<EOF | k apply -f -
 kind: NetworkPolicy
@@ -12318,7 +12320,7 @@ kubectl describe networkpolicy allow-dns
 
 ```bash
 #
-# My Setup
+# My setup
 # Role	 | Private IP Address
 haproxy  | 10.10.72.153
 cp       | 10.10.87.14
@@ -12354,9 +12356,7 @@ defaults
         log     global
         mode    tcp
         option  tcplog
-        option  dontlognull# **********************************************************
-# Execute command in control-plane ( cp )
-# **********************************************************
+        option  dontlognull
         timeout connect 5000
         timeout client  50000
         timeout server  50000
@@ -12392,8 +12392,8 @@ EOF
 sudo systemctl restart haproxy.service
 sudo systemctl status haproxy.service
 
-# On the VMs, add an entry to `/etc/hosts` so that they can access the HAProxy.
-# Ip haproxy
+# On the VMs, add an entry to `/etc/hosts` so that they can reach HAProxy.
+# HAProxy IP
 #
 # k8s-hosts
 10.10.72.153 k8scp
@@ -12403,13 +12403,13 @@ http://10.10.72.153:9999/stats
 
 
 # **********************************************************
-# Execute command in control-plane ( cp )
+# Run on the control plane ( cp )
 # **********************************************************
 sudo kubeadm token create --print-join-command
 sudo kubeadm join k8scp:6443 --token ayjfky.tcc4fquyqvyu820y --discovery-token-ca-cert-hash sha256:145ec0a13df32f013089b455a14bd1f2355d4871cebacc497bfbf9505e2f351f
 
-# Create a new control plane certificate to join as a control plane node instead of a worker node.
-# Ignore remote version mismatch message.
+# Upload the control plane certificates and get a certificate key, to join as a control plane node instead of a worker node.
+# Ignore the remote version mismatch message.
 sudo kubeadm init phase upload-certs --upload-certs
 I1013 12:55:14.497959    3673 version.go:260] remote version is much newer: v1.37.1; falling back to: stable-1.35
 [upload-certs] Storing the certificates in Secret "kubeadm-certs" in the "kube-system" Namespace
@@ -12417,11 +12417,11 @@ I1013 12:55:14.497959    3673 version.go:260] remote version is much newer: v1.3
 f56bd57296bc5d31d01dff70b9ce02db2a0ab969021046ec43d68cbafdfcc178
 
 # **********************************************************
-# Execute command in secondcp
+# Run on secondcp
 # **********************************************************
 #
-#OBS.: Add an entry to `/etc/hosts` so that they can access the HAProxy.
-# Ip haproxy
+# Note: add an entry to `/etc/hosts` so that the node can reach HAProxy.
+# HAProxy IP
 #
 # k8s-hosts
 10.10.72.153 k8scp
@@ -12438,11 +12438,11 @@ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
 # **********************************************************
-# Execute command in thirdcp
+# Run on thirdcp
 # **********************************************************
 #
-#OBS.: Add an entry to `/etc/hosts` so that they can access the HAProxy.
-# Ip haproxy
+# Note: add an entry to `/etc/hosts` so that the node can reach HAProxy.
+# HAProxy IP
 #
 # k8s-hosts
 10.10.72.153 k8scp
@@ -12479,41 +12479,42 @@ kubectl -n kube-system exec etcd-cp -- \
 
 # RBAC ( Role Based Access Control )
 #
-# Role => A function that gives you access to something.
+# Role => a set of permissions that gives you access to something.
 
            AUTH            |        Authorization
 -------------------------------------------------------------
-                            ------ ( CRB ) Cluster Rolling Binding => View
-( Usuário kubeconfig )-----|
-                            ------ (  RB ) Rolling Binding         => Monitoring ( ro )
+                            ------ ( CRB ) ClusterRoleBinding => View
+( kubeconfig user )---------|
+                            ------ (  RB ) RoleBinding        => Monitoring ( ro )
 
-# Auth (Process that verifies who you are)
+# Auth (the process that verifies who you are)
 #
-# Example: A user will interact with the cluster via kubectl, but the same commands and calls
-# can be performed by a running pod, and if that pod has privileges using (service accounts),
+# Example: a user interacts with the cluster via kubectl, but the same commands and calls
+# can be made by a running Pod, and if that Pod has privileges (through a service account),
 # it can make changes to the cluster.
 
-# All calls made by a user (kubectl), inside or outside the cluster, will go through the api-server.
+# All calls made by a user (kubectl), inside or outside the cluster, go through the API server.
 #
-# When going through the api-server, it must be an API call, so since this access is authenticated, we can
-# map the permissions that can be granted.
+# Since every call goes through the API server and is authenticated, we can
+# map which permissions are granted.
 
-# (CRB) Cluster Rolling Binding
-# Gives access to resources at the cluster-wide level, not by namespace.
+# (CRB) ClusterRoleBinding
+# Gives access to resources cluster-wide, not per namespace.
 # Example:
 # If I give a user permission to read the services, the user will be able to read all services from all namespaces.
 
-# (RB) Rolling Binding
+# (RB) RoleBinding
 # Provides access to resources at the namespace level
-# The term (Binding) is what creates the binding.
-# The role is what grants access.
+# The binding is what links the role to a subject.
+# The role is what defines the permissions.
 
-# Ex: The cluster already has a native (CRB) that provides read access to the cluster.
-# If I need to monitor the cluster, I can create a (RB) called (monitoring-ro) that will give access to all resources within the monitoring namespace.
+# e.g.: the cluster already has a built-in ClusterRole (view) that provides read access.
+# If I need to monitor the cluster, I can create an (RB) called (monitoring-ro) that gives access to all resources in the monitoring namespace.
 
 ```
 
 [Menu](#-menu)
+
 # 🚀 Create Object - RBAC / Create User
 
 ```bash
@@ -12522,13 +12523,13 @@ https://kubernetes.io/docs/reference/access-authn-authz/authentication/
 
 https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/#kubernetes-signers
 
-# Kubernetes only trusts certificates that it has signed itself, in the most common x509 format.
-# We can create a (CSR - Certificate Signing Request) and the Kubernetes CA signs and trusts it.
-# You don't create a user in Kubernetes (Kind User), that doesn't exist.
-# Kubernetes reads the certificate (CN).
+# Kubernetes trusts client certificates signed by its own CA, in the common X.509 format.
+# We can create a (CSR - Certificate Signing Request), and the Kubernetes CA signs it.
+# You don't create a user object in Kubernetes (there is no kind: User object).
+# Kubernetes reads the username from the certificate (CN).
 
 
-#********************** Criando Certificado para Usuário ***************************
+#********************** Creating a Certificate for the User ***********************
 #
 
 openssl req -nodes \
@@ -12539,7 +12540,7 @@ openssl req -nodes \
   -subj '/CN=estagiario/O=prgs/O=corp' \
   -addext 'subjectAltName = DNS:estagiario.prgs.corp'
 
-# Create CSR ( BEGIN CERTIFICATE REQUEST )
+# The CSR ( BEGIN CERTIFICATE REQUEST )
 
 cat estagiario.csr
 -----BEGIN CERTIFICATE REQUEST-----
@@ -12561,11 +12562,11 @@ d8caVqQbBoQymuKQmfZU5W4kVvnMjiFPUxjwWfoQSHDYNDD61pmCNh5N9EBSze2T
 -----END CERTIFICATE REQUEST-----
 
 
-# To authenticate, I will need the key and the certificate signed by Kubernetes. The CSR file is the request to sign the certificate.
+# To authenticate, I need the key and the certificate signed by Kubernetes. The CSR file is the request to sign the certificate.
 #
-# Creating a certificate to authenticate with kubeconfig
+# Create a certificate to authenticate with kubeconfig
 #
-# How to sign?
+# How do we sign it?
 
 cat <<EOF | k apply -f -
 apiVersion: certificates.k8s.io/v1
@@ -12580,15 +12581,15 @@ spec:
 EOF
 
 # How to check all open CSRs?
-# It will remain pending until an admin can approve it
+# It stays Pending until an admin approves it
 
 k get csr
 NAME             AGE   SIGNERNAME                                    REQUESTOR                        REQUESTEDDURATION   CONDITION
 csr-p76zx        94m   kubernetes.io/kube-apiserver-client-kubelet   system:node:prgs-control-plane   <none>              Approved,Issued
 estagiario-csr   8s    kubernetes.io/kube-apiserver-client           kubernetes-admin                 <none>              Pending
 
-# This is where he signs the certificate.
-# Signing Certificate
+# This is where the certificate gets signed.
+# Sign the certificate
 k certificate approve estagiario-csr
 certificatesigningrequest.certificates.k8s.io/estagiario-csr approved
 
@@ -12598,12 +12599,12 @@ csr-p76zx        94m   kubernetes.io/kube-apiserver-client-kubelet   system:node
 estagiario-csr   49s   kubernetes.io/kube-apiserver-client           kubernetes-admin                 <none>              Approved,Issued
 
 
-# Extract certificate
+# Extract the certificate
 k get csr estagiario-csr -o yaml
 
-# How to check if the certificate was signed by k8s?
-# Issuer CN=Kubernertes
-# Subjetct CN = estagiario
+# How to check that the certificate was signed by Kubernetes?
+# Issuer CN = kubernetes
+# Subject CN = estagiario
 k get csr estagiario-csr -o json | jq -r '.status.certificate' | base64 -d | openssl x509 -text
 
 Certificate:
@@ -12618,7 +12619,7 @@ Certificate:
             Not After : Jan 22 13:47:18 2027 GMT
         Subject: O=corp + O=prgs, CN=estagiario
 
-# It is necessary to extract the certificates signed by Kubernetes.
+# Extract the certificate signed by Kubernetes.
 k get csr estagiario-csr -o json | jq -r '.status.certificate' | base64 -d > estagiario.crt
 
 -----BEGIN CERTIFICATE-----
@@ -12649,43 +12650,43 @@ R6zl6qw7CWOuxNI=
 
 ```bash
 
-#**************** Configuring New Credential Estagiário **************************
+#************ Configuring the New Credential (estagiario) *************************
 #
 # Check the current Context
 k config current-context
 kind-prgs
 
-# Backup Config
+# Back up the config
 cp ~/.kube/config{,.bkp}
 
 # The ~/.kube/config file stores:
 #
 👉 clusters
-👉 users (credentials/certificados)
+👉 users (credentials/certificates)
 👉 contexts
 
 # A context is the combination of:
 #
 👉 cluster
-👉 usuário
-👉 namespace padrão
+👉 user
+👉 default namespace
 
-# This is where you create a new user in Kubeconfig
-# This user ( estagiário ) will use your certificates to authenticate.
-# Setting the ( estagiário ) credentials in kubeconfig
+# This is where you create a new user in kubeconfig
+# This user ( estagiario ) will use its certificates to authenticate.
+# Set the ( estagiario ) credentials in kubeconfig
 k config set-credentials estagiario --client-certificate=$(pwd)/estagiario.crt --client-key=$(pwd)/estagiario.key
 User "estagiario" set.
 
 # What happens internally?
-# The kubeconfig file injects an entry for the intern user into the config.
+# An entry for the estagiario (intern) user is added to the kubeconfig file.
 
 users:
 - name: estagiario
   user:
-    client-certificate: /caminho/estagiario.crt
-    client-key: /caminho/estagiario.key
+    client-certificate: /path/estagiario.crt
+    client-key: /path/estagiario.key
 
-# Creating a Context called ( estagiario )
+# Create a context called ( estagiario )
 k config set-context estagiario --cluster kind-prgs --namespace default --user estagiario
 
 # What does this generate?
@@ -12696,7 +12697,7 @@ contexts:
     user: estagiario
   name: estagiario
 
-# Switching to context
+# Switch to the context
 k config use-context estagiario
 Switched to context "estagiario".
 
@@ -12708,7 +12709,7 @@ Error from server (Forbidden): nodes is forbidden: User "estagiario" cannot list
 ✅ authentication worked
 ❌ authorization failed
 
-# Check the contexto
+# Check the context
 kubectl config current-context
 estagiario
 
@@ -12719,12 +12720,12 @@ CURRENT   NAME                          CLUSTER      AUTHINFO           NAMESPAC
           kind-prgs                     kind-prgs    kind-prgs
           kubernetes-admin@kubernetes   kubernetes   kubernetes-admin
 
-# Who am I after Kubernetes authenticates me
+# Who am I after Kubernetes authenticates me?
 k auth whoami
 
-# OBs.:
-# The .kube/config files are being referenced by a path ( /path/certificate )
-# If you want to define the certificate and key in base64 format in .kube/config, perform the procedures below:
+# Note:
+# The files in .kube/config are referenced by path ( /path/certificate )
+# If you want to embed the certificate and key in base64 format in .kube/config, follow the steps below:
 #
 cp ~/.kube/config{,.kind}
 
@@ -12739,17 +12740,17 @@ sed -i "s/client-key: \/tmp\/estagiario.key/client-key-data: ${base64_key}/" ~/.
 
 [Menu](#-menu)
 
-# 🚀 Create Object - RBAC / Configurando Autorização
+# 🚀 Create Object - RBAC / Configuring Authorization
 
 ```bash
 
-#**************** Configuring Authorization for Estagiário *************************
+#************* Configuring Authorization for estagiario ****************************
 #
 https://kubernetes.io/docs/reference/access-authn-authz/rbac/
 https://kubernetes.io/docs/reference/access-authn-authz/rbac/#user-facing-roles
 https://kubernetes.io/docs/reference/access-authn-authz/rbac/#clusterrole-example
 
-# What resources?
+# Which resources exist?
 k api-resources
 NAME                                SHORTNAMES                        APIVERSION                        NAMESPACED   KIND
 bindings                                                              v1                                true         Binding
@@ -12763,13 +12764,13 @@ namespaces                          ns                                v1        
 ...
 ...
 
-# Listing every namespaced resource can be linked to a Role.
+# Every namespaced resource listed here can be used in a Role.
 k api-resources | grep true
 
-# List all namespaced resource
+# List all namespaced resources
 k api-resources --namespaced
 
-# Return to context that has privileges
+# Switch back to the privileged context
 k config use-context kind-prgs
 Switched to context "kind-prgs".
 
@@ -12805,21 +12806,21 @@ k get clusterrole estagiario-ro
 NAME            CREATED AT
 estagiario-ro   2026-05-14T14:09:20Z
 
-# Return to estagiário context
+# Switch back to the estagiario context
 k config use-context estagiario
 Switched to context "estagiario".
 
-# Test ....
-# Still having errors?
+# Test...
+# Still getting errors?
 k get pods -A
 Error from server (Forbidden): pods is forbidden: User "estagiario" cannot list resource "pods" in API group "" at the cluster scope
 
 
-# Why does it keep giving errors?
-👉 We just created the ClusterRole, now we have to do the binding to grant the action ( list ) Nodes.
+# Why does it keep failing?
+👉 We only created the ClusterRole; now we need the binding to grant the ( list ) action on Nodes (and Pods were never granted).
 
 
-# Return to context that has privileges
+# Switch back to the privileged context
 k config use-context kind-prgs
 Switched to context "kind-prgs".
 
@@ -12842,7 +12843,7 @@ k get clusterrolebindings estagiario-ro
 NAME            ROLE                        AGE
 estagiario-ro   ClusterRole/estagiario-ro   39s
 
-# Return to intern context
+# Switch back to the estagiario (intern) context
 k config use-context estagiario
 Switched to context "estagiario".
 
@@ -12858,11 +12859,11 @@ NAME                 STATUS   ROLES           AGE   VERSION
 prgs-control-plane   Ready    control-plane   46m   v1.34.0
 
 # Can I list the Pods?
-# List Nodes yes, but I don't have permission to Pods?
+# I can list Nodes, but I don't have permission for Pods.
 k get pods -A
 Error from server (Forbidden): pods is forbidden: User "estagiario" cannot list resource "pods" in API group "" at the cluster scope
 
-# Return to privileged context
+# Switch back to the privileged context
 k config use-context kind-prgs
 Switched to context "kind-prgs".
 
@@ -12872,8 +12873,8 @@ CURRENT   NAME                          CLUSTER      AUTHINFO           NAMESPAC
 *         kind-prgs                     kind-prgs    kind-prgs
           kubernetes-admin@kubernetes   kubernetes   kubernetes-admin
 
-# There is a "ClusterRoleBinding" called "view" , which will give read permission to all objects in the cluster
-# Does not give access to secrets (Check the documentation)
+# There is a built-in ClusterRole called "view", which gives read permission to most objects in the cluster
+# It does not give access to Secrets (check the documentation)
 
 cat <<EOF | kubectl apply -f -
 apiVersion: rbac.authorization.k8s.io/v1
@@ -12890,16 +12891,16 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
 EOF
 
-# It is not possible to change an existing ClusterRoleBinding.
+# You cannot change the roleRef of an existing ClusterRoleBinding.
 The ClusterRoleBinding "estagiario-ro" is invalid: roleRef: Invalid value: {"APIGroup":"rbac.authorization.k8s.io","Kind":"ClusterRole","Name":"view"}: cannot change roleRef
 
-# Delete ClusterRoleBinding
+# Delete the ClusterRoleBinding
 k get clusterrolebindings estagiario-ro
 k delete clusterrolebindings estagiario-ro
 
 ✅ Reapply the manifest
 
-# Return to privileged context ( estagiário )
+# Switch to the estagiario context
 k config use-context estagiario
 Switched to context "estagiario".
 
@@ -12909,9 +12910,9 @@ CURRENT   NAME                          CLUSTER      AUTHINFO           NAMESPAC
           kind-prgs                     kind-prgs    kind-prgs
           kubernetes-admin@kubernetes   kubernetes   kubernetes-admin
 
-# Run the build again
+# Test again
 ✅ This ClusterRole ( view ) cannot see the nodes.
-✅ This RBAC does not allow us to see the nodes
+✅ This RBAC configuration does not allow us to list nodes
 
 k get nodes
 Error from server (Forbidden): nodes is forbidden: User "estagiario" cannot list resource "nodes" in API group "" at the cluster scope
@@ -12942,15 +12943,15 @@ metallb-system       metallb-speaker-7zzvt                                      
 nginx-gateway        ngf-nginx-gateway-fabric-76fc67668f-b8g7w                   1/1     Running   0          51m
 
 
-# If you try to delete....
-# Without permission.
+# If you try to delete...
+# No permission.
 k delete pod -n nginx-gateway ngf-nginx-gateway-fabric-76fc67668f-b8g7w
 Error from server (Forbidden): pods "ngf-nginx-gateway-fabric-76fc67668f-b8g7w" is forbidden: User "estagiario" cannot delete resource "pods" in API group "" in the namespace "nginx-gateway
 ```
 
 [Menu](#-menu)
 
-# 🚀 Create Object - RBAC / Role ServiceAccount + RolingBindgings
+# 🚀 Create Object - RBAC / Role ServiceAccount + RoleBindings
 
 ```bash
 
@@ -12970,13 +12971,13 @@ Error from server (Forbidden): pods "ngf-nginx-gateway-fabric-76fc67668f-b8g7w" 
 • ClusterRoleBinding
 # Grants the permissions defined in a ClusterRole to a user, group, or ServiceAccount across the entire cluster.
 
-# Implement Roles and Service Account
-# A scenario where a user is not used to authenticate, RBAC is done within the pods of a cluster.
+# Implement Roles and a ServiceAccount
+# A scenario where no user is used to authenticate: RBAC applies to Pods running in the cluster.
 #
 # Create a service account
 #
 
-# And a resource linked to the namespace
+# It is a namespaced resource
 k api-resources | grep sa
 serviceaccounts                     sa                                v1                                true         ServiceAccount
 
@@ -12989,7 +12990,7 @@ NAME      SECRETS   AGE
 default      0         8m18s
 kubectl-sa   0         14s
 
-# Creating a Pod and Adding the ServiceAccount
+# Create a Pod with the ServiceAccount
 k neat <<< $(k run --image bitnami/kubectl kubectl --dry-run=client -o yaml)
 
 cat <<EOF | kubectl apply -f -
@@ -13008,7 +13009,7 @@ spec:
     args: [ "echo 'Running....'; sleep 40;" ]
 EOF
 
-# Connecting to the Pod and executing Kubectl commands
+# Connect to the Pod and run kubectl commands
 k exec -it kubectl -- bash
 
 I have no name! [ / ]$ kubectl get pods
@@ -13022,10 +13023,10 @@ I have no name! [ / ]$ cat /var/run/secrets/kubernetes.io/serviceaccount/token
 ZMOIdLaU3Gm0VcXZdInXJHvP9xGx4JhKWSbWerbFBwt1Um_G8OsEsNBtBeMa28lrWxx7nDo8c98IzHAgug6xeQwI.....
 
 #********************************** Create The Role *********************************
-# How does Pod authenticate?
+# How does the Pod authenticate? With the ServiceAccount token mounted above.
 #
-# I now need to create a Role (I will only give access to namespace)
-# Note: If I want to restrict it to just one namespace, my "Role" must be created within that namespace.
+# Now I need to create a Role (access to a single namespace only)
+# Note: to restrict access to one namespace, the Role must be created in that namespace.
 
 k get ns
 NAME                 STATUS   AGE
@@ -13038,10 +13039,10 @@ local-path-storage   Active   24m
 metallb-system       Active   23m
 nginx-gateway        Active   20m
 
-# Imagine that you want to give permission to pods in the "argocd" namespace, then I create a role and
-# a rolebinding within this namespace.
+# If you want to grant permissions on Pods in a given namespace (e.g. kube-system), create a Role and
+# a RoleBinding in that namespace.
 
-# Check existing Roles.
+# Check the existing Roles.
 k get role -A
 NAMESPACE            NAME                                             CREATED AT
 argocd               argo-cd-argocd-application-controller            2026-05-15T09:09:47Z
@@ -13068,7 +13069,7 @@ metallb-system       metallb-pod-lister                               2026-05-15
 nginx-gateway        ngf-nginx-gateway-fabric-cert-generator          2026-05-15T09:02:35Z
 
 
-# Creating the Role within the namespace ( kube-system )
+# Create the Role in the namespace ( kube-system )
 cat <<EOF | k apply -f -
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -13087,12 +13088,12 @@ prgs:kubectl-role   2026-05-15T09:26:29Z
 
 #**************************** Create the RoleBinding *********************************
 #
-# OBS.:
-# Resources created in their respective namespaces must be informed.
+# Note:
+# Each subject must include the namespace it lives in.
 subjects:
 - kind: ServiceAccount
-  name: kubectl-sa      # Name the service account
-  namespace: default    # NameSpace where this SA is located
+  name: kubectl-sa      # Name of the service account
+  namespace: default    # Namespace where this SA lives
 
 
 cat <<EOF | k apply -f -
@@ -13115,7 +13116,7 @@ k get rolebinding -n kube-system prgs:kubectl-rolebinding
 NAME                       ROLE                     AGE
 prgs:kubectl-rolebinding   Role/prgs:kubectl-role   35s
 
-#********************************* Test Autenticação *********************************
+#******************************** Test the Access ************************************
 #
 cat <<EOF | k apply -f -
 apiVersion: v1
@@ -13150,7 +13151,7 @@ metrics-server-fcf6b4bd6-wtnzq               1/1     Running   0          20m
 I have no name! [ / ]$ kubectl get pods -A
 Error from server (Forbidden): pods is forbidden: User "system:serviceaccount:default:kubectl-sa" cannot list resource "pods" in API group "" at the cluster scope
 
-#********************************* And the Jobs ****************************************
+#********************************* What about Jobs? *************************************
 #
 
 I have no name! [ / ]$ kubectl get jobs -n kube-system
@@ -13174,7 +13175,7 @@ EOF
 I have no name! [ / ]$ kubectl get jobs -n kube-system
 No resources found in kube-system namespace.
 
-#*********************************** By Command Line ************************************
+#********************************* Using the Command Line ********************************
 #
 
 k create sa headlamp-admin
@@ -13192,24 +13193,24 @@ k create token headlamp-admin
 
 ```bash
 #
-# The Node Selector works as a rule to define Pod scheduling in Kubernetes workers.
+# nodeSelector is a rule that constrains which Kubernetes worker nodes a Pod can be scheduled on.
 #
 # When a workload (such as Pod, Deployment, DaemonSet or StatefulSet) is created, the request is sent to the kube-apiserver, which stores the object in etcd.
 #
-# Next, the kube-scheduler identifies that there is a Pod without a defined node (Pending) and evaluates which node it can be run on.
+# Next, the kube-scheduler finds a Pod without an assigned node (Pending) and evaluates which node it can run on.
 #
 # During this analysis, the scheduler considers several criteria defined in YAML and in the cluster, such as:
 
 👉 nodeSelector
 👉 nodeAffinity
-👉 taints e tolerations
+👉 taints and tolerations
 👉 resources available on the node (CPU, Memory)
 👉 scheduling policies
 
-# After choosing the most suitable node, the scheduler updates the Pod informing which node it should run on.
+# After choosing the most suitable node, the scheduler binds the Pod to that node.
 #
-# Then the ReplicaSet (or another controller, such as StatefulSet/DaemonSet) ensures that the necessary Pods are created,
-# and the kubelet of the selected node receives the instruction to start the containers.
+# (The ReplicaSet, or another controller such as StatefulSet/DaemonSet, is what creates the Pods in the first place.)
+# The kubelet on the selected node then starts the containers.
 #
 
 k get pods -n kube-system kube-scheduler-master01
@@ -13262,13 +13263,13 @@ k get pods postgres-64f4bd66b8-tgnwj
 NAME                        READY   STATUS    RESTARTS   AGE
 postgres-64f4bd66b8-tgnwj   0/1     Pending   0          19s
 
-# The status will be pending , as this label is not defined.
+# The status will be Pending, because no node has this label.
 #
-# Defining Label
+# Add the label
 #
 kubectl label node worker01 prgs/postgres=true
 
-# Listing all Pods after creating the label.
+# List all Pods after adding the label.
 k get pods
 NAME                          READY   STATUS              RESTARTS      AGE
 nginx-0                       1/1     Running             1 (25m ago)   3h11m
@@ -13285,13 +13286,13 @@ postgres-64f4bd66b8-tgnwj     0/1     ContainerCreating   0             8m54s
 
 https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
 
-# Node Afinity => is more flexible!!!
+# Node affinity => more flexible!!!
 #
 # Node affinity rules focus on the labels assigned to nodes.
 # This approach gives you direct control over where Pods are scheduled,
 # based on the characteristics or roles of the nodes themselves.
 #
-# Used when I want to give preference to running on a certain worker.
+# Used when I want Pods to run (or prefer to run) on certain workers.
 #
 # Unlike Pod affinity, it does not require the scheduler to check other Pods in the cluster,
 # which makes it more efficient and less likely to cause performance issues, even in very large clusters.
@@ -13313,17 +13314,17 @@ https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
 # If no nodes match, the Pod remains Pending.
 # Once scheduled, the Pod continues running even if the node’s labels change later (e.g., if a required label is removed).
 
-• Required rules: requiredDuringSchedulingRequiredDuringExecution
-# This will enforce the rule during scheduling and evict the Pod if the node’s labels
+• Required rules: requiredDuringSchedulingRequiredDuringExecution (planned, not implemented yet)
+# This would enforce the rule during scheduling and evict the Pod if the node’s labels
 # no longer satisfy the condition after scheduling.
 
 • Preferred rules: preferredDuringSchedulingIgnoredDuringExecution
 # The scheduler prioritizes nodes that meet the rule but will schedule the Pod on another node
-# if no match is found. This is a "soft" rule, providing flexibility when ideal nodes are unavailable
+# if no match is found. This is a "soft" rule, providing flexibility when ideal nodes are unavailable.
 
-#************ Affinity - NodeSelector Similar Behavior ***********************
+#*********** Affinity - Behavior Similar to nodeSelector **********************
 #
-# NOTES.
+# NOTES:
 #
 # The weight value (ranging from 1–100) determines how strongly the scheduler should favor matching
 # nodes compared to other preferences that may be defined.
@@ -13369,7 +13370,7 @@ nginx-1                       1/1     Running   1 (34m ago)   3h14m
 nginx-paulo-78455bbb4-82vkz   1/1     Running   1 (34m ago)   3h23m
 postgres-5b48bf944f-f5xl9     0/1     Pending   0             1s
 
-# NOTE: Same behavior as Node Selector
+# NOTE: same behavior as nodeSelector
 k describe pod postgres-5b48bf944f-f5xl9
 
 Conditions:
@@ -13393,7 +13394,7 @@ Events:
 
 #****************** Affinity - Try Scheduling on the Correct Node ***********************
 #
-# It will try to schedule the Pod on the Node that has the label "prgs/postgres", if it doesn't find it, it will play on any other
+# It tries to schedule the Pod on a node that has the label "prgs/postgres"; if none matches, it schedules it on any other node
 
 cat <<EOF | k apply -f -
 apiVersion: apps/v1
@@ -13430,9 +13431,9 @@ EOF
 # - weight: 1
 #  preference:
 #
-# This wight is the "weight" as it is an array I can measure which one will have more preference for deployment.
+# Since this is a list, the weight defines which preference counts more when choosing a node.
 #
-# The concept of weight in nodeAffinity is used to define a scheduler preference
+# In nodeAffinity, the weight is used to rank the scheduler's preferences
 # preferred → preference, not obligation
 
 cat <<EOF | kaf -
@@ -13485,23 +13486,22 @@ EOF
 https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#an-example-of-a-pod-that-uses-pod-affinity
 
 #
-# Pod affinity is a rule used to determine the execution proximity between Pods.
+# Pod affinity is a rule used to control how close Pods run to each other.
 #
 # Encourages Pods to be scheduled near other Pods with specific labels (e.g., to reduce latency between services).
 #
-# It is widely used to:
-# -load distribution
-# Get the doc because the syntax is puck and guarantee the labels because it is the key to it working.
+# It is widely used for:
+# - load distribution
+# Check the docs, because the syntax is tricky, and double-check the labels, because they are the key to making it work.
 #
-# Let's deploy postgres to the postgres worker and I want the frontend pod on the same worker.
+# Let's deploy postgres to the postgres worker; I want the frontend Pod on the same worker.
 
-# Defining Label
+# Add the node label used by the database
 #
 kubectl label node worker01 prgs/postgres=true
-kubectl label node worker01 app=frontend
 
-# Creating Deployment
-# The label will be used to match the affinity of the backend deployment
+# Create the Deployment
+# Its Pod label (app=database) will be used by the frontend's podAffinity
 
 cat <<EOF | k apply -f -
 apiVersion: apps/v1
@@ -13527,20 +13527,20 @@ spec:
         name: postgres
 EOF
 
-# List the labels of this pod
+# List the labels of this Pod
 pod=$(k get pods -o=jsonpath='{range .items..metadata}{.name}{"\n"}{end}' | grep '^postgres-')
 
 k get pod $pod --show-labels
 NAME                        READY   STATUS    RESTARTS   AGE   LABELS
 postgres-684cb45d6-hbwth   1/1     Running   0          6s    app=database,pod-template-hash=684cb45d6
 
-# I want the application to run close to the bank, on the same worker.
+# I want the application to run close to the database, on the same worker.
 #
-# Check
-kubectl get nodes --show-labels | grep -o app=database
-app=database
+# Check which node runs the Pod labeled app=database
+k get pods -l app=database -o wide
 
-# Deployment
+# Deployment with podAffinity:
+# schedule on a node (topologyKey: kubernetes.io/hostname) that already runs a Pod labeled app=database
 #
 cat <<EOF | kaf -
 apiVersion: apps/v1
@@ -13559,8 +13559,16 @@ spec:
       labels:
         app: frontend
     spec:
-      nodeSelector:
-        app: "frontend"
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - database
+            topologyKey: kubernetes.io/hostname
       containers:
       - image: nginx
         name: frontend
@@ -13582,15 +13590,15 @@ postgres-684cb45d6-hbwth   1/1     Running   0          53s
 # Prevents Pods from being scheduled on the same node as other Pods with
 # specific labels (e.g., to spread replicas for high availability).
 #
-# As I don't have another node, I will remove the rule that prevents
-# using the node (Control Plane) to schedule Pods.
+# Since I don't have another worker, I will remove the taint that prevents
+# Pods from being scheduled on the control plane node.
 
 kubectl taint nodes master01 node-role.kubernetes.io/control-plane:NoSchedule-
 
 #
 # What does this mean...
-# the Pod must be on the same node where there is a Pod with Label prgs/postgres
-# The topologyKey is NOT any arbitrary value.
+# the Pod must NOT run in the same topology domain (topologyKey: prgs/postgres) as a Pod labeled app=database
+# The topologyKey is NOT an arbitrary value.
 # It needs to reference an existing label on the nodes, and all nodes involved need to have this label.
 #
 # topologyKey uses only the node label KEY.
@@ -13598,11 +13606,11 @@ kubectl taint nodes master01 node-role.kubernetes.io/control-plane:NoSchedule-
 # It looks for:
 # Pods with app=database
 #
-# and then use the topologyKey to find out which “domain/topology” this Pod is in.
+# and then uses the topologyKey to find out which “domain/topology” that Pod is in.
 
-# It is widely used to:
-# -high availability
-# -avoid single point of failure
+# It is widely used for:
+# - high availability
+# - avoiding a single point of failure
 
 # The kube-scheduler examines the labels of Pods already running on nodes and uses affinity rules
 # to decide where to place new Pods. The rules use operators to match Pod labels:
@@ -13630,10 +13638,10 @@ podAffinity
 # Using podAffinity, you can guide the scheduler to place Pods close together (for example, all web app Pods near their caching layer).
 
 podAntiAffinity
-# Using podAntiAffinity, you can enforce separation
+# Using podAntiAffinity, you can enforce separation.
 # Pod anti-affinity rules help spread Pods across nodes by avoiding placement
 # where certain other Pods are already running. This is especially useful for improving fault tolerance;
-# for example, ensuring that multiple replicas of the same application do not all end up on the same node.
+# for example, ensuring that multiple replicas of the same application do not all end up on the same node,
 # to reduce the risk of simultaneous failure.
 
 
@@ -13684,22 +13692,22 @@ postgres-684cb45d6-hbwth    1/1     Running   0          13m   10.244.1.162   wo
 # 🚀 Create Object - Affinity / Tolerations
 
 ```bash
-| Type             | Behavior                    |
-| ---------------- | --------------------------- |
-| NoSchedule       | Does not schedule new Pods  |
-| PreferNoSchedule | Avoid, but you can schedule |
-| NoExecute        | Remove Pods already running |
+| Type             | Behavior                                         |
+| ---------------- | ------------------------------------------------ |
+| NoSchedule       | New Pods are not scheduled                       |
+| PreferNoSchedule | Avoided, but Pods can still be scheduled         |
+| NoExecute        | Also evicts running Pods that don't tolerate it  |
 
-# Ensure that workloads are scheduled on control-plane nodes.
-# Guaranteeing that no pod will be scheduled in the control-plane.
-# Unless it has corresponding tolerance.
+# Ensure that workloads are NOT scheduled on control-plane nodes:
+# no Pod will be scheduled on the control plane
+# unless it has a matching toleration.
 
 k taint nodes master01 node-role.kubernetes.io/control-plane=:NoSchedule
 k describe node master01 | grep Taint
 
-# What is tolerance?
-# This declared in the manifest ensures that the Pod can be scheduled in the control-plane e.g.
-# even if it has a taint
+# What is a toleration?
+# Declared in the manifest, it allows the Pod to be scheduled on, e.g., the control plane
+# even though the node has a taint
 
 tolerations:
 - key: "node-role.kubernetes.io/control-plane"
@@ -13709,22 +13717,22 @@ tolerations:
 
 # What if my taint is "NoExecute" ?
 # The NoExecute effect does two things:
-# Prevent new Pods from being scheduled
-# Remove Pods that are already running and do not tolerate taint
+# Prevents new Pods from being scheduled
+# Evicts Pods that are already running and do not tolerate the taint
 
-👉 O Pod:
+👉 A Pod that tolerates it (without tolerationSeconds):
 
 # Can be scheduled
 # Will not be removed
 # Runs indefinitely
 
-| Taint      | With toleration      | Without toleration | With tolerationSeconds  |
-| ---------- | -------------------- | ------------------ | ----------------------- |
-| NoSchedule | No schedule          | Schedule           | Schedule                |
-| NoExecute  | No schedule + remove | schedule + remains | Schedule + remove after |
+| Taint      | With toleration   | Without toleration      | With tolerationSeconds   |
+| ---------- | ----------------- | ----------------------- | ------------------------ |
+| NoSchedule | Can be scheduled  | Not scheduled           | N/A (NoExecute only)     |
+| NoExecute  | Scheduled + stays | Not scheduled + evicted | Stays, evicted after N s |
 
-# Define the workloads that can be used in the manifest.
-# As workers have a worker label, pods will only be scheduled on workers.
+# Define in the manifest where the workloads can run.
+# Since workers have a worker label, the Pods will only be scheduled on workers.
 #
 nodeSelector:
   node-role.kubernetes.io/worker: ""
@@ -13744,10 +13752,10 @@ spec:
 '
 
 
-# Return to default, to disallow that can be scheduled in the control plane
+# Restore the default taint, so Pods cannot be scheduled on the control plane
 kubectl taint nodes master01 node-role.kubernetes.io/control-plane:NoSchedule
 
-# In practice, to ensure that the frontend does not run in the application pods, I can force the friendship.
+# In practice, to ensure the frontend does not run alongside the database Pods, I can enforce anti-affinity.
 
 cat <<EOF | kaf -
 apiVersion: apps/v1
@@ -13785,14 +13793,14 @@ spec:
         name: frontend
 EOF
 
-# Listing all Pods
+# List all Pods
 k get pod -o wide
 NAME                       READY   STATUS    RESTARTS   AGE   IP             NODE       NOMINATED NODE   READINESS GATES
 backend-58fd97f655-bqfgd   1/1     Running   0          19m   10.244.1.163   worker01   <none>           <none>
 frontend-d646846c6-9jczm   1/1     Running   0          8s    10.244.0.51    master01   <none>           <none>
 postgres-684cb45d6-hbwth   1/1     Running   0          20m   10.244.1.162   worker01   <none>           <none>
 
-# Tolerations are defined in the tolerations field of a Pod’s specification and include:
+# Tolerations are defined in the tolerations field of a Pod’s spec, for example:
 
 apiVersion: v1
 kind: Pod
@@ -13813,18 +13821,18 @@ spec:
 
 # If the node has other taints, the Pod needs additional tolerations to match those taints to be scheduled.
 
-# Ex:
+# Example:
 
 k get nodes
 NAME                 STATUS   ROLES           AGE   VERSION
 prgs-control-plane   Ready    control-plane   10m   v1.34.0
 prgs-worker          Ready    worker-apps     10m   v1.34.0
 
-# Remove
+# Remove the taint
 k taint nodes prgs-control-plane node-role.kubernetes.io/control-plane:NoSchedule-
 k describe node prgs-control-plane | grep Taint
 
-# Add
+# Add the taint
 k taint nodes prgs-control-plane node-role.kubernetes.io/control-plane=:NoSchedule
 k describe node prgs-control-plane | grep Taint
 
@@ -13861,7 +13869,7 @@ taint-deployment-5f47cf5b7c-p4878   1/1     Running   0          41s   10.244.1.
 
 k delete deployment taint-deployment
 
-# Apply taint in Worker
+# Apply a taint on the worker
 k taint nodes prgs-worker bubba=value:PreferNoSchedule
 
 k describe node prgs-worker | grep Taint
@@ -13910,10 +13918,10 @@ k delete deployment taint-deployment
 
 #********************************** NoSchedule *******************************
 
-# Remove Taint Control-Plane
+# Remove the control plane taint
 k taint nodes prgs-control-plane node-role.kubernetes.io/control-plane:NoSchedule-
 
-# Apply taint in Worker
+# Apply a taint on the worker
 k taint nodes prgs-worker bubba=value:NoSchedule
 
 k describe node prgs-worker | grep Taint
@@ -13941,7 +13949,7 @@ spec:
 EOF
 
 
-# Allows pods to be scheduled on the control plane.
+# The Pods are scheduled on the control plane (no taint there now; the worker has NoSchedule).
 #
 # Check
 k get po -o wide
@@ -13954,9 +13962,9 @@ taint-deployment-5f47cf5b7c-smn7n   1/1     Running   0          55s   10.244.0.
 k taint nodes prgs-worker bubba=value:NoSchedule-
 k delete deployment taint-deployment
 
-#************************** NoSchedule Com toleration ************************
+#************************* NoExecute with toleration *************************
 
-# Taint Control-Plane
+# Taint the control plane
 k taint nodes prgs-control-plane node-role.kubernetes.io/control-plane:NoSchedule
 k taint nodes prgs-worker bubba=value:NoExecute
 
@@ -13982,9 +13990,9 @@ spec:
         - containerPort: 80
 EOF
 
-# The control plane does not receive pod scheduling requests.
+# The control plane does not accept new Pods (NoSchedule).
 #
-# The worker node will only schedule pods that have a toleration defined in the manifest.
+# The worker only accepts Pods that have a matching toleration in the manifest.
 #
 # Check
 k get po
@@ -13994,7 +14002,7 @@ taint-deployment-5f47cf5b7c-m4sgj   0/1     Pending   0          30s
 taint-deployment-5f47cf5b7c-mpd96   0/1     Pending   0          30s
 taint-deployment-5f47cf5b7c-vm42h   0/1     Pending   0          30s
 
-# Re-Apply Deployment
+# Re-apply the Deployment
 #
 cat <<EOF | k apply -f -
 apiVersion: apps/v1
@@ -14035,11 +14043,11 @@ taint-deployment-64c85c8cb7-zwwtx   1/1     Running   0          11s   10.244.1.
 
 
 # Which of the following best describes the filtering stage in the scheduling process?
-R: Eliminating nodes that cannot meet the Pod’s requirements
+A: Eliminating nodes that cannot meet the Pod’s requirements
 
 
 # Which effect of a taint ensures that existing Pods are evicted from a node if they do not tolerate the taint?
-R: NoExecute
+A: NoExecute
 
 
 # A Pod specification includes the following field:
@@ -14047,18 +14055,18 @@ R: NoExecute
 #   disktype: ssd
 #
 # What does this configuration do?
-R: Schedules the Pod only on nodes labeled disktype=ssd
+A: Schedules the Pod only on nodes labeled disktype=ssd
 
 # Which operator in affinity rules matches Pods or nodes with a key regardless of value?
-R: Exist
+A: Exists
 
 # You are running a database with multiple replicas. To improve reliability,
 # you want Kubernetes to place these replicas on different nodes whenever possible. Which scheduling feature should you use?
-R: Pod Anti-Affinity
+A: Pod Anti-Affinity
 
 # You want to prioritize placing a web application Pod on nodes with fast network interfaces,
 # but allow it to run on other nodes if none are available. Which configuration should you use?
-R: Node affinity with preferredDuringSchedulingIgnoredDuringExecution
+A: Node affinity with preferredDuringSchedulingIgnoredDuringExecution
 
 # You deploy a Pod with the following toleration:
 #
@@ -14070,7 +14078,7 @@ R: Node affinity with preferredDuringSchedulingIgnoredDuringExecution
 #     tolerationSeconds: 600
 #
 # What happens if the node is tainted with maintenance=true:NoExecute?
-R: The Pod will remain for 600 seconds, then be evicted
+A: The Pod will remain for 600 seconds, then be evicted
 
 ```
 
@@ -14080,15 +14088,15 @@ R: The Pod will remain for 600 seconds, then be evicted
 
 ```bash
 
-# Defines rules where the scheduler itself will distribute workloads across different nodes.
+# Defines rules for how the scheduler spreads workloads across different nodes (or zones).
 
 https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/
 
 https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/#example-multiple-topologyspreadconstraints
 
-# Suppose we have a deployment with 3 replicas, I want it to be distributed across 3 nodes
+# Suppose we have a Deployment with 3 replicas and I want them spread across 3 nodes
 #
-# I can use this same analogy for availability zones, where I can guarantee that I will have replicas running in multi-az.
+# The same idea applies to availability zones, to guarantee replicas running in multiple AZs.
 #
 us-east-1a
 us-east-1b
@@ -14100,28 +14108,29 @@ spec:
     topologyKey: zone
     whenUnsatisfiable: DoNotSchedule
 
-# maxSkew =>
-# Suppose we have 2 nodes and my deployment will schedule 5 REPLICAS.
-# In practice, this means that I will have 1 pod running per node, so 3 pods will NOT be deployed.
+# maxSkew => the maximum allowed difference in the number of matching Pods between topology domains.
+# Suppose we have 2 workers and my Deployment schedules 5 REPLICAS.
+# In my lab, this resulted in 1 Pod running per worker, so 3 Pods were NOT scheduled
+# (the tainted control plane still counts as a domain with 0 Pods).
 #
 # Another scenario =>
-# My "maxSkew" set to 2, I will have 2 pods per node and 1 pod will be pending.
+# With "maxSkew" set to 2, I get 2 Pods per worker and 1 Pod stays Pending.
 #
-# The higher this number, the smoother your deployment will be in terms of how the schedule will be done
+# The higher this number, the less strict the spreading is
 #
-# topologyKey: kubernetes.io/hostname ( Guarantees that this label will be unique per node )
-# In the cloud, it is interesting to place them by availability zone
+# topologyKey: kubernetes.io/hostname ( this label is unique per node )
+# In the cloud, it is useful to spread by availability zone
 
-# Imagine a scenario with a deployment with 10 replicas, the k8s default is to create another replicaset
-# and usually it downloads 2 pods and creates 2 pods.
+# Imagine a Deployment with 10 replicas: on a rollout, Kubernetes creates a new ReplicaSet
+# and gradually terminates old Pods and creates new ones.
 #
-# The problem is that both the old and new Deployment have the same label (app=nginx).
+# The problem is that Pods from both the old and new ReplicaSets have the same label (app=nginx).
 # During a rolling update, the scheduler can consider pods of different revisions
 # as belonging to the same group when calculating the skew of topologySpreadConstraints,
 # since they both share the same labels.
 #
-# Without this configuration, old and new pods can influence each other
-# distribution, causing unexpected balancing during rollout.
+# Without this configuration, old and new Pods can influence each other's
+# distribution, causing unexpected balancing during the rollout.
 
 matchLabelKeys:
   - pod-template-hash
@@ -14129,8 +14138,8 @@ matchLabelKeys:
 # When using matchLabelKeys with pod-template-hash, the scheduler starts to consider
 # only pods that have the same pod-template-hash value (i.e. from the same Deployment revision)
 # when calculating skew.
-# Thus, the pods of the new version do not interfere with balancing
-# of the old version's pods, and vice versa.
+# Thus, the Pods of the new version do not interfere with the balancing
+# of the old version's Pods, and vice versa.
 
 
 cat <<EOF | kaf -
@@ -14167,7 +14176,7 @@ spec:
           - "9999999999999"
 EOF
 
-# I only have 2 nodes (workers)
+# I only have 2 worker nodes
 kgn
 NAME                 STATUS   ROLES             AGE    VERSION
 prgs-control-plane   Ready    control-plane     139m   v1.32.0
@@ -14175,7 +14184,7 @@ prgs-worker          Ready    worker-apps       139m   v1.32.0
 prgs-worker2         Ready    worker-postgres   139m   v1.32.0
 
 
-# Only made 2 deploys
+# Only 2 Pods were scheduled
 k get pod
 NAME                        READY   STATUS    RESTARTS   AGE
 frontend-77876bddc7-hcz94   0/1     Pending   0          4m41s
@@ -14185,7 +14194,7 @@ frontend-77876bddc7-s7x78   1/1     Running   0          4m41s
 frontend-77876bddc7-x6f4c   1/1     Running   0          4m41s
 
 # Another example
-# 3 pods per node, so 6 pods will be deployed and 4 pods are pending due to lack of worker
+# 3 Pods per node, so 6 Pods are scheduled and 4 stay Pending because there are not enough workers
 
 cat <<EOF | kaf -
 apiVersion: apps/v1
@@ -14221,8 +14230,8 @@ spec:
           - "9999999999999"
 EOF
 
-# When doing describe you can notice that it tried to use the control-plane, but due to an affinity rule (tolerance)
-# no pods can be scheduled in the control-planes.
+# With describe, you can see that it considered the control plane, but because of its taint (and no matching toleration)
+# no Pods can be scheduled on the control plane.
 #
 k describe pod frontend-c86867df9-fnjdr
   Warning  FailedScheduling  3m31s  default-scheduler  0/3 nodes are available: 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }, 2 node(s) didn't match pod topology spread constraints. preemption: 0/3 nodes are available: 1 Preemption is not helpful for scheduling, 2 No preemption victims found for incoming pod.
@@ -14239,29 +14248,29 @@ k rollout restart -n default deployment frontend
 # 🚀 Create Object - CRD
 
 ```bash
-# Simple operation of Kubernetes
+# How Kubernetes works, simplified
 
 API Server
    ↓
 Resources (Pod, Deployment, Service)
 
 🧾 A “contract” that tells Kubernetes: “there is a new type of object here”
-🧩 Extensão da API do Kubernetes / without Operator, CRD is useless
+🧩 An extension of the Kubernetes API / without an Operator, a CRD does little on its own
 
-# Cluster whith CRD
+# Cluster with CRDs
 API Server
    ↓
-Resources padrão + seus recursos personalizados
+Built-in resources + your custom resources
 
 
-| Conceito             | Função                      |
+| Concept              | Function                    |
 | -------------------- | --------------------------- |
 | CRD                  | Defines a new resource type |
 | Custom Resource (CR) | Instance of that type       |
 | Operator             | Automates behavior          |
 
 
-# Create My CDR
+# Create my CRD
 cat <<EOF | k apply -f -
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
@@ -14315,7 +14324,7 @@ postgres-db   22s
 
 ✅ It only defines: "This type of object exists"
 
-✅ But whoever gives the behavior is one: Controller /Operator
+✅ The behavior comes from a controller / Operator
 
 # List CRDs
 k get crd
@@ -14340,7 +14349,7 @@ k delete <resource-name> <name>
 # finalizers ensure objects are properly cleaned up, and validation ensures objects are created with valid configurations.
 # Both features help maintain consistency, reliability, and safety in your Kubernetes cluster.
 
-kubectl get crd --all-namespaces
+kubectl get crd   # CRDs are cluster-scoped
 
 ```
 
@@ -14360,12 +14369,12 @@ kubectl get crd --all-namespaces
                        │
              ┌─────────┴─────────┐
              │                   │
-       API nativa           sua API
+       Built-in API         your API
        /api/v1              /apis/mycompany.com
                                  │
                                  ▼
-                           API Server
-                           que você escreveu
+                           API server
+                           that you wrote
 
 GET    /apis/mycompany.com/v1/databases
 POST   /apis/mycompany.com/v1/databases
@@ -14376,9 +14385,9 @@ DELETE /apis/mycompany.com/v1/databases/foo
 | Who provides the API?       | `kube-apiserver` | Your API Server            |
 | Do you write an API server? | ❌               | ✅                         |
 | Do you write a controller?  | ✅               | ✅                         |
-| Storage                     | usually etcd     | anyone, you decide         |
-| Complexity                  | younger          | bigger                     |
-| Common use case             | Operators        | extensions advanced API    |
+| Storage                     | usually etcd     | anything, you decide       |
+| Complexity                  | lower            | higher                     |
+| Common use case             | Operators        | advanced API extensions    |
 
 ```
 
@@ -14391,9 +14400,9 @@ DELETE /apis/mycompany.com/v1/databases/foo
 
 🔁 A controller (Deployment/Pod) running within the cluster
 
-# Observe CRDs
-# Make decisions
-# Create/update real resources (Pods, PVCs, Services)
+# Watches custom resources
+# Makes decisions
+# Creates/updates real resources (Pods, PVCs, Services)
 
 | Concept              | Function                   |
 | ---------------------| ---------------------------|
@@ -14401,30 +14410,30 @@ DELETE /apis/mycompany.com/v1/databases/foo
 | Custom Resource (CR) | Instance of this type      |
 | Operator             | Automates behavior         |
 
-In this example when creating: Database postgres-db
+In this example, when you create: Database postgres-db
 
 The Operator could automatically:
 
-creates StatefulSet
-creates PVC
-creates Service
-manage backup
-upgrade
+create a StatefulSet
+create a PVC
+create a Service
+manage backups
+handle upgrades
 
 ```
 
 [Menu](#-menu)
 
-# 🚀 Cluster Upgrade - Ferramentas e Boas Práticas
+# 🚀 Cluster Upgrade - Tools and Best Practices
 
 ```bash
-# For this lab we will use Vms provisioned via KVM
-# Current cluster running on version 1.34
-# Control Plane => master01
-# Control Data => worker01
+# For this lab we will use VMs provisioned with KVM
+# The cluster currently runs version 1.34
+# Control plane => master01
+# Worker => worker01
 
 # NOTE:
-# Always one minor at a time
+# Always upgrade one minor version at a time
 #
 # Beware of deprecated APIs
 
@@ -14436,16 +14445,16 @@ NAME       STATUS   ROLES           AGE   VERSION
 master01   Ready    control-plane   87d   v1.34.4
 worker01   Ready    worker          87d   v1.34.4
 
-# kubenet
-# Helps to map deprecated APIs
+# kubent
+# Helps find deprecated APIs
 https://github.com/doitintl/kube-no-trouble
 
 sh -c "$(curl -sSL https://git.io/install-kubent)"
 kubent --help
 
-# Go show me a list of things that could cause problems.
-# Make a dump and show you the changes
-# Change API versions before upgrading
+# It shows a list of things that could cause problems.
+# It scans the cluster and shows what needs to change
+# Change the API versions before upgrading
 
 # I want to update to 1.35
 kubent -t 1.35
@@ -14465,27 +14474,27 @@ kubent -t 1.35
 10:45AM INF Loaded ruleset name=deprecated-1-32.rego
 10:45AM INF Loaded ruleset name=deprecated-future.rego
 
-# Note that it went smoothly, so the cluster will not break during the Upgrade process.
+# Note that nothing was reported, so deprecated APIs will not break the cluster during the upgrade.
 
 #************************ How to Simulate Kubent With Changes **************************
 #
-# Get the supported flow version
+# Get the supported flowcontrol API version
 kubectl api-resources | grep flow
 flowschemas                                      flowcontrol.apiserver.k8s.io/v1   false        FlowSchema
 prioritylevelconfigurations                      flowcontrol.apiserver.k8s.io/v1   false        PriorityLevelConfiguration
 
-# O flowcontrol.apiserver.k8s.io is the mechanism of API Priority and Fairness (APF) do Kubernetes.
+# flowcontrol.apiserver.k8s.io is the Kubernetes API Priority and Fairness (APF) mechanism.
 #
 # It controls:
 👉 who can consume the API
-👉 how much each customer can consume
+👉 how much each client can consume
 👉 how the request queue is organized
 👉 kube-apiserver overload protection
 
 # In summary:
-👉 APF prevents a client from “throttling” the Kubernetes API.
+👉 APF prevents a single client from “flooding” the Kubernetes API.
 
-# Supposing you are running the cluster on 1.31 and want to upgrade to 1.32
+# Suppose you are running the cluster on 1.31 and want to upgrade to 1.32
 kubent -t 1.32
 4:54PM INF >>> Kube No Trouble `kubent` <<<
 4:54PM INF version 0.7.3 (git sha 57480c07b3f91238f12a35d0ec88d9368aae99aa)
@@ -14509,18 +14518,19 @@ KIND         NAMESPACE     NAME          API_VERSION                            
 FlowSchema   <undefined>   cilium-pods   flowcontrol.apiserver.k8s.io/v1beta3   flowcontrol.apiserver.k8s.io/v1 (1.32.0)
 
 
-#******************************* Dump Manifestos ************************************
+#******************************* Dump Manifests *************************************
 #
 https://github.com/msfidelis/kubedump
 
 ```
+
 [Menu](#-menu)
 
 # 🚀 Cluster Upgrade - Control Plane / Masters
 
 ```bash
 
-# Deployed Products At the Time of Upgrade
+# What is deployed at the time of the upgrade
 k get nodes -o wide
 NAME       STATUS   ROLES           AGE   VERSION   INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION       CONTAINER-RUNTIME
 master01   Ready    control-plane   89d   v1.34.4   10.100.100.11   <none>        Ubuntu 22.04.5 LTS   5.15.0-177-generic   containerd://1.7.28
@@ -14554,11 +14564,11 @@ https://docs.aws.amazon.com/eks/latest/userguide/update-cluster.html
 
 https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
 
-# For this laboratory, the Cluster was created via kubeadm, as this scenario will be covered in the exam.
+# For this lab, the cluster was created with kubeadm, since this scenario is covered in the exam.
 #
-# All commands listed below must be executed on the master (control plane)
+# All commands below must be run on the master (control plane)
 #
-# Shows available versions
+# Show the available versions
 #
 apt list -a kubeadm
 Listing... Done
@@ -14572,17 +14582,16 @@ kubeadm/unknown 1.34.2-1.1 amd64
 kubeadm/unknown 1.34.1-1.1 amd64
 kubeadm/unknown 1.34.0-1.1 amd64
 
-# My repository points to 1.34, so Minio Version upgrades are confined to that version.
+# My repository points to 1.34, so only patch upgrades within 1.34 are available.
 
-# Update my repository list.
-# I am issuing the commands logged in as root
+# Update the repository list.
+# I am running these commands as root
 
 curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.35/deb/Release.key | gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
-curl -fsSLo /usr/share/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg
 echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.35/deb/ /" | tee /etc/apt/sources.list.d/kubernetes.list
 apt-get update -y
 
-# Re-list available versions
+# List the available versions again
 apt list -a kubeadm
 Listing... Done
 kubeadm/unknown 1.35.5-1.1 amd64 [upgradable from: 1.34.4-1.1]
@@ -14593,7 +14602,7 @@ kubeadm/unknown 1.35.1-1.1 amd64
 kubeadm/unknown 1.35.0-1.1 amd64
 kubeadm/now 1.34.4-1.1 amd64 [installed,upgradable to: 1.35.5-1.1]
 
-# When logging into the machine, Ubuntu itself shows that it needs to be updated.
+# When you log in to the machine, Ubuntu itself shows that updates are available.
 
 Expanded Security Maintenance for Applications is not enabled.
 
@@ -14615,9 +14624,9 @@ kubectl/unknown 1.35.5-1.1 amd64 [upgradable from: 1.34.4-1.1]
 kubelet/unknown 1.35.5-1.1 amd64 [upgradable from: 1.34.4-1.1]
 kubernetes-cni/unknown 1.8.0-1.1 amd64 [upgradable from: 1.7.1-1.1]
 
-# If you simply run the upgrade, the packages will be ignored ( kubeadm kubectl kubelet )
-# Because they are marked as (Hold), so as not to update.
-# At this stage I guarantee the upgrade of other packages
+# If you simply run the upgrade, these packages are skipped ( kubeadm kubectl kubelet )
+# because they are marked as (hold), so they are not updated.
+# At this stage, only the other packages are upgraded
 #
 apt upgrade
 
@@ -14642,25 +14651,25 @@ Need to get 188 MB of archives.
 After this operation, 195 MB of additional disk space will be used.
 Do you want to continue? [Y/n] Y
 
-# Packages have not been updated
+# The Kubernetes packages have not been updated
 kubectl version
 Client Version: v1.34.4
 Kustomize Version: v5.7.1
 Server Version: v1.34.4
 
-# NOTE: If a suggestion window for restarting services appears at the time of the upgrade, deselect the options related to:
+# NOTE: if a window suggesting services to restart appears during the upgrade, deselect the options related to:
 👉 - kubelet.service
 👉 - containerd.service
 
-# List packages to be updated
+# List the packages that can be updated
 apt list --upgradable
 Listing... Done
 kubeadm/unknown 1.35.5-1.1 amd64 [upgradable from: 1.34.4-1.1]
 kubectl/unknown 1.35.5-1.1 amd64 [upgradable from: 1.34.4-1.1]
 kubelet/unknown 1.35.5-1.1 amd64 [upgradable from: 1.34.4-1.1]
 
-# How to check packages marked as Hold
-# When issuing the command below, packages starting with ( hi ) are marked not to be updated.
+# How to check which packages are on hold
+# In the output below, packages starting with ( hi ) are on hold and will not be updated.
 #
 dpkg -l | grep kube
 hi  kubeadm                          1.34.4-1.1                              amd64        Command-line utility for administering a Kubernetes cluster
@@ -14668,14 +14677,14 @@ hi  kubectl                          1.34.4-1.1                              amd
 hi  kubelet                          1.34.4-1.1                              amd64        Node agent for Kubernetes clusters
 ii  kubernetes-cni                   1.7.1-1.1                               amd64        Binaries required to provision kubernetes container networking
 
-# Should I mark everyone as unhold?
-# NO !!!
-# Note: At first only kubeadm
+# Should I unhold all of them?
+# NO!!!
+# Note: at first, only kubeadm
 
 apt-mark unhold kubeadm
 Canceled hold on kubeadm.
 
-# When marked with unhold your status changes to (ii)
+# Once unheld, its status changes to (ii)
 #
 dpkg -l | grep kube
 ii  kubeadm                          1.34.4-1.1                              amd64        Command-line utility for administering a Kubernetes cluster
@@ -14683,10 +14692,10 @@ hi  kubectl                          1.34.4-1.1                              amd
 hi  kubelet                          1.34.4-1.1                              amd64        Node agent for Kubernetes clusters
 ii  kubernetes-cni                   1.7.1-1.1                               amd64        Binaries required to provision kubernetes container networking
 
-# Updating kubeadm
+# Update kubeadm
 apt install kubeadm
 
-# NOTE: If a suggestion window for restarting services appears at the time of the upgrade, deselect the options related to:
+# NOTE: if a window suggesting services to restart appears during the upgrade, deselect the options related to:
 👉 kubelet.service
 👉 containerd.service
 
@@ -14711,7 +14720,7 @@ etcd                      master01   3.6.5-0   3.6.6-0
 
 You can now apply the upgrade by executing the following command:
 
-# Upgrade Now
+# Upgrade now
 kubeadm upgrade apply v1.35.5
 [upgrade] Reading configuration from the "kubeadm-config" ConfigMap in namespace "kube-system"...
 [upgrade] Use 'kubeadm init phase upload-config kubeadm --config your-config-file' to re-upload it.
@@ -14739,14 +14748,14 @@ kubeadm upgrade apply v1.35.5
 [upgrade] Now please proceed with upgrading the rest of the nodes by following the right order.
 
 
-# Even after Upgrade it still shows the old version
+# Even after the upgrade, it still shows the old version (this column is the kubelet version, not upgraded yet)
 kubectl get nodes
 NAME       STATUS   ROLES           AGE   VERSION
 master01   Ready    control-plane   89d   v1.34.4
 worker01   Ready    worker          89d   v1.34.4
 
-# Updating the Cluster
-# This parameter is necessary because you are using emptyDir (ephemeral local storage).
+# Drain the node
+# --delete-emptydir-data is needed because some Pods use emptyDir (ephemeral local storage).
 kubectl drain master01 --ignore-daemonsets --delete-emptydir-data
 
 Warning: ignoring DaemonSet-managed Pods: kube-flannel/kube-flannel-ds-qxqqp, kube-system/kube-proxy-qm6qq, metallb-system/metallb-speaker-lsp9j
@@ -14756,12 +14765,12 @@ pod/metallb-controller-765c495b75-c757j evicted
 pod/metrics-server-755bdffd6c-trrcm evicted
 node/master01 drained
 
-# Update other packages
+# Update the other packages
 apt-mark unhold kubectl kubelet
 Canceled hold on kubectl.
 Canceled hold on kubelet.
 
-# NOTE: If a suggestion window for restarting services appears at the time of the upgrade, deselect the options related to:
+# NOTE: if a window suggesting services to restart appears during the upgrade, deselect the options related to:
 👉 kubelet.service
 👉 containerd.service
 
@@ -14774,7 +14783,7 @@ Client Version: v1.35.5
 Kustomize Version: v5.7.1
 Server Version: v1.35.5
 
-# Now Restart the Service
+# Now restart the service
 systemctl restart kubelet
 
 kubectl get nodes
@@ -14782,7 +14791,7 @@ NAME       STATUS                     ROLES           AGE   VERSION
 master01   Ready,SchedulingDisabled   control-plane   89d   v1.35.5
 worker01   Ready                      worker          89d   v1.34.4
 
-# In the Upgrade process, Kubernetes marks the node to not receive a schedule.
+# The drain marked the node as unschedulable (cordoned); uncordon it.
 kubectl uncordon master01
 node/master01 uncordoned
 
@@ -14796,27 +14805,26 @@ worker01   Ready    worker          89d   v1.34.4
 
 [Menu](#-menu)
 
-# 🚀 Cluster Upgrade - Control Data / Workers
+# 🚀 Cluster Upgrade - Data Plane / Workers
 
 ```bash
 
-# In a similar way to the Control Plane upgrade, it will be followed here:
-# -check unhold packages
-# -update OS
-# -initially mark only kubeadm with unhold
-# -update images ( kubeadm upgrade )
-# -drain
-# -update other components (kubect and kubelet)
-# -uncordon
-# -restart
+# Similar to the control plane upgrade, the steps are:
+# - check the held packages
+# - update the OS
+# - unhold only kubeadm at first
+# - upgrade the node configuration ( kubeadm upgrade node )
+# - drain
+# - update the other components (kubectl and kubelet)
+# - restart the kubelet
+# - uncordon
 
 curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.35/deb/Release.key | gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
-curl -fsSLo /usr/share/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg
 echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.35/deb/ /" | tee /etc/apt/sources.list.d/kubernetes.list
 apt-get update -y
 
 
-# List available versions
+# List the available versions
 apt list -a kubeadm
 Listing... Done
 kubeadm/unknown 1.35.5-1.1 amd64 [upgradable from: 1.34.4-1.1]
@@ -14827,19 +14835,19 @@ kubeadm/unknown 1.35.1-1.1 amd64
 kubeadm/unknown 1.35.0-1.1 amd64
 kubeadm/now 1.34.4-1.1 amd64 [installed,upgradable to: 1.35.5-1.1]
 
-# How to check packages marked as Hold
-# When issuing the command below, packages starting with ( hi ) are marked not to be updated.
+# How to check which packages are on hold
+# In the output below, packages starting with ( hi ) are on hold and will not be updated.
 dpkg -l | grep kube
 hi  kubeadm                          1.34.4-1.1                              amd64        Command-line utility for administering a Kubernetes cluster
 hi  kubectl                          1.34.4-1.1                              amd64        Command-line utility for interacting with a Kubernetes cluster
 hi  kubelet                          1.34.4-1.1                              amd64        Node agent for Kubernetes clusters
 ii  kubernetes-cni                   1.7.1-1.1                               amd64        Binaries required to provision kubernetes container networking
 
-# Upgrade S.O
+# Upgrade the OS
 apt upgrade
 
-# List packages to be updated
-# Here it should only show packages (hold)
+# List the packages that can be updated
+# It should only show the held packages
 #
 apt list --upgradable
 Listing... Done
@@ -14847,27 +14855,27 @@ kubeadm/unknown 1.35.5-1.1 amd64 [upgradable from: 1.34.4-1.1]
 kubectl/unknown 1.35.5-1.1 amd64 [upgradable from: 1.34.4-1.1]
 kubelet/unknown 1.35.5-1.1 amd64 [upgradable from: 1.34.4-1.1]
 
-# OBS.: Se no momento do upgrade aparecer janela de sugestao para reinicio dos servicos, desmaque as opçoes relacionadas a:
+# Note: if a window suggesting services to restart appears during the upgrade, deselect the options related to:
 # - kubelet.service
 # - containerd.service
 
-# Devo marcar todos como unhold?
-# NÃO !!!
-# Obs.: Nesse primeiro momento apenas o kubeadm
+# Should I unhold all of them?
+# NO!!!
+# Note: at first, only kubeadm
 apt-mark unhold kubeadm
 Canceled hold on kubeadm.
 
-# Atualizando kubeadm
+# Update kubeadm
 apt install kubeadm
 
-# NOTE: If a suggestion window for restarting services appears at the time of the upgrade, deselect the options related to:
+# NOTE: if a window suggesting services to restart appears during the upgrade, deselect the options related to:
 👉 kubelet.service
 👉 containerd.service
 
 kubeadm version
 kubeadm version: &version.Info{Major:"1", Minor:"35", EmulationMajor:"", EmulationMinor:"", MinCompatibilityMajor:"", MinCompatibilityMinor:"", GitVersion:"v1.35.5", GitCommit:"6636cbce3bbef91ff61d36658757179426f9e1b2", GitTreeState:"clean", BuildDate:"2026-05-12T09:53:04Z", GoVersion:"go1.25.9", Compiler:"gc", Platform:"linux/amd64"}
 
-# Unlike the control plane that has the plan , here you must directly issue the upgrade node.
+# Unlike the control plane (upgrade plan/apply), on workers you run upgrade node directly.
 # kubeadm upgrade
 kubeadm upgrade node
 [upgrade] Reading configuration from the "kubeadm-config" ConfigMap in namespace "kube-system"...
@@ -14884,7 +14892,7 @@ W0521 06:14:53.191140   37001 utils.go:69] The recommended value for "bindAddres
 apt-mark unhold kubectl kubelet
 
 # Note:
-# Connect to controlPlane and drain worker01
+# Connect to the control plane and drain worker01
 #
 kubectl drain worker01 --ignore-daemonsets --delete-emptydir-data
 evicting pod metallb-system/metallb-controller-765c495b75-4rfdm
@@ -14903,12 +14911,12 @@ evicting pod local-path-storage/local-path-storage-local-path-provisioner-f555d4
 error when evicting pods/"nginx-1" -n "default" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
 error when evicting pods/"nginx-0" -n "default" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
 
-# I have Pods with PDB enabled.
+# I have Pods protected by a PDB.
 kubectl get pdb -A
 NAMESPACE   NAME        MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
 default     nginx-pdb   N/A             0                 0                     76d
 
-# Delete PDB
+# Delete the PDB
 kubectl delete pdb nginx-pdb -n default
 
 kubectl drain worker01 --ignore-daemonsets --delete-emptydir-data
@@ -14920,10 +14928,10 @@ pod/nginx-0 evicted
 pod/nginx-1 evicted
 node/worker01 drained
 
-# Upgrade packages in Worker01
+# Upgrade the packages on worker01
 apt install kubectl kubelet
 
-# NOTE: If a suggestion window for restarting services appears at the time of the upgrade, deselect the options related to:
+# NOTE: if a window suggesting services to restart appears during the upgrade, deselect the options related to:
 👉 kubelet.service
 👉 containerd.service
 
@@ -14933,23 +14941,23 @@ ii  kubectl                          1.35.5-1.1                                 
 ii  kubelet                          1.35.5-1.1                                       amd64        Node agent for Kubernetes clusters
 ii  kubernetes-cni                   1.8.0-1.1                                        amd64        Binaries required to provision kubernetes container networking
 
-# Mark packets again with hold
+# Put the packages on hold again
 apt-mark hold kubectl kubelet kubeadm
 kubectl set on hold.
 kubelet set on hold.
 kubeadm set on hold.
 
-# Now Restart the Service
+# Now restart the service
 systemctl restart kubelet
 
 # Note:
-# The commands below must be executed in the control plane
+# The commands below must be run on the control plane
 kubectl get nodes
 NAME       STATUS                     ROLES           AGE   VERSION
 master01   Ready,SchedulingDisabled   control-plane   89d   v1.35.5
 worker01   Ready                      worker          89d   v1.34.4
 
-# In the Upgrade process, Kubernetes marks the node to not receive a schedule.
+# The drain marked the node as unschedulable (cordoned); uncordon it.
 kubectl uncordon worker01
 node/worker01 uncordoned
 
@@ -14965,8 +14973,8 @@ worker01   Ready    worker          89d   v1.35.5
 # 🚀 Cluster Upgrade - Maintenance on Cluster Members
 
 ```bash
-# Daemonset cannot be migrated (1 pod on each node)
-# Take all Pods allocated to the worker (prgs-worker2) to another node.
+# DaemonSet Pods cannot be moved (1 Pod on each node)
+# Move all Pods running on the worker (prgs-worker2) to other nodes.
 k drain prgs-worker2
 k drain prgs-worker2 --ignore-daemonsets
 k drain prgs-worker2 --ignore-daemonsets --delete-emptydir-data
@@ -14982,22 +14990,22 @@ pod/nginx-1 evicted
 pod/metrics-server-7bb58f4dcb-bxswj evicted
 node/prgs-worker2 drained
 
-# Maintaining worker2
-# None Can be scheduled on worker2
+# Maintenance on worker2
+# Nothing can be scheduled on worker2
 k get node
 NAME                 STATUS                     ROLES             AGE    VERSION
 prgs-control-plane   Ready                      control-plane     172m   v1.31.2
 prgs-worker          Ready                      worker-apps       172m   v1.31.2
 prgs-worker2         Ready,SchedulingDisabled   worker-postgres   172m   v1.31.2
 
-# It will remain pending as the stateful set cannot be migrated to another node.
-# then I should delete it.
+# It stays Pending because this StatefulSet Pod cannot be moved to another node
+# (e.g. it is tied to that node's volume).
 k get pod -o wide
 NAME      READY   STATUS    RESTARTS   AGE     IP            NODE          NOMINATED NODE   READINESS GATES
 nginx-0   1/1     Running   0          8m3s    10.244.1.26   prgs-worker   <none>           <none>
 nginx-1   0/1     Pending   0          3m32s   <none>        <none>        <none>           <none>
 
-# After maintenance I resurrect the Host
+# After maintenance, bring the node back
 kubectl uncordon prgs-worker2
 
 k get nodes
@@ -15014,16 +15022,16 @@ nginx-1   1/1     Running   0          7m53s
 
 [Menu](#-menu)
 
-# 🚀 Dicas - CrashLoopBackOff
+# 🚀 Tips - CrashLoopBackOff
 
 ```bash
 https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
 
 https://kubernetes.io/docs/concepts/containers/images/#imagepullbackoff
 
-# Usually caused by an application problem (container problem),
-# The process started by the command is returning something other than 0
-# And a type of error that can be shown in the Pod logs.
+# Usually caused by an application (container) problem:
+# the process started by the command exits with a code other than 0,
+# and the error can usually be seen in the Pod logs.
 
 cat <<EOF | k apply -f -
 apiVersion: apps/v1
@@ -15057,10 +15065,10 @@ chashloop-5c5b77669f-hbrfz   0/1     CrashLoopBackOff   1 (3s ago)   20s
 chashloop-5c5b77669f-qqsp5   0/1     CrashLoopBackOff   1 (1s ago)   20s
 
 
-# Describe Pod
+# Describe the Pod
 k describe pod chashloop-5c5b77669f-qqsp5
 
-# The describe will show the status of the container, and the command it is executing
+# describe shows the container status and the command it runs
 
 Controlled By:  ReplicaSet/chashloop-5c5b77669f
 Containers:
@@ -15084,7 +15092,7 @@ Containers:
     Ready:          False
 
 
-# Logs can also be consulted
+# You can also check the logs
 
 k logs chashloop-5c5b77669f-qqsp5
 ls: abacate: No such file or directory
@@ -15092,7 +15100,7 @@ ls: abacate: No such file or directory
 
 [Menu](#-menu)
 
-# 🚀 Dicas - ImagePullBackOff
+# 🚀 Tips - ImagePullBackOff
 
 ```bash
 # Unable to pull the image
@@ -15129,7 +15137,7 @@ imagepullerror-7bfdbb568d-52kgd   0/1     ErrImagePull   0          11s   10.244
 imagepullerror-7bfdbb568d-82w45   0/1     ErrImagePull   0          11s   10.244.1.9    prgs-worker   <none>           <none>
 imagepullerror-7bfdbb568d-dbk5b   0/1     ErrImagePull   0          11s   10.244.1.8    prgs-worker   <none>           <none>
 
-# NOTE: As it did not transition 1/1, the pod does not generate a log, so I must use describe to identify what happened.
+# NOTE: since the container never started, there are no logs, so use describe to find out what happened.
 
 k describe pod imagepullerror-7bfdbb568d-dbk5b
 
@@ -15139,9 +15147,9 @@ iled to resolve reference "docker.io/library/alpine:paulera": docker.io/library/
   Warning  Failed     10s (x6 over 2m3s)  kubelet            Error: ImagePullBackOff
 
 # Common errors
-👉  Certificado https do registry privado
-👉  Se o registry usa um certificado auto assinado, esse certificado deve ser importado para dentro do node.
-👉  Autenticação
+👉  HTTPS certificate of a private registry
+👉  If the registry uses a self-signed certificate, it must be imported into the node.
+👉  Authentication
 
 cat <<EOF | k apply -f -
 apiVersion: v1
@@ -15182,14 +15190,14 @@ EOF
 
 [Menu](#-menu)
 
-# 🚀 Dicas - Node NotReady
+# 🚀 Tips - Node NotReady
 
 ```bash
 ```
 
 [Menu](#-menu)
 
-# 🚀 Explorando Documentação - Kubectl
+# 🚀 Exploring the Documentation - Kubectl
 
 ```bash
 k explain deployment
@@ -15210,7 +15218,7 @@ k explain deployment.spec.template.spec.containers
 
 ```bash
 # Krew
-# This is package that assists in the installation of plugins.
+# A plugin manager that helps install kubectl plugins.
 https://krew.sigs.k8s.io/
 
 
@@ -15219,21 +15227,21 @@ k krew install neat
 k krew list
 
 # Neat
-# This plugin removes unnecessary information and metadata, such as date and time stamps.
+# This plugin removes unnecessary information and metadata, such as timestamps and status.
 
 k neat <<< $(k get pods -n kube-system metrics-server-755bdffd6c-trrcm -o yaml)
 k neat <<< $(k get pods -n kube-system metrics-server-755bdffd6c-trrcm -o yaml) > /tmp/metric-server.yaml
 
 # Tail
 
-# To install a plugin, use the install command followed by the plugin name.
-# For example, to install the tail plugin, which allows you to view logs from multiple pods, run:
+# To install a plugin, use the install command followed by the plugin name (e.g. k krew install tail).
+# The tail plugin lets you view logs from multiple Pods:
 
 kubectl tail --ns frontend
 
 # ksniff
 
-# To capture traffic from the webcont container in a pod named nginx-123456-abcd, you can run the following command:
+# To capture traffic from the webcont container in a Pod named nginx-123456-abcd, run:
 k krew install sniff
 k sniff nginx-123456-abcd -c webcont
 
