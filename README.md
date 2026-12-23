@@ -14,15 +14,20 @@
 - [Implantação com systemd](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-systemD.pt-BR.md)
 - [Implantação como Static Pod](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-staticPod.pt-BR.md)
 
+========================================================================
+
 ## 🇺🇸 Deploying Kubernetes (EN)
 
 - [Single Control Plane Node](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/k8s-singleMaster.md)
 - [Multiple Control Plane Nodes (HA)](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/k8s-multiMaster.md)
 
+
 ## 🇧🇷 Implantação do Kubernetes (pt-BR)
 
 - [Control Plane com um nó](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/k8s-singleMaster.pt-BR.md)
 - [Control Plane com múltiplos nós (HA)](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/k8s-multiMaster.pt-BR.md)
+
+========================================================================
 
 ## 🇺🇸 Learning etcd (EN)
 
@@ -40,6 +45,8 @@
 - [Backup do cluster](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-backup.pt-BR.md)
 - [Restauração do cluster](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-restore-cluster.pt-BR.md)
 
+========================================================================
+
 ## 🇺🇸 Learning Kubernetes (EN)
 
 - [Learn Kubernetes](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/k8s.md)
@@ -47,6 +54,8 @@
 ## 🇧🇷 Aprendendo Kubernetes (pt-BR)
 
 - [Aprenda Kubernetes](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/k8s.pt-BR.md)
+
+========================================================================
 
 ## 🇺🇸 Cheat Sheets (EN)
 
@@ -58,6 +67,8 @@
 - [Recursos do exame (CNCF)](https://www.cncf.io/training/certification/cka/)
 - [Guia rápido para o dia do exame](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/cheatsheet/exam-guide.pt-BR.md)
 
+========================================================================
+
 ## 🇺🇸 Practice Questions (EN)
 
 - [CKA Questions to Reinforce the Content](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/questions-cka-reforce-content.md)
@@ -65,6 +76,8 @@
 ## 🇧🇷 Questões para praticar (pt-BR)
 
 - [Questões CKA para fixar o conteúdo](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/questions-cka-reforce-content.pt-BR.md)
+
+========================================================================
 
 ## 🇺🇸 Mock Exams (EN)
 
