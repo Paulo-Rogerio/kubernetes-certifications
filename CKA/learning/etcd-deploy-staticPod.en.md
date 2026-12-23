@@ -1,49 +1,49 @@
-# 🚀 Learn Etcd
+# 🚀 Learning etcd
 
-- [1) Vms Requisitos](#1-vms-requisitos)
-- [2) Vms Startup](#2-vms-startup)
-- [3) ETCD StaticPod](#3-etcd-staticpod)
+- [1) VM Requirements](#1-vm-requirements)
+- [2) Starting the VMs](#2-starting-the-vms)
+- [3) etcd as a Static Pod](#3-etcd-as-a-static-pod)
 
 
-## 1) Vms Requisitos
+## 1) VM Requirements
 
-To run this lab it is necessary to have **KVM**installed on the host, as it will emulate all the necessary vms.
+To run this lab, you need **KVM** installed on the host, since it will emulate all the required VMs.
 
-#### Imagens Cloud
+#### Cloud Images
 
-It is necessary to download the image in **qcow2**format, which is already adapted to run with cloud-init. [Official Download](https://cloud-images.ubuntu.com/).
+You need to download the image in **qcow2** format, which is already prepared to run with cloud-init. [Official Download](https://cloud-images.ubuntu.com/).
 
 #### Image Directory
 
-This script assumes that the images must be located in **/var/lib/libvirt/images/**.
+The script expects the images to be located in **/var/lib/libvirt/images/**.
 
-#### Chave SSH
+#### SSH Key
 
-It is necessary to have a modern and secure SSH key pair of type **id_ed25519**(private and public), based on the Ed25519 algorithm for passwordless authentication on servers.
+You need a modern, secure SSH key pair of type **id_ed25519** (private and public), based on the Ed25519 algorithm, for passwordless authentication on the servers.
 
 ```bash
-ssh-keygen -t ed25519 -C "seu_email@exemplo.com"
+ssh-keygen -t ed25519 -C "your_email@example.com"
 ```
 
-#### Add Entries to your /etc/hosts
+#### Add Entries to Your /etc/hosts
 
-This will help a lot with SSH connection
+This makes SSH connections much easier.
 
 ```bash
-# Studies Cka
+# CKA Studies
 #==============================
 10.100.100.10       vip
 10.100.100.11       master01
 10.100.100.12       master02
 ```
 
-#### Password Default todas as Vms
+#### Default Password for All VMs
 
-All VMs have a default password already defined in cloud-init **123456**.
+All VMs have a default password, already set in cloud-init: **123456**.
 
-## 2) Vms Startup
+## 2) Starting the VMs
 
-[Clone the Repository](https://github.com/Paulo-Rogerio/kubernetes-certifications.git), and navigate to the **01-kvm**directory. In this directory, you will find a **hosts.txt**file, which will define the number of hosts your laboratory will have.
+[Clone the repository](https://github.com/Paulo-Rogerio/kubernetes-certifications.git) and go to the **01-kvm** directory. In this directory, you will find a **hosts.txt** file, which defines how many hosts your lab will have.
 
 ```bash
 #=================================================================
@@ -66,11 +66,11 @@ master02  2048  3  10.100.100.12  noble-server-cloudimg-amd64.img
 # worker01    2048  3  10.100.100.20  noble-server-cloudimg-amd64.img
 ```
 
-The installer already guarantees that this network will be created, so **DO NOT**change the range **10.100.100.**. This network is created in **NAT**mode, to avoid any type of conflict.
+The installer creates this network for you, so **DO NOT** change the **10.100.100.** range. The network is created in **NAT** mode to avoid any conflicts.
 
-#### Starting VMS
+#### Starting the VMs
 
-This utility already creates all the necessary requirements.
+This script creates everything that is needed.
 
 ```bash
 sh deploy.sh
@@ -82,21 +82,21 @@ Connect to the newly created VM.
 ssh root@master01
 ```
 
-#### Removing VMS
+#### Removing the VMs
 
-Remove the Vms after the lab is finished.
+Remove the VMs when you finish the lab.
 
 ```bash
 sh remove.sh
 ```
 
-## 3) ETCD StaticPod
+## 3) etcd as a Static Pod
 
 
-After deploying the Vms, connect to (**master01 and master02**). For this lab we will deploy the internal **etcd**, maintained and managed by **kubernetes**via **StaticPod**.
+After deploying the VMs, connect to **master01** and **master02**. In this lab, we will deploy an internal **etcd**, maintained and managed by **Kubernetes** as a **Static Pod**.
 
 
-Connect to master01...
+Connect to master01:
 
 ```bash
 ssh root@master01
@@ -116,9 +116,9 @@ systemctl status kubelet
 +------------------+---------+----------+-----------------------+----------------------------+------------+
 ```
 
-#### NOTE: The same script serves both implementations
+#### NOTE: The same script is used on both nodes.
 
-Connect to master02 and perform a similar procedure
+Connect to master02 and follow the same steps.
 
 ```bash
 ssh root@master02
