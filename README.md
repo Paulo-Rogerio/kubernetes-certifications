@@ -31,11 +31,11 @@
 
 ## 🇺🇸 Learning etcd (EN)
 
-- [Managing Data](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-data.md)
-- [Adding a New Member](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-new-members.md)
-- [Removing a Member](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-delete-member.md)
-- [Backing Up the Cluster](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-backup.md)
-- [Restoring the Cluster](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-restore-cluster.md)
+- [Managing Data](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-data.en.md)
+- [Adding a New Member](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-new-members.en.md)
+- [Removing a Member](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-delete-member.en.md)
+- [Backing Up the Cluster](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-backup.en.md)
+- [Restoring the Cluster](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-restore-cluster.en.md)
 
 ## 🇧🇷 Aprendendo etcd (pt-BR)
 

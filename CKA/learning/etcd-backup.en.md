@@ -1,15 +1,16 @@
-# 🚀 Backup Cluster Etcd
+# 🚀 Backing Up the etcd Cluster
 
-- [1) ETCD StaticPod](#1-etcd-staticpod)
-- [1.1) List Member Etcd](#11-list-member-etcd)
-- [1.2) Backup Etcd](#12-backup-etcd)
+- [1) etcd as a Static Pod](#1-etcd-as-a-static-pod)
+- [1.1) Listing etcd Members](#11-listing-etcd-members)
+- [1.2) Backing Up the Cluster](#12-backing-up-the-cluster)
+- [1.3) Checking the Backup](#13-checking-the-backup)
 
-## 1) ETCD StaticPod
+## 1) etcd as a Static Pod
 
-The procedure below can be performed on any member of the cluster. The **backup**will be stored on the server where the backup will take place.
+The procedure below can be run on any member of the cluster. The **backup** is stored on the server where you run it.
 
 
-## 1.1) List Member Etcd
+## 1.1) Listing etcd Members
 
 ```bash
 cd /root/kubernetes-certifications/CKA/02-etcd/etcd-manager/cluster/staticPod/backup
@@ -24,9 +25,9 @@ sh 02-list-members.sh
 +------------------+---------+----------+----------------------------+----------------------------+------------+
 ```
 
-## 1.2) Backup Cluster
+## 1.2) Backing Up the Cluster
 
-The backup will be saved in **/backup/etcd.db**.
+The backup is saved to **/backup/etcd.db**.
 
 ```bash
 sh 03-backup.sh
@@ -42,7 +43,7 @@ Snapshot saved at /backup/etcd.db
 Server version 3.6.0
 ```
 
-## 1.3) Check Backup
+## 1.3) Checking the Backup
 
 ```bash
 sh 04-check-backup.sh

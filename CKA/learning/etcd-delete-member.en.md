@@ -1,17 +1,17 @@
-# 🚀 Remove Member Etcd
+# 🚀 Removing an etcd Member
 
-- [1) ETCD StaticPod](#1-etcd-staticpod)
-- [1.1) List Member Etcd](#11-list-member-etcd)
-- [1.2) Delete Member](#12-add-member)
-- [1.3) List Member](#13-list-member)
-
-
-## 1) ETCD StaticPod
-
-The procedure below will remove a healthy member from the cluster.
+- [1) etcd as a Static Pod](#1-etcd-as-a-static-pod)
+- [1.1) Listing etcd Members](#11-listing-etcd-members)
+- [1.2) Removing a Member](#12-removing-a-member)
+- [1.3) Listing Members Again](#13-listing-members-again)
 
 
-## 1.1) List Member Etcd
+## 1) etcd as a Static Pod
+
+The procedure below removes a healthy member from the cluster.
+
+
+## 1.1) Listing etcd Members
 
 ```bash
 cd /root/kubernetes-certifications/CKA/02-etcd/etcd-manager/cluster/staticPod/del-member
@@ -26,16 +26,16 @@ sh 02-list-members.sh
 +------------------+---------+----------+----------------------------+----------------------------+------------+
 ```
 
-## 1.2) Delete Member
+## 1.2) Removing a Member
 
-To delete a member, you must inform the **Id**. Ex ```etcdctl member remove xxxxxxxx``` . At the time I am removing **member01**.
+To remove a member, you must provide its **ID**, for example: `etcdctl member remove xxxxxxxx`. In this example, I am removing **master01**.
 
 ```bash
 sh 03-remove-member.sh  6f9a16d488597713
 Member 6f9a16d488597713 removed from cluster 6f56a2558b3ad1a1
 ```
 
-## 1.3) List Member
+## 1.3) Listing Members Again
 
 ```bash
 cat > /root/etcdctl.env <<EOF

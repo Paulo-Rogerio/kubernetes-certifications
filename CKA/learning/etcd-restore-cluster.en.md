@@ -1,22 +1,22 @@
-# 🚀 Remove Member Etcd
+# 🚀 Restoring the etcd Cluster
 
-- [1) ETCD StaticPod](#1-etcd-staticpod)
-- [1.1) Check Status Backup Etcd](#11-check-status-backup-etcd)
-- [1.2) Cleanup Etcd](#12-cleanup-etcd)
-- [1.3) Restore Backup Etcd](#13-restore-backup-etcd)
-- [1.4) Replace Manifests Yaml Etcd](#14-replace-manifests-yaml-etcd)
-- [1.5) Check Restore](#15-check-restore)
+- [1) etcd as a Static Pod](#1-etcd-as-a-static-pod)
+- [1.1) Checking the Backup Status](#11-checking-the-backup-status)
+- [1.2) Cleaning Up etcd](#12-cleaning-up-etcd)
+- [1.3) Restoring the etcd Backup](#13-restoring-the-etcd-backup)
+- [1.4) Replacing the etcd Manifests](#14-replacing-the-etcd-manifests)
+- [1.5) Checking the Restore](#15-checking-the-restore)
 
 
-## 1) ETCD StaticPod
+## 1) etcd as a Static Pod
 
-The procedure below will remove all data for all members. This will leave the cluster unusable.
+The procedure below removes all data from all members, which leaves the cluster unusable.
 
-## 1.1) Check Status Backup Etcd
+## 1.1) Checking the Backup Status
 
-Check the backup status. As the backup was performed on node **master03**, this script identifies that the backup is not present on the host and copies it to the member in question.
+Check the backup status. Since the backup was taken on **master03**, this script detects when the backup is missing on the current host and copies it there.
 
-#### ***NOTES.: This script must be executed on each node***
+#### ***NOTE: This script must be run on each node.***
 
 ```bash
 cd /root/kubernetes-certifications/CKA/02-etcd/etcd-manager/cluster/staticPod/restore
@@ -30,13 +30,13 @@ sh 01-status-backup.sh
 +----------+----------+------------+------------+---------+
 ```
 
-## 1.2) Cleanup Etcd
+## 1.2) Cleaning Up etcd
 
-#### ***NOTE.: THE PROCEDURES BELOW CAN BE DONE ON ANY OF THE MEMBERS. ALL NODES COMMUNICATE BY KEY.***
+#### ***NOTE: THE STEPS BELOW CAN BE RUN FROM ANY MEMBER. ALL NODES CAN REACH EACH OTHER USING SSH KEYS.***
 
-The kubelet uploads **etcd** as a static pod, the script stops the **kubelet**service and removes the data persisted in **/var/lib/etcd**
+The kubelet runs **etcd** as a Static Pod. The script stops the **kubelet** service and removes the data stored in **/var/lib/etcd**.
 
-The script runs this on all cluster members: **(master01, master02 and master03)**
+The script does this on all cluster members (**master01**, **master02** and **master03**).
 
 ```bash
 sh 02-cleanup.sh
@@ -55,16 +55,16 @@ sh 02-cleanup.sh
 ```
 
 
-## 1.3) Restore Backup Etcd
+## 1.3) Restoring the etcd Backup
 
-The restore process must be executed **MEMBER**by **MEMBER**, so it will be necessary to connect to each member and run the script **03-rescue-backup.sh**
+The restore must be done **MEMBER** by **MEMBER**, so you need to connect to each member and run the **03-rescue-backup.sh** script.
 
-I can start the restore process on any of the members, since **ALL**are already without the **ETCD**.
+You can start the restore on any member, since **ALL** of them are already without **etcd** data.
 
-#### Restore Individually on Each Member
+#### Restore Each Member Individually
 
 
-#### ***NOTES.: This script must be executed on each node***
+#### ***NOTE: This script must be run on each node.***
 
 ```bash
 sh 03-rescue-backup.sh
@@ -84,13 +84,13 @@ sh 03-rescue-backup.sh
 
 ```
 
-## 1.4) Replace Manifests Yaml Etcd
+## 1.4) Replacing the etcd Manifests
 
-Now that the restore has happened, we need to adjust the **YAML**of all members, defining that everyone would start the cluster with **state NEW**.
+Now that the data has been restored, we need to update the **YAML** manifest on every member so that they all start the cluster with the state **new**.
 
 The script also starts the kubelet.
 
-#### ***NOTES.: This script must be executed on each node***
+#### ***NOTE: This script must be run on each node.***
 
 ```bash
 sh 04-replace-manifests.sh
@@ -104,7 +104,7 @@ CONTAINER           IMAGE               CREATED             STATE               
 ac1b857294cb0       a3e246e9556e9       35 seconds ago      Running             etcd                0                   44fbcf6b6bd97       etcd-master03       kube-system
 ```
 
-## 1.5) Check Restore
+## 1.5) Checking the Restore
 
 ```bash
 #!/usr/bin/env bash

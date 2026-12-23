@@ -1,17 +1,17 @@
-# 🚀 Adicionar Member Etcd
+# 🚀 Adding an etcd Member
 
-- [1) ETCD StaticPod](#1-etcd-staticpod)
-- [1.1) Add Member](#11-add-member)
-- [1.2) Start New Member](#12-start-new-member)
-- [1.3) Check New Member](#13-check-new-member)
+- [1) etcd as a Static Pod](#1-etcd-as-a-static-pod)
+- [1.1) Adding a Member](#11-adding-a-member)
+- [1.2) Starting the New Member](#12-starting-the-new-member)
+- [1.3) Checking the New Member](#13-checking-the-new-member)
 
-## 1) ETCD StaticPod
+## 1) etcd as a Static Pod
 
-In this material we will show how to manage the cluster, adding and removing members to the cluster.
+This guide shows how to manage the cluster by adding and removing members.
 
-## 1.1) Add Member
+## 1.1) Adding a Member
 
-Connect to **member03**to start the procedure
+Connect to **master03** to start the procedure.
 
 ```bash
 ssh root@master03
@@ -20,7 +20,7 @@ cd /root/kubernetes-certifications/CKA/02-etcd/etcd-manager/cluster/staticPod/ad
 bash deploy.sh
 ```
 
-When the deployment is complete, the following message will be displayed.
+When the deployment finishes, the following message is displayed:
 
 #### NOTE: THE SCRIPT MUST BE RUN ON AN ACTIVE MEMBER (master01 or master02)
 
@@ -35,9 +35,9 @@ bash /root/kubernetes-certifications/CKA/02-etcd/etcd-manager/data/08-new-member
 ################################################################
 ```
 
-The script to be executed is **08-new-member.sh**, it needs to notify the cluster of the existence of a new member.
+The script to run is **08-new-member.sh**. It tells the cluster that a new member is joining.
 
-The script boils down to this...
+In short, the script does this:
 
 ```bash
 cat > /root/etcdctl.env <<EOF
@@ -51,14 +51,14 @@ source /root/etcdctl.env
 etcdctl member add master03 --peer-urls=https://10.100.100.13:2380
 ```
 
-At this point in the championship, **NOT** there are any pods in this new cluster.
+At this point, there are **NO** pods running on the new member.
 
 ```bash
 crictl ps
 CONTAINER           IMAGE               CREATED             STATE               NAME                ATTEMPT             POD ID              POD                 NAMESPACE
 ```
 
-When executing the requested script **08-new-member.sh**on one of the members, the following message will be displayed. The new member is expected to take on these duties.
+When you run **08-new-member.sh** on one of the existing members, the following output is displayed. These are the settings the new member must start with.
 
 ```bash
 sh 08-new-member.sh
@@ -70,7 +70,7 @@ ETCD_INITIAL_ADVERTISE_PEER_URLS="https://10.100.100.13:2380"
 ETCD_INITIAL_CLUSTER_STATE="existing"
 ```
 
-If you look at the **04-kubeadmcfg.sh**script, it injects these same settings into the pod constructor.
+If you look at the **04-kubeadmcfg.sh** script, you will see that it injects these same settings into the kubeadm configuration used to generate the Pod manifest.
 
 ```yaml
 ...
@@ -95,7 +95,7 @@ etcd:
 ...
 ```
 
-## 1.2) Start New Member
+## 1.2) Starting the New Member
 
 ```bash
 sh 08-start.sh
@@ -109,7 +109,7 @@ CONTAINER           IMAGE               CREATED              STATE              
 9b267ede77203       a3e246e9556e9       About a minute ago   Running             etcd                0                   cef1123b1bc88       etcd-master03       kube-system
 ```
 
-## 1.3) Check New Member
+## 1.3) Checking the New Member
 
 ```bash
 #!/usr/bin/env bash

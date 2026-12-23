@@ -1,15 +1,15 @@
-# 🚀 Manager Data Etcd
+# 🚀 Managing etcd Data
 
-- [1) ETCD StaticPod](#1-etcd-staticpod)
-- [1.1) ETCD EndPoints](#11-etcd-endpoints)
-- [1.2) ETCD Insert Data](#12-etcd-insert-data)
-- [1.3) ETCD Delete Data](#13-etcd-delete-data)
+- [1) etcd as a Static Pod](#1-etcd-as-a-static-pod)
+- [1.1) etcd Endpoints](#11-etcd-endpoints)
+- [1.2) Inserting Data](#12-inserting-data)
+- [1.3) Deleting Data](#13-deleting-data)
 
-## 1) ETCD StaticPod
+## 1) etcd as a Static Pod
 
-After deploying **etcd**via staticPod, maintained by and managed by **kubernetes**via **StaticPod**, we will manipulate the data.
+With **etcd** deployed as a **Static Pod**, maintained and managed by **Kubernetes**, we will now work with its data.
 
-Run the following command on **2**nodes **(master01 and master02)**
+Run the following command on both nodes (**master01** and **master02**):
 
 ```bash
 crictl ps
@@ -23,7 +23,7 @@ CONTAINER           IMAGE               CREATED             STATE               
 cf30e0cbbd5f4       a3e246e9556e9       4 minutes ago       Running             etcd                0                   e3c11d14b9a87       etcd-master02       kube-system
 ```
 
-## 1.1) ETCD EndPoints
+## 1.1) etcd Endpoints
 
 ```bash
 
@@ -47,7 +47,7 @@ sh 03-endpoint-health.sh
 +-----------------------+--------+-------------+-------+
 ```
 
-For the above scripts to work, it is necessary to inform the endpoints and certificates.
+For the scripts above to work, you need to set the endpoints and certificates:
 
 
 ```bash
@@ -61,11 +61,11 @@ EOF
 source /root/etcdctl.env
 ```
 
-## 1.2) ETCD Insert Data
+## 1.2) Inserting Data
 
-Data can be inserted into any member of the cluster, everyone has a reading and writing role.
+Data can be written through any member of the cluster, since every member accepts both reads and writes.
 
-In the example below, **10 records**are being inserted, the script is being executed on member **master02**.
+In the example below, **10 records** are inserted, and the script runs on **master02**.
 
 ```bash
 sh 05-insert-item.sh
@@ -91,7 +91,7 @@ etcdctl get chave1 -w simple
 etcdctl get chave --prefix -w json | jq .
 ```
 
-In the example below we are listing the data in **json**format.
+The example below lists the data in **JSON** format.
 
 ```json
 {
@@ -177,9 +177,9 @@ In the example below we are listing the data in **json**format.
 }
 ```
 
-## 1.3) ETCD Delete Data
+## 1.3) Deleting Data
 
-Running the script will remove 2 records
+Running the script removes 2 records.
 
 ```bash
 sh 07-delete-item.sh
@@ -189,7 +189,7 @@ etcdctl del chave10
 etcdctl del chave9
 ```
 
-When we run the counter again, we can only see 8 records.
+When we list the records again, the count shows only 8.
 
 ```json
   ...
