@@ -6,13 +6,13 @@
 
 ## 🇺🇸 Deploy ETCD ( En )
 
-- 🇺🇸 [Deploy systemD](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-systemD.md)
-- 🇺🇸 [Deploy staticPod](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-staticPod.md)
+- 🇺🇸 [Deploy systemD](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-systemD.en.md)
+- 🇺🇸 [Deploy staticPod](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-staticPod.en.md)
 
 ## 🇧🇷 Deploy ETCD ( pt-BR )
 
-- 🇧🇷 [Deploy systemD](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-systemD.md)
-- 🇧🇷 [Deploy staticPod](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-staticPod.md)
+- 🇧🇷 [Deploy systemD](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-systemD.pt-BR.md)
+- 🇧🇷 [Deploy staticPod](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-staticPod.pt-BR.md)
 
 
 
