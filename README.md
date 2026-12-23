@@ -8,7 +8,9 @@
 
 - 🇺🇸 [Deploy systemD](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-systemD.md)
 - 🇧🇷 [Deploy systemD](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-systemD.md)
+
 - 🇺🇸 [Deploy staticPod](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-staticPod.md)
+- 🇧🇷 [Deploy staticPod](https://github.com/Paulo-Rogerio/kubernetes-certifications/blob/main/CKA/learning/etcd-deploy-staticPod.md)
 
 ## 🚀 Deploy Kubernetes
 
